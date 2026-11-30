@@ -10,6 +10,7 @@ import {
 } from '../../lib/use-scroll-edges';
 import { MOVE_FILTER_GROUPS, useFilterParam } from '../../model/filter';
 import type { MoveFilterCounts } from '../../model/filter';
+import { getSortLabel } from '../../model/sort';
 import SearchBar from '../search-bar';
 import {
   COUNT_SORT_CLASS_NAME,
@@ -43,6 +44,7 @@ const COUNT_LABEL = '기술';
  * 높이: md 미만은 검색·⚙ 44px (손가락), md 이상은 검색 40px · 버튼 36px.
  * [⚙]는 필터 그룹 전부 (md 미만 드로어 · md 이상 다이얼로그), 그룹 버튼은 그 그룹만 (md 이상 팝오버), 정렬은 md 미만 드로어 · md 이상 팝오버.
  * 개수는 aria-live로 바뀔 때 읽힌다 (0개가 되어도 남아 '기술 0개'도 읽힌다).
+ * 같은 알림에 지금 정렬을 숨김 글자로 붙인다: 정렬은 개수를 바꾸지 않아 따로 읽히지 않으므로 '기술 902개, 위력 높은 순'으로 함께 읽힌다
  * 칩이 없어도 숨기기만 한다: 마지막 칩을 지운 뒤 포커스를 ⚙로 옮기는 FilterChipGroup이 남아 있어야 해서
  */
 export default function Toolbar({
@@ -87,6 +89,8 @@ export default function Toolbar({
       <div className={COUNT_SORT_CLASS_NAME}>
         <p aria-live="polite" className={cn('shrink-0 text-sm')}>
           {`${COUNT_LABEL} ${resultCount.toLocaleString('ko-KR')}개`}
+          {/* 화면에는 정렬 버튼이 이미 보여 주므로 스크린리더에만 */}
+          <span className="sr-only">{`, ${getSortLabel(sort.sortState)}`}</span>
         </p>
         <div aria-hidden className={cn('h-4 w-px bg-border max-md:hidden')} />
         <SortPanel {...sort} />
