@@ -1,3 +1,5 @@
+import { MOVE_STAT_LABEL, type MoveStatKey } from '@/_entities/move';
+
 import type { MoveSort, SortKey, SortOrder } from './sort-moves';
 
 // 기준 종류: 방향을 고르는 순서를 정한다
@@ -23,16 +25,21 @@ const AMOUNT_ORDER_LABEL: Record<SortOrder, string> = {
   asc: '낮은 순',
 };
 
-const amountOption = (key: SortKey, label: string): SortOption => ({
-  key,
-  label,
-  kind: 'amount',
-  orderLabel: AMOUNT_ORDER_LABEL,
-  sortLabel: {
-    desc: `${label} ${AMOUNT_ORDER_LABEL.desc}`,
-    asc: `${label} ${AMOUNT_ORDER_LABEL.asc}`,
-  },
-});
+// 수치 기준 (위력·명중·PP). 이름은 move 엔티티의 수치 이름을 쓴다
+const amountOption = (key: MoveStatKey): SortOption => {
+  const label = MOVE_STAT_LABEL[key];
+
+  return {
+    key,
+    label,
+    kind: 'amount',
+    orderLabel: AMOUNT_ORDER_LABEL,
+    sortLabel: {
+      desc: `${label} ${AMOUNT_ORDER_LABEL.desc}`,
+      asc: `${label} ${AMOUNT_ORDER_LABEL.asc}`,
+    },
+  };
+};
 
 const SORT_OPTIONS: readonly SortOption[] = [
   {
@@ -42,9 +49,9 @@ const SORT_OPTIONS: readonly SortOption[] = [
     orderLabel: { asc: '이름순', desc: '이름 반대순' },
     sortLabel: { asc: '이름순', desc: '이름 반대순' },
   },
-  amountOption('power', '위력'),
-  amountOption('accuracy', '명중'),
-  amountOption('pp', 'PP'),
+  amountOption('power'),
+  amountOption('accuracy'),
+  amountOption('pp'),
 ];
 
 const getSortOption = (key: SortKey): SortOption =>
