@@ -51,7 +51,7 @@ export default function FilterChipGroup({
   }, [focusIndex, selectedItems.length, getFocusRoot]);
 
   return (
-    <div className="flex min-w-0 flex-1 items-center gap-2 lg:items-start">
+    <div className="flex min-w-0 flex-1 items-center gap-1.5 lg:items-start">
       <div
         ref={scrollRef}
         data-fade-start={edges.start || undefined}
@@ -74,13 +74,13 @@ export default function FilterChipGroup({
               toggleFilter(group, value);
               setFocusIndex(index);
             }}
-            className="shrink-0 cursor-pointer text-xs rounded-2xl font-semibold"
+            className="shrink-0 cursor-pointer text-[0.8125rem] leading-4.5 rounded-2xl font-medium"
           >
             <span aria-hidden>{label}</span>
             <XIcon
               data-icon="inline-end"
               aria-hidden
-              className="size-3 text-foreground/70"
+              className="size-3.25 text-foreground/70"
             />
           </Button>
         ))}
@@ -95,7 +95,7 @@ export default function FilterChipGroup({
           setFocusIndex(0);
         }}
         className={cn(
-          'shrink-0 cursor-pointer text-xs font-medium px-2',
+          'shrink-0 cursor-pointer text-[0.8125rem] leading-4.5 font-medium px-2',
           'underline underline-offset-2 hover:bg-transparent dark:hover:bg-transparent',
         )}
       >
