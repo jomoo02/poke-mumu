@@ -85,10 +85,7 @@ export default function Toolbar({
       </div>
       {/* 개수 · 정렬: md 미만은 맨 아래 머리말 줄, md 이상은 첫 줄 오른쪽 끝 */}
       <div className={COUNT_SORT_CLASS_NAME}>
-        <p
-          aria-live="polite"
-          className={cn('shrink-0 text-sm text-foreground/70')}
-        >
+        <p aria-live="polite" className={cn('shrink-0 text-sm')}>
           {`${COUNT_LABEL} ${resultCount.toLocaleString('ko-KR')}개`}
         </p>
         <div aria-hidden className={cn('h-4 w-px bg-border max-md:hidden')} />

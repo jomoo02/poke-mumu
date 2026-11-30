@@ -39,10 +39,8 @@ export default function AllFilterDialog({
           />
         }
       />
-      <DialogContent
-        className={cn('flex max-h-[85dvh] flex-col gap-0 p-0 sm:max-w-lg')}
-      >
-        <DialogHeader className={cn('px-6 pt-6 pb-2')}>
+      <DialogContent className={cn('flex max-h-[85dvh] flex-col sm:max-w-lg')}>
+        <DialogHeader>
           <DialogTitle className={cn('text-xl font-semibold')}>
             {ALL_FILTER_TITLE}
           </DialogTitle>
@@ -50,14 +48,12 @@ export default function AllFilterDialog({
         <AllFilterBody
           filterCounts={filterCounts}
           tileGridClassName={cn('grid-cols-5')}
-          className={cn('px-6')}
         />
         <AllFilterFooter
           canReset={isFilterActive}
           onReset={resetFilters}
           resultLabel={resultLabel}
           onDone={() => setOpen(false)}
-          className={cn('px-6 pt-3 pb-6')}
         />
       </DialogContent>
     </Dialog>

@@ -7,6 +7,7 @@ import { useCloseOutsideMedia } from '@/_shared/lib/use-close-outside-media';
 import {
   Drawer,
   DrawerContent,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -18,6 +19,7 @@ import AllFilterBody from './all-filter-body';
 import AllFilterFooter from './all-filter-footer';
 import AllFilterTrigger from './all-filter-trigger';
 import { ALL_FILTER_TITLE, type AllFilterProps } from './filter-props';
+import { Button } from '@/_shared/ui/button';
 
 // md 미만: 아래 드로어 (높이 85dvh, 끌어 내려 닫기). 타일 한 줄 4개
 export default function AllFilterDrawer({
@@ -45,22 +47,36 @@ export default function AllFilterDrawer({
           'max-w-160 rounded-t-3xl rounded-b-none [--drawer-content-height:85dvh] [--drawer-inset:0px] sm:mx-auto',
         )}
       >
-        <DrawerHeader className={cn('pb-4')}>
+        <DrawerHeader className="pb-4">
           <DrawerTitle className={cn('text-xl font-semibold')}>
             {ALL_FILTER_TITLE}
           </DrawerTitle>
         </DrawerHeader>
         <AllFilterBody filterCounts={filterCounts} className={cn('px-6')} />
         {/* 바닥에 붙으므로 아래 여백에 홈 표시줄 영역을 더한다 */}
-        <AllFilterFooter
+        <DrawerFooter className="flex-row px-6 pt-4">
+          <Button
+            variant="secondary"
+            disabled={!isFilterActive}
+            onClick={resetFilters}
+            className={cn('h-12 cursor-pointer rounded-lg text-base', 'px-6')}
+          >
+            초기화
+          </Button>
+          <Button
+            onClick={() => setOpen(false)}
+            className={cn('h-12 cursor-pointer rounded-lg text-base', 'flex-1')}
+          >
+            {resultLabel}
+          </Button>
+        </DrawerFooter>
+        {/* <AllFilterFooter
           canReset={isFilterActive}
           onReset={resetFilters}
           resultLabel={resultLabel}
           onDone={() => setOpen(false)}
-          className={cn(
-            'px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))]',
-          )}
-        />
+          className={cn('px-4 ')}
+        /> */}
       </DrawerContent>
     </Drawer>
   );

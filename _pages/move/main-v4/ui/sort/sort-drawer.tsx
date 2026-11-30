@@ -46,14 +46,14 @@ export default function SortDrawer({
           'max-w-160 rounded-t-3xl rounded-b-none [--drawer-inset:0px] sm:mx-auto',
         )}
       >
-        <DrawerHeader className={cn('pb-4')}>
+        <DrawerHeader className="pb-4">
           <DrawerTitle className={cn('text-xl font-semibold')}>
             정렬
           </DrawerTitle>
         </DrawerHeader>
         <div
           className={cn(
-            'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-3 pb-3',
+            'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-3',
           )}
         >
           <SortOptionList
@@ -63,9 +63,7 @@ export default function SortDrawer({
           />
         </div>
         {/* 바닥에 붙으므로 아래 여백에 홈 표시줄 영역을 더한다 */}
-        <DrawerFooter
-          className={cn('pb-[calc(1rem+env(safe-area-inset-bottom))]')}
-        >
+        <DrawerFooter className="pt-4">
           <DrawerClose
             render={
               <Button

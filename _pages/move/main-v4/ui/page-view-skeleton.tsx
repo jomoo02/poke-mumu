@@ -9,7 +9,7 @@ import { ToolbarSkeleton } from './toolbar';
  */
 export default function PageViewSkeleton() {
   return (
-    <div className={cn('flex flex-col gap-y-2.5 md:gap-y-6')}>
+    <div className={cn('flex flex-col gap-y-3 md:gap-y-6')}>
       <span role="status" className={cn('sr-only')}>
         기술 목록을 불러오는 중
       </span>

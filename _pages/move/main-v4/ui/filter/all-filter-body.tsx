@@ -31,8 +31,8 @@ function GroupSection({
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId} className={cn('flex flex-col gap-1')}>
-      <h3 id={titleId} className={cn('py-2.5 text-base font-semibold')}>
+    <section aria-labelledby={titleId} className={cn('flex flex-col gap-3')}>
+      <h3 id={titleId} className={cn('text-base font-semibold')}>
         {count > 0
           ? `${MOVE_FILTER_GROUP_TITLE[group]} (${count})`
           : MOVE_FILTER_GROUP_TITLE[group]}
@@ -56,14 +56,14 @@ export default function AllFilterBody({
   return (
     <div
       className={cn(
-        'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar pb-2',
+        'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar',
         className,
       )}
     >
       {MOVE_FILTER_GROUPS.map((group, index) => (
         <Fragment key={group}>
           {index > 0 && (
-            <div aria-hidden className={cn('my-3 h-px shrink-0 bg-border')} />
+            <div aria-hidden className={cn('my-4 h-px shrink-0 bg-border')} />
           )}
           <GroupSection group={group} count={filter[group].length}>
             <FilterOptionList
