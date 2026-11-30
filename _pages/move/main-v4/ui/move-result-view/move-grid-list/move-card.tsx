@@ -42,7 +42,7 @@ function MoveCard({ move }: MoveCardProps) {
         </div>
       </div>
       {/* 수치 줄: 위력 90 · 명중 100 · PP 15. 카드 전체가 링크라 dl 의미는 링크 이름에 묻히므로 span으로 */}
-      <div className="flex items-center gap-x-3.5 pt-0.5 text-md">
+      <div className="flex items-center gap-x-3.5 text-md">
         {MOVE_STATS.map(({ key, label }) => (
           <span key={key} className="flex gap-x-1.5">
             <span className="font-medium text-foreground/70">{label}</span>
@@ -52,7 +52,7 @@ function MoveCard({ move }: MoveCardProps) {
           </span>
         ))}
       </div>
-      <p className="line-clamp-2 break-keep pt-2 text-md text-foreground/70 h-12.5 max-w-[92%]">
+      <p className="line-clamp-2 break-keep pt-1 text-md text-foreground/70 h-12 max-w-[92%]">
         {move.description}
       </p>
     </IntentPrefetchLink>

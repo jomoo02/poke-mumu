@@ -253,7 +253,7 @@
   --color-fairy: var(--fairy);
   --color-unknown: var(--unknown);
   --font-size-md: 0.9375rem; /* 15px */
-  --line-height-md: 1.3125rem; /* 21px */
+  --line-height-md: 1.375rem; /* 22px. 짝수라 고정 높이 상자 안에서 반 픽셀로 갈리지 않는다 */
   --color-border-normal: #7e7e7f;
   --color-border-fire: #c35c35;
   --color-border-water: #4571a7;

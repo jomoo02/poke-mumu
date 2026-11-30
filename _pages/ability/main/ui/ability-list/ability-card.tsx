@@ -30,7 +30,7 @@ function AbilityCard({ ability }: AbilityCardProps) {
           <AppearedBadge ability={ability} className="shrink-0 h-fit" />
         </div>
       </div>
-      <p className="line-clamp-2 break-keep text-md text-foreground/70 h-10.5 max-w-[90%]">
+      <p className="line-clamp-2 break-keep text-md text-foreground/70 h-11 max-w-[90%]">
         {ability.flavorText}
       </p>
     </IntentPrefetchLink>

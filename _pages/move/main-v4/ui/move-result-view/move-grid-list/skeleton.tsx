@@ -28,13 +28,13 @@ export default function MoveGridListSkeleton({
             </div>
           </div>
           {/* 수치 줄: '위력 40' 셋 */}
-          <div className="flex items-center gap-x-3.5 pt-0.5 text-md">
+          <div className="flex items-center gap-x-3.5 text-md">
             {Array.from({ length: 3 }, (_, statIndex) => (
               <SkeletonLine key={statIndex} className="w-14" />
             ))}
           </div>
-          {/* 설명 두 줄 자리 (MoveCard의 pt-2 + h-12.5) */}
-          <div className="flex h-12.5 max-w-[92%] flex-col pt-2 text-md">
+          {/* 설명 두 줄 자리 (MoveCard의 pt-1 + 두 줄 22 × 2 = h-12) */}
+          <div className="flex h-12 max-w-[92%] flex-col pt-1 text-md">
             <SkeletonLine className="w-full" />
             <SkeletonLine className="w-3/5" />
           </div>

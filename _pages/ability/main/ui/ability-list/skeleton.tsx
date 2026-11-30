@@ -26,8 +26,8 @@ export default function AbilityListSkeleton({
               <Skeleton className="h-6 w-12 rounded-md" />
             </div>
           </div>
-          {/* 설명 두 줄 자리(h-10.5). 짧은 설명이 많아 막대는 한 줄만 */}
-          <div className="h-10.5 max-w-[90%] text-md">
+          {/* 설명 두 줄 자리(h-11). 짧은 설명이 많아 막대는 한 줄만 */}
+          <div className="h-11 max-w-[90%] text-md">
             <SkeletonLine className="w-4/5" />
           </div>
         </li>
