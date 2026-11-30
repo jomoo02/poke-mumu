@@ -1,11 +1,13 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { cn } from '@/_shared/lib/cn';
 import { useCloseOutsideMedia } from '@/_shared/lib/use-close-outside-media';
+import { Button } from '@/_shared/ui/button';
 import {
   Drawer,
+  DrawerClose,
   DrawerContent,
   DrawerFooter,
   DrawerHeader,
@@ -16,10 +18,8 @@ import {
 import { MAX_MD_QUERY } from '../../lib/breakpoint';
 import { useFilterParam } from '../../model/filter';
 import AllFilterBody from './all-filter-body';
-import AllFilterFooter from './all-filter-footer';
 import AllFilterTrigger from './all-filter-trigger';
 import { ALL_FILTER_TITLE, type AllFilterProps } from './filter-props';
-import { Button } from '@/_shared/ui/button';
 
 // md 미만: 아래 드로어 (높이 85dvh, 끌어 내려 닫기). 타일 한 줄 4개
 export default function AllFilterDrawer({
@@ -28,6 +28,8 @@ export default function AllFilterDrawer({
 }: AllFilterProps) {
   const [open, setOpen] = useState(false);
   const { selectedItems, resetFilters, isFilterActive } = useFilterParam();
+  // 초기화하면 그 버튼이 막혀 포커스를 잃으므로 '보기'로 옮긴다
+  const doneRef = useRef<HTMLButtonElement>(null);
 
   useCloseOutsideMedia(MAX_MD_QUERY, open, () => setOpen(false));
 
@@ -53,30 +55,30 @@ export default function AllFilterDrawer({
           </DrawerTitle>
         </DrawerHeader>
         <AllFilterBody filterCounts={filterCounts} className={cn('px-6')} />
-        {/* 바닥에 붙으므로 아래 여백에 홈 표시줄 영역을 더한다 */}
+        {/* [초기화][N개 보기]. 고르는 즉시 반영되므로 '보기'는 닫기만 한다 */}
         <DrawerFooter className="flex-row px-6 pt-4">
           <Button
             variant="secondary"
             disabled={!isFilterActive}
-            onClick={resetFilters}
-            className={cn('h-12 cursor-pointer rounded-lg text-base', 'px-6')}
+            onClick={() => {
+              resetFilters();
+              doneRef.current?.focus();
+            }}
+            className="h-12 cursor-pointer rounded-lg px-6 text-base"
           >
             초기화
           </Button>
-          <Button
-            onClick={() => setOpen(false)}
-            className={cn('h-12 cursor-pointer rounded-lg text-base', 'flex-1')}
-          >
-            {resultLabel}
-          </Button>
+          <DrawerClose
+            render={
+              <Button
+                ref={doneRef}
+                className="h-12 flex-1 cursor-pointer rounded-lg text-base"
+              >
+                {resultLabel}
+              </Button>
+            }
+          />
         </DrawerFooter>
-        {/* <AllFilterFooter
-          canReset={isFilterActive}
-          onReset={resetFilters}
-          resultLabel={resultLabel}
-          onDone={() => setOpen(false)}
-          className={cn('px-4 ')}
-        /> */}
       </DrawerContent>
     </Drawer>
   );

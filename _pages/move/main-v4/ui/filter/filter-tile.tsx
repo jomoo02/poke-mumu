@@ -42,7 +42,7 @@ function FilterTile({
       className={cn(
         'cursor-pointer font-medium text-foreground transition-none active:not-aria-[haspopup]:translate-y-0',
         'hover:bg-input/30 aria-pressed:bg-input/30 dark:hover:bg-input/40 dark:aria-pressed:bg-input/40',
-        'flex aspect-square max-h-20 h-full py-2 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-xl text-sm',
+        'flex aspect-square max-h-20 h-full  w-full min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-0',
         className,
       )}
       {...props}
