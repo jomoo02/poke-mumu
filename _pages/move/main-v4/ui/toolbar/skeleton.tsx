@@ -16,14 +16,14 @@ export default function ToolbarSkeleton() {
   return (
     <div aria-hidden className={TOOLBAR_GRID_CLASS_NAME}>
       <Skeleton className={cn(SEARCH_BAR_SIZE_CLASS_NAME, 'rounded-4xl')} />
-      {/* 필터 줄: ⚙ (md 미만 44px · md 이상 36px) + md 이상 그룹 버튼 둘 */}
+      {/* 필터 줄: ⚙ (md 미만 44px · md 이상 40px) + md 이상 그룹 버튼 둘 */}
       <div className={cn('flex min-w-0 items-center gap-2')}>
-        <Skeleton className={cn('size-11 shrink-0 rounded-full md:size-9')} />
+        <Skeleton className={cn('size-11 shrink-0 rounded-full md:size-10')} />
         <Skeleton
-          className={cn('h-9 w-19.5 shrink-0 rounded-full max-md:hidden')}
+          className={cn('h-10 w-19.5 shrink-0 rounded-full max-md:hidden')}
         />
         <Skeleton
-          className={cn('h-9 w-19.5 shrink-0 rounded-full max-md:hidden')}
+          className={cn('h-10 w-19.5 shrink-0 rounded-full max-md:hidden')}
         />
       </div>
       {/* 개수 · 정렬 (정렬 트리거 높이 h-8.5) */}
