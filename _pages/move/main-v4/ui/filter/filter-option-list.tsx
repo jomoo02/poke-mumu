@@ -1,13 +1,14 @@
+import { DamageClassIcon } from '@/_entities/damage-class';
+import { TypeIcon } from '@/_entities/type';
+
 import type { MoveFilterGroup, MoveFilterOption } from '../../model/filter';
-import type { MoveFilterCounts } from '../../model/move-results';
+import type { MoveFilterCounts } from '../../model/filter';
 import {
   MOVE_FILTER_GROUP_TITLE,
   useFilterOptions,
   useFilterParam,
 } from '../../model/filter';
 import { FilterTile, FilterTileGrid } from './filter-tile';
-import { DamageClassIcon } from '@/_entities/damage-class';
-import { TypeIcon } from '@/_entities/type';
 
 interface FilterOptionListProps {
   group: MoveFilterGroup;

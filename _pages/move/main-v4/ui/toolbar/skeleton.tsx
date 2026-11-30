@@ -1,0 +1,36 @@
+import { cn } from '@/_shared/lib/cn';
+import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
+
+import {
+  COUNT_SORT_CLASS_NAME,
+  SEARCH_BAR_SIZE_CLASS_NAME,
+  TOOLBAR_GRID_CLASS_NAME,
+} from './toolbar-layout';
+
+/**
+ * Toolbar와 같은 grid로 자리를 잡는다. 칩 줄은 고른 필터가 있을 때만이라 그리지 않는다.
+ *   md 미만: [검색 ······][⚙] / 개수 ······ 정렬
+ *   md 이상: [검색][⚙][타입][분류] ······ 개수 | 정렬
+ */
+export default function ToolbarSkeleton() {
+  return (
+    <div aria-hidden className={TOOLBAR_GRID_CLASS_NAME}>
+      <Skeleton className={cn(SEARCH_BAR_SIZE_CLASS_NAME, 'rounded-4xl')} />
+      {/* 필터 줄: ⚙ (md 미만 44px · md 이상 36px) + md 이상 그룹 버튼 둘 */}
+      <div className={cn('flex min-w-0 items-center gap-2')}>
+        <Skeleton className={cn('size-11 shrink-0 rounded-full md:size-9')} />
+        <Skeleton
+          className={cn('h-9 w-19.5 shrink-0 rounded-full max-md:hidden')}
+        />
+        <Skeleton
+          className={cn('h-9 w-19.5 shrink-0 rounded-full max-md:hidden')}
+        />
+      </div>
+      {/* 개수 · 정렬 (정렬 트리거 높이 h-8.5) */}
+      <div className={cn(COUNT_SORT_CLASS_NAME, 'h-8.5 text-sm')}>
+        <SkeletonLine className={cn('w-14')} />
+        <SkeletonLine className={cn('w-16')} />
+      </div>
+    </div>
+  );
+}

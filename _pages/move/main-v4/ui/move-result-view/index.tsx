@@ -1,0 +1,49 @@
+import type { ListMove } from '../../model/move';
+import type { MoveSort, SortKey } from '../../model/sort';
+import ResultEmpty from './result-empty';
+import MoveGridList from './move-grid-list';
+import { MOVE_TABLE_COLUMNS } from './move-table-columns';
+import { Table } from './table';
+
+interface MoveResultViewProps {
+  // 이번 페이지의 기술 (필터·정렬·페이지를 거친 결과)
+  moves: readonly ListMove[];
+  sortState: MoveSort;
+  // 표 머리글을 눌렀을 때 (같은 열이면 방향을 뒤집는다)
+  onSort: (sortKey: SortKey) => void;
+}
+
+// 줄 key (모듈 상수: 렌더마다 새 함수를 만들지 않게)
+const getMoveKey = (move: ListMove) => move.identifier;
+
+/**
+ * 기술 결과 보기. 둘 다 그리고 CSS로 하나만 보인다:
+ *   lg 미만: 카드 목록 (정렬은 툴바의 정렬 버튼)
+ *   lg 이상: 표 (머리글을 눌러 정렬)
+ * 결과가 없으면 카드 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다
+ */
+export default function MoveResultView({
+  moves,
+  sortState,
+  onSort,
+}: MoveResultViewProps) {
+  return (
+    <>
+      <div className="lg:hidden">
+        {moves.length === 0 ? <ResultEmpty /> : <MoveGridList moves={moves} />}
+      </div>
+      <div className="hidden lg:block">
+        <Table
+          columns={MOVE_TABLE_COLUMNS}
+          rows={moves}
+          getRowKey={getMoveKey}
+          sortState={sortState}
+          onSort={onSort}
+          empty={<ResultEmpty />}
+        />
+      </div>
+    </>
+  );
+}
+
+export { default as MoveResultViewSkeleton } from './skeleton';

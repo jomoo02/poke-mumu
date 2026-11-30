@@ -13,7 +13,7 @@ import {
 } from '../../model/filter';
 import FilterOptionList from './filter-option-list';
 import { MD_QUERY } from '../../lib/breakpoint';
-import type { MoveFilterCounts } from '../../model/move-results';
+import type { MoveFilterCounts } from '../../model/filter';
 import { Button } from '@/_shared/ui/button';
 import { ChevronDownIcon } from 'lucide-react';
 
@@ -55,8 +55,11 @@ export default function FilterPopover({
   filterCounts,
 }: FilterPopoverProps) {
   const [open, setOpen] = useState(false);
+
   const { filter } = useFilterParam();
+
   const count = filter[group].length;
+
   const { label, ariaLabel } = getGroupButtonLabel(group, count);
 
   useCloseOutsideMedia(MD_QUERY, open, () => setOpen(false));
@@ -66,11 +69,12 @@ export default function FilterPopover({
       <PopoverTrigger
         render={
           <Button
-            variant="outline"
+            variant="secondary"
             className={cn(
-              'shrink-0 cursor-pointer dark:bg-card max-md:hidden group flex',
+              'shrink-0 cursor-pointer max-md:hidden group flex',
+              'bg-input/50 dark:bg-input/70 text-foreground hover:bg-input/80 dark:hover:bg-input aria-expanded:bg-input/80 dark:aria-expanded:bg-input',
               count > 0 &&
-                'border-primary bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground aria-expanded:bg-primary/80 aria-expanded:text-primary-foreground dark:bg-primary dark:hover:bg-primary/80 dark:aria-expanded:bg-primary/80',
+                'border-transparent bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground aria-expanded:bg-primary/80 aria-expanded:text-primary-foreground dark:bg-primary dark:hover:bg-primary/80 dark:aria-expanded:bg-primary/80',
             )}
             aria-label={ariaLabel}
           >

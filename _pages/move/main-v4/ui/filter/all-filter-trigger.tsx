@@ -24,30 +24,40 @@ export default function AllFilterTrigger({
   return (
     <Button
       data-filter-trigger
-      variant="outline"
+      variant={'secondary'}
       size="icon"
       aria-label={
         selectedCount > 0
           ? `${ALL_FILTER_TITLE}, ${selectedCount}개 선택됨`
           : ALL_FILTER_TITLE
       }
-      className={cn('relative shrink-0 cursor-pointer dark:bg-card', className)}
+      className={cn(
+        'relative shrink-0 cursor-pointer group',
+        'bg-input/50 dark:bg-input/70 text-foreground hover:bg-input/80 dark:hover:bg-input aria-expanded:bg-input/80 dark:aria-expanded:bg-input',
+        selectedCount > 0 &&
+          'bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground aria-expanded:bg-primary/80 aria-expanded:text-primary-foreground dark:bg-primary dark:hover:bg-primary/80 dark:aria-expanded:bg-primary/80',
+
+        className,
+      )}
       {...props}
     >
       <SlidersHorizontalIcon
         aria-hidden
-        className={cn('size-4.25 md:size-4 text-foreground/70')}
+        className={cn(
+          'size-4.25 md:size-4 text-foreground/70',
+          selectedCount > 0 && 'text-primary-foreground',
+        )}
       />
-      {selectedCount > 0 && (
+      {/* {selectedCount > 0 && (
         <span
           aria-hidden
           className={cn(
-            'absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-xs leading-none font-semibold text-primary-foreground',
+            'absolute -top-1 -right-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-background px-1 text-xs leading-none font-semibold text-foreground',
           )}
         >
           {selectedCount}
         </span>
-      )}
+      )} */}
     </Button>
   );
 }

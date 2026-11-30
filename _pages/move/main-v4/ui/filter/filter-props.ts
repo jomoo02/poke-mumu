@@ -1,4 +1,4 @@
-import type { MoveFilterCounts } from '../../model/move-results';
+import type { MoveFilterCounts } from '../../model/filter';
 
 // 통합 필터 [⚙] 제목, 트리거 접근 이름
 export const ALL_FILTER_TITLE = '필터';

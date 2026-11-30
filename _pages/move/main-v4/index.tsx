@@ -32,7 +32,7 @@ export default function MoveMainPageV4() {
       </PageLayoutHeaderTitle>
       <Suspense
         fallback={
-          <PageLayoutSection className="mt-0">
+          <PageLayoutSection className="mt-3">
             <PageViewSkeleton />
           </PageLayoutSection>
         }
@@ -51,7 +51,7 @@ async function MoveMainContent() {
   ]);
 
   return (
-    <PageLayoutSection className="mt-0">
+    <PageLayoutSection className="mt-3">
       <FilterOptionsProvider
         options={toMoveFilterOptions(types, damageClasses)}
       >

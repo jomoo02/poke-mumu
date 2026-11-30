@@ -1,0 +1,56 @@
+import { memo } from 'react';
+
+import { cn } from '@/_shared/lib/cn';
+
+import type { TableColumn } from './table-column';
+import {
+  ALIGN_CLASS_NAME,
+  BODY_CELL_CLASS_NAME,
+  BODY_ROW_CLASS_NAME,
+  CELL_CLASS_NAME,
+  GRID_ROW_CLASS_NAME,
+} from './table-layout';
+
+interface TableRowProps<Row, K extends string> {
+  row: Row;
+  columns: readonly TableColumn<Row, K>[];
+}
+
+/**
+ * 본문 줄 하나. 셀 내용은 열 설정의 cell이 정한다.
+ * 줄 전체를 누르게 하려면 한 셀에 after:absolute inset-0 링크를 둔다 (BODY_ROW_CLASS_NAME의 relative가 기준)
+ */
+function TableRow<Row, K extends string>({
+  row,
+  columns,
+}: TableRowProps<Row, K>) {
+  return (
+    <div
+      role="row"
+      className={cn(
+        GRID_ROW_CLASS_NAME,
+        BODY_ROW_CLASS_NAME,
+        'hover:bg-muted/70',
+      )}
+    >
+      {columns.map(({ id, align = 'left', cell, cellClassName }) => (
+        <div
+          key={id}
+          role="cell"
+          className={cn(
+            CELL_CLASS_NAME,
+            BODY_CELL_CLASS_NAME,
+            ALIGN_CLASS_NAME[align],
+            cellClassName,
+          )}
+        >
+          {cell(row)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// memo는 제네릭을 잃으므로 원래 타입으로 되돌린다.
+// 페이지가 바뀌어도 같은 행(row 참조)·같은 열 설정이면 다시 그리지 않는다
+export default memo(TableRow) as typeof TableRow;

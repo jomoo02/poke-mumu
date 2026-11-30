@@ -1,18 +1,22 @@
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
 
-interface MoveListSkeletonProps {
+import {
+  MOVE_CARD_FRAME_CLASS_NAME,
+  MOVE_GRID_LIST_CLASS_NAME,
+} from './move-grid-list-layout';
+
+interface MoveGridListSkeletonProps {
   count: number;
 }
 
-// MoveCard와 같은 카드 모양·글꼴 크기·간격으로 자리를 잡는다
-export default function MoveListSkeleton({ count }: MoveListSkeletonProps) {
+// MoveCard와 같은 카드 틀·글꼴 크기·간격으로 자리를 잡는다: 이름 ···· [아이콘][아이콘] / 수치 셋 / 설명 두 줄
+export default function MoveGridListSkeleton({
+  count,
+}: MoveGridListSkeletonProps) {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+    <ul aria-hidden className={MOVE_GRID_LIST_CLASS_NAME}>
       {Array.from({ length: count }, (_, index) => (
-        <li
-          key={index}
-          className="flex h-full flex-col px-5 gap-1.5 py-4.5 rounded-3xl bg-card border"
-        >
+        <li key={index} className={MOVE_CARD_FRAME_CLASS_NAME}>
           <div className="flex gap-3.5">
             <div className="flex flex-1 items-center text-base">
               <SkeletonLine className="w-24" />
@@ -29,7 +33,7 @@ export default function MoveListSkeleton({ count }: MoveListSkeletonProps) {
               <SkeletonLine key={statIndex} className="w-14" />
             ))}
           </div>
-          {/* 설명 두 줄 자리(pt-2 + h-12.5). 모바일 폭에선 대부분 두 줄 */}
+          {/* 설명 두 줄 자리 (MoveCard의 pt-2 + h-12.5) */}
           <div className="flex h-12.5 max-w-[92%] flex-col pt-2 text-md">
             <SkeletonLine className="w-full" />
             <SkeletonLine className="w-3/5" />

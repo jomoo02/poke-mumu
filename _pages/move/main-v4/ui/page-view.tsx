@@ -10,9 +10,7 @@ import { useScrollToResultsTop } from '../lib/use-scroll-to-results-top';
 import type { ListMove } from '../model/move';
 import { useMoveResults } from '../model/move-results';
 import { useSortParam } from '../model/sort';
-import MoveList from './move-list';
-import MoveTable from './move-table';
-import ResultEmpty from './result-empty';
+import MoveResultView from './move-result-view';
 import { Toolbar } from './toolbar';
 
 interface PageViewProps {
@@ -40,7 +38,7 @@ export default function PageView({ moves }: PageViewProps) {
         <section
           ref={sectionRef}
           // 툴바 → 콘텐츠(카드·표) 16px
-          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-4"
+          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-4 md:gap-y-6"
         >
           {/* 검색 / 버튼 줄(전체 · 그룹 · 정렬) / 고른 칩 */}
           <Toolbar
@@ -52,22 +50,13 @@ export default function PageView({ moves }: PageViewProps) {
               onSelectOrder: selectOrder,
             }}
           />
-          {/* 결과가 없으면 카드 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
-          <div className="lg:hidden">
-            {totalCount === 0 ? (
-              <ResultEmpty />
-            ) : (
-              <MoveList moves={pageMoves} sortKey={sortState.sort} />
-            )}
-          </div>
-          <div className="hidden lg:block">
-            <MoveTable
-              moves={pageMoves}
-              sortState={sortState}
-              onSort={toggleSort}
-              empty={<ResultEmpty />}
-            />
-          </div>
+
+          {/* 결과: lg 미만 카드 / lg 이상 표 (빈 결과 안내 포함) */}
+          <MoveResultView
+            moves={pageMoves}
+            sortState={sortState}
+            onSort={toggleSort}
+          />
           {/* 목록 아래: 페이지 이동 (결과 수는 툴바에만) */}
           {totalCount > 0 && (
             <PaginationNav
