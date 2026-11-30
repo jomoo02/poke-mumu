@@ -38,7 +38,7 @@ export default function PageView({ moves }: PageViewProps) {
         <section
           ref={sectionRef}
           // 툴바 → 콘텐츠(카드·표) 16px
-          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-4 md:gap-y-6"
+          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
           {/* 검색 / 버튼 줄(전체 · 그룹 · 정렬) / 고른 칩 */}
           <Toolbar

@@ -41,8 +41,8 @@ function FilterTile({
       onClick={onPressedChange}
       className={cn(
         'cursor-pointer font-medium text-foreground transition-none active:not-aria-[haspopup]:translate-y-0',
-        'hover:bg-accent aria-pressed:bg-accent dark:hover:bg-accent',
-        'flex aspect-square max-h-20 h-full py-2 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-lg text-sm',
+        'hover:bg-accent/50 aria-pressed:bg-accent dark:hover:bg-accent/70 dark:aria-pressed:bg-accent',
+        'flex aspect-square max-h-20 h-full py-2 w-full min-w-0 flex-col items-center justify-center gap-2 rounded-xl text-sm',
         className,
       )}
       {...props}

@@ -38,14 +38,14 @@ function getGroupButtonLabel(group: MoveFilterGroup, count: number) {
 }
 
 /**
- * 팝오버 폭: 타일 하나 84px 기준 (타일 × n + 간격 6 × (n-1) + 안쪽 여백 10 × 2)
- *   타입 5열 = 420 + 24 + 20 = 464px (w-116)
- *   분류 3열 = 252 + 12 + 20 = 284px (w-71)
+ * 팝오버 폭: 타일 하나 80px 기준 (타일 × n + 간격 6 × (n-1) + 안쪽 여백 10 × 2)
+ *   타입 5열 = 400 + 24 + 20 = 444px (w-111)
+ *   분류 3열 = 240 + 12 + 20 = 272px (w-68)
  */
 const POPOVER_LAYOUT: Record<MoveFilterGroup, { width: string; grid: string }> =
   {
-    type: { width: cn('w-116'), grid: cn('grid-cols-5') },
-    damageClass: { width: cn('w-71'), grid: cn('grid-cols-3') },
+    type: { width: cn('w-111'), grid: cn('grid-cols-5') },
+    damageClass: { width: cn('w-68'), grid: cn('grid-cols-3') },
   };
 
 // md 이상: 버튼 아래 팝오버 (그 그룹 선택지만, 제목·초기화 없음. 바깥을 누르거나 Esc로 닫는다).

@@ -48,7 +48,7 @@ export default function SortOptionList({
             className={cn(
               'flex w-full cursor-pointer flex-row items-center justify-between gap-x-3.5 rounded-xl px-3 py-2 text-md transition-none',
               'hover:bg-accent active:bg-accent dark:hover:bg-accent dark:active:bg-accent',
-              isSelected ? 'h-15' : 'h-11',
+              isSelected ? 'h-16 md:h-15' : 'h-12 md:h-11',
             )}
           >
             <span aria-hidden className={cn('flex min-w-0 flex-col text-left')}>

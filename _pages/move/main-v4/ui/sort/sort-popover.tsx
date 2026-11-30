@@ -37,7 +37,7 @@ export default function SortPopover({
           />
         }
       />
-      <PopoverContent align="end" className={cn('w-64 gap-1 px-2 py-2.5')}>
+      <PopoverContent align="end" className={cn('w-62 gap-1 px-2 py-2.5')}>
         <PopoverTitle className={cn('sr-only')}>정렬</PopoverTitle>
         <SortOptionList
           sortState={sortState}
