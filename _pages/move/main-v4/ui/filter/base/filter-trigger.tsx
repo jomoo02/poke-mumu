@@ -48,7 +48,7 @@ export function FilterTrigger({
       aria-label={active ? `${title}, ${selectedCount}개 선택됨` : title}
       className={cn(
         TRIGGER_CLASS_NAME,
-        'relative',
+        'relative transition-none',
         active && TRIGGER_ACTIVE_CLASS_NAME,
         className,
       )}
@@ -86,7 +86,7 @@ export function FilterGroupTrigger({
       }
       className={cn(
         TRIGGER_CLASS_NAME,
-        'flex',
+        'flex transition-none',
         active && TRIGGER_ACTIVE_CLASS_NAME,
         className,
       )}

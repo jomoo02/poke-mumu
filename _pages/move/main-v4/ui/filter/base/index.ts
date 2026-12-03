@@ -2,6 +2,5 @@
 export { FilterDialog } from './filter-dialog';
 export { FilterDrawer } from './filter-drawer';
 export { FilterGroupPopover } from './filter-group-popover';
-export { FilterOption, FilterOptionGrid } from './filter-option';
-export { FilterTile, FilterTileGrid } from './filter-tile';
+export { FilterOption } from './filter-option';
 export { focusVisibleFilterTrigger } from './focus-filter-trigger';

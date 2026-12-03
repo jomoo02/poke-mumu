@@ -52,11 +52,11 @@ export function FilterDialog({
           />
         }
       />
-      <DialogContent className="flex max-h-[85dvh] flex-col sm:max-w-lg">
+      <DialogContent className="flex max-h-[85dvh] flex-col sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-xl font-semibold">{title}</DialogTitle>
         </DialogHeader>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-1 -mx-1">
           {children}
         </div>
         <DialogFooter className="flex-row sm:justify-stretch">

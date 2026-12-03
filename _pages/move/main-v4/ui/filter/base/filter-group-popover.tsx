@@ -48,7 +48,7 @@ export function FilterGroupPopover({
           />
         }
       />
-      <PopoverContent aria-label={title} className={cn('p-2.5', className)}>
+      <PopoverContent aria-label={title} className={cn('p-4', className)}>
         {children}
       </PopoverContent>
     </Popover>
