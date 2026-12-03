@@ -46,7 +46,7 @@ export default function ScrollToTopButton({
       inert={!visible}
       onClick={handleClick}
       className={cn(
-        'hidden sm:flex fixed cursor-pointer flex-col bottom-4.75 right-4.75 transition-all duration-300 items-center justify-center ',
+        'hidden sm:flex fixed cursor-pointer flex-col bottom-4.75 right-4 sm:right-6 lg:right-4.5 transition-all duration-300 items-center justify-center ',
         visible
           ? 'opacity-100 translate-x-0 pointer-events-auto'
           : 'opacity-0 translate-x-4 pointer-events-none',
