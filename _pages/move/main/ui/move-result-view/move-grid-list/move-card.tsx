@@ -7,6 +7,7 @@ import { TypeIcon } from '@/_entities/type';
 import { DamageClassIcon } from '@/_entities/damage-class';
 
 import type { ListMove } from '../../../model/move';
+import DamageClassEmpty from '../damage-class-empty';
 import { MOVE_CARD_FRAME_CLASS_NAME } from './move-grid-list-layout';
 
 interface MoveCardProps {
@@ -36,8 +37,11 @@ function MoveCard({ move }: MoveCardProps) {
         </span>
         <div className="flex shrink-0 gap-1">
           <TypeIcon type={move.type} />
-          {move.damageClass && (
+          {move.damageClass ? (
             <DamageClassIcon damageClass={move.damageClass} />
+          ) : (
+            // 카드 호버 배경(muted)에 묻히지 않게 글자색을 옅게 깐다
+            <DamageClassEmpty className="bg-muted/90 text-foreground/70" />
           )}
         </div>
       </div>

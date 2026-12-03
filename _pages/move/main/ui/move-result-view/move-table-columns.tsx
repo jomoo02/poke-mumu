@@ -13,6 +13,7 @@ import { TypeIcon } from '@/_entities/type';
 import type { ListMove } from '../../model/move';
 import type { SortKey } from '../../model/sort';
 
+import DamageClassEmpty from './damage-class-empty';
 import type { TableColumn } from './table';
 
 type MoveTableColumn = TableColumn<ListMove, SortKey>;
@@ -73,15 +74,11 @@ export const MOVE_TABLE_COLUMNS: readonly MoveTableColumn[] = [
     id: 'damageClass',
     header: '분류',
     width: 'minmax(4.5rem,0.6fr)',
-    // Z·다이맥스 기술은 분류가 없다. '-'는 스크린리더가 '대시'로 읽으므로 '없음'으로 읽힌다
     cell: (move) =>
       move.damageClass ? (
         <DamageClassIcon damageClass={move.damageClass} />
       ) : (
-        <>
-          <span aria-hidden>-</span>
-          <span className="sr-only">없음</span>
-        </>
+        <DamageClassEmpty />
       ),
     cellClassName: ICON_CELL_CLASS_NAME,
     skeleton: ICON_SKELETON,
