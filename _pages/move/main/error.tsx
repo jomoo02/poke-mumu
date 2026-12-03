@@ -6,7 +6,6 @@ import Link from 'next/link';
 import { Button } from '@/_shared/ui/button';
 import {
   PageLayoutContainer,
-  PageLayoutHeader,
   PageLayoutHeaderTitle,
   PageLayoutSection,
 } from '@/_shared/ui/page-layout';
@@ -20,17 +19,17 @@ interface MoveMainErrorProps {
 
 // 라우트 error.tsx가 연결하는 클라이언트 public API.
 // 페이지(index.tsx)는 서버 전용 조회를 import하므로 클라이언트 경계를 따로 둔다.
-// 에러 경계가 페이지 전체를 대신하므로 제목은 페이지와 같게 다시 그린다
+// 에러 경계가 페이지 전체를 대신하므로 h1도 페이지와 같게 다시 그린다 (보이는 제목은 레이아웃의 breadcrumb)
 export default function MoveMainError({ error, retry }: MoveMainErrorProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <PageLayoutContainer>
-      <PageLayoutHeader>
-        <PageLayoutHeaderTitle>{PAGE_TITLE}</PageLayoutHeaderTitle>
-      </PageLayoutHeader>
+    <PageLayoutContainer className="pt-0 lg:pt-0">
+      <PageLayoutHeaderTitle className="sr-only">
+        {PAGE_TITLE}
+      </PageLayoutHeaderTitle>
       <PageLayoutSection className="mt-0">
         <div role="alert" className="flex flex-col items-center gap-3 py-12">
           <div className="flex flex-col items-center gap-0.5">

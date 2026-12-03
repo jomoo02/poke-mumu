@@ -53,7 +53,6 @@ const toListMove = (dto: ValidMoveDto): ListMove => ({
     identifier: dto.typeIdentifier,
     nameKo: dto.typeNameKo,
   },
-  // Z·다이맥스 기술은 자기 분류가 없다
   damageClass:
     dto.damageClassId != null &&
     dto.damageClassIdentifier != null &&
@@ -64,15 +63,12 @@ const toListMove = (dto: ValidMoveDto): ListMove => ({
           nameKo: dto.damageClassNameKo,
         }
       : null,
-  // 변화 기술 일부가 power를 null이 아닌 0으로 갖고 있어 '위력 없음'으로 정규화한다
-  // (0을 그대로 두면 위력 정렬에서 null 기술과 섞이고 화면에도 0이 노출된다)
   power: dto.power === 0 ? null : dto.power,
   accuracy: dto.accuracy,
   pp: dto.pp,
   description: dto.description ?? '',
 });
 
-// 기술 전체 (목록에 보이는 값만). 정렬은 화면에서 한다
 export const getListMoves = async (): Promise<ListMove[]> => {
   'use cache';
 

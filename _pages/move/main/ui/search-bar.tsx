@@ -14,16 +14,12 @@ import {
 
 import { useKeywordParam } from '../model/search';
 
-const SEARCH_PLACEHOLDER = '기술 검색';
+const SEARCH_PLACEHOLDER = '기술 이\u200B름으로 검색';
 
 interface SearchBarProps {
   className?: string;
 }
 
-/**
- * [🔍 기술 검색   ✕]
- * 검색어는 URL 상태라 부모에게서 받지 않고 훅으로 읽는다
- */
 export default function SearchBar({ className }: SearchBarProps) {
   const { keyword, setKeyword } = useKeywordParam();
 
@@ -35,37 +31,52 @@ export default function SearchBar({ className }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <InputGroup className={cn('h-11', className)}>
-      <InputGroupAddon align="inline-start">
-        <SearchIcon aria-hidden className="size-4.75" />
-      </InputGroupAddon>
-      <InputGroupInput
-        ref={inputRef}
-        placeholder={SEARCH_PLACEHOLDER}
-        className="h-full"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        onCompositionEnd={onCompositionEnd}
-        autoComplete="off"
-        // 모바일 키보드의 엔터를 '검색'으로 (type="search"는 브라우저 자체 ✕가 하나 더 생겨 쓰지 않는다)
-        enterKeyHint="search"
-        aria-label="기술 이름 검색"
-      />
-      {/* 오른쪽 여백은 기본값(pr-4): ✕ 중심이 돋보기 중심과 같은 거리(약 26px)가 된다 */}
-      <InputGroupAddon align="inline-end">
-        {/* 입력값이 있을 때만. 지운 뒤 버튼이 사라지므로 포커스를 입력창으로 돌려 바로 다시 입력할 수 있게 한다 */}
-        <InputGroupButton
-          onClick={() => {
-            clear();
-            inputRef.current?.focus();
-          }}
-          aria-label="검색어 지우기"
-          size="icon-sm"
-          className={value === '' ? 'hidden' : 'flex rounded-lg'}
-        >
-          <XIcon className="size-5" aria-hidden />
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+    /**
+     * 검색은 입력하는 즉시 반영된다 (필터와 같다). form은 Enter(모바일 키보드의 '검색' 키)를 받기 위한 것:
+     * 이미 반영된 상태라 새로 할 일은 없고, 입력창에서 포커스를 빼 모바일 키보드를 닫아 결과가 보이게 한다.
+     * 조합 중(한글)이던 글자는 포커스가 빠지며 조합이 끝나 onCompositionEnd로 반영된다.
+     * role="search": 보조기술의 '검색' 랜드마크
+     */
+    <form
+      role="search"
+      onSubmit={(event) => {
+        event.preventDefault();
+        inputRef.current?.blur();
+      }}
+      className={cn('min-w-0', className)}
+    >
+      <InputGroup className="h-full">
+        <InputGroupAddon align="inline-start">
+          <SearchIcon aria-hidden className="size-4.75" />
+        </InputGroupAddon>
+        <InputGroupInput
+          ref={inputRef}
+          type="search"
+          placeholder={SEARCH_PLACEHOLDER}
+          className="h-full [&::-webkit-search-cancel-button]:appearance-none"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          onCompositionEnd={onCompositionEnd}
+          autoComplete="off"
+          enterKeyHint="search"
+          aria-label="기술 검색"
+        />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton
+            onClick={() => {
+              clear();
+              inputRef.current?.focus();
+            }}
+            aria-label="검색어 지우기"
+            size="icon-sm"
+            className={
+              value === '' ? 'hidden' : 'flex rounded-lg cursor-pointer'
+            }
+          >
+            <XIcon className="size-5" aria-hidden />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </form>
   );
 }

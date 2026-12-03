@@ -1,12 +1,15 @@
+import SortDrawer from './sort-drawer';
+import SortMenu from './sort-menu';
 import type { SortProps } from './sort-props';
-import SortDropdownMenu from './sort-dropdown-menu';
-import SortSheet from './sort-sheet';
 
-export default function Sort(props: SortProps) {
+export type { SortProps } from './sort-props';
+
+// 정렬 버튼 [이름순 ⌄]: md 미만은 드로어, md 이상은 메뉴 (트리거는 CSS로 하나만 보인다)
+export default function SortPanel(props: SortProps) {
   return (
-    <div className="flex shrink-0">
-      <SortSheet {...props} />
-      <SortDropdownMenu {...props} />
-    </div>
+    <>
+      <SortDrawer {...props} />
+      <SortMenu {...props} />
+    </>
   );
 }

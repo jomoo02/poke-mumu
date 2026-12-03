@@ -1,7 +1,5 @@
-import MoveMainPageV2 from '@/_pages/move/main-v2';
-import MoveMainPageV3 from '@/_pages/move/main-v3';
-import MoveMainPageV4 from '@/_pages/move/main-v4';
+import MoveMainPage from '@/_pages/move/main';
 
 export default function Page() {
-  return <MoveMainPageV4 />;
+  return <MoveMainPage />;
 }

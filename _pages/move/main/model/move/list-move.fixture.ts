@@ -27,6 +27,6 @@ const makeMove = (
   };
 };
 
-const names = (list: ListMove[]) => list.map((move) => move.nameKo);
+const names = (list: readonly ListMove[]) => list.map((move) => move.nameKo);
 
 export { makeMove, names };

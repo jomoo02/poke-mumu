@@ -10,12 +10,8 @@ import { useScrollToResultsTop } from '../lib/use-scroll-to-results-top';
 import type { ListMove } from '../model/move';
 import { useMoveResults } from '../model/move-results';
 import { useSortParam } from '../model/sort';
-import MoveList from './move-list';
-import MoveTable from './move-table';
-import ResultCount from './result-count';
-import ResultEmpty from './result-empty';
-import Sort from './sort';
-import Toolbar from './toolbar';
+import MoveResultView from './move-result-view';
+import { Toolbar } from './toolbar';
 
 interface PageViewProps {
   moves: ListMove[];
@@ -24,8 +20,7 @@ interface PageViewProps {
 export default function PageView({ moves }: PageViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
 
-  const { pageMoves, page, totalPages, totalCount, filterCounts } =
-    useMoveResults(moves);
+  const { pageMoves, page, totalPages, totalCount } = useMoveResults(moves);
 
   useReloadScrollRestoration();
 
@@ -36,45 +31,31 @@ export default function PageView({ moves }: PageViewProps) {
 
   return (
     <>
-      <ScrollToTopButton />
-      <div className="flex flex-col">
-        <Toolbar
-          resultCount={totalCount}
-          filterCounts={filterCounts}
-          sortState={sortState}
-          onSelectKey={selectKey}
-          onSelectOrder={selectOrder}
-        />
+      {/* 모바일에도 띄운다 (목록 끝 여백은 index.tsx의 pb-20) */}
+      <ScrollToTopButton className="flex" />
+      <div className="flex flex-col gap-y-2">
         <section
           ref={sectionRef}
-          className="flex flex-col gap-y-4 w-full scroll-mt-(--header-height)"
+          // 툴바 → 콘텐츠(카드·표) 16px
+          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
-          {/* 결과 줄 (md 미만): 개수 + 정렬. md 이상은 필터 줄 끝의 [개수 | 정렬] */}
-          <div className="flex h-9.5 items-center justify-between gap-3 md:hidden">
-            <ResultCount count={totalCount} />
-            <Sort
-              sortState={sortState}
-              onSelectKey={selectKey}
-              onSelectOrder={selectOrder}
-            />
-          </div>
+          {/* 검색 / 버튼 줄(전체 · 그룹 · 정렬) / 고른 칩 */}
+          <Toolbar
+            resultCount={totalCount}
+            sort={{
+              sortState,
+              onSelectKey: selectKey,
+              onSelectOrder: selectOrder,
+            }}
+          />
 
-          {/* 결과가 없으면 카드 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
-          <div className="lg:hidden">
-            {totalCount === 0 ? (
-              <ResultEmpty />
-            ) : (
-              <MoveList moves={pageMoves} />
-            )}
-          </div>
-          <div className="hidden lg:block">
-            <MoveTable
-              moves={pageMoves}
-              sortState={sortState}
-              onSort={toggleSort}
-              empty={<ResultEmpty />}
-            />
-          </div>
+          {/* 결과: lg 미만 카드 / lg 이상 표 (빈 결과 안내 포함) */}
+          <MoveResultView
+            moves={pageMoves}
+            sortState={sortState}
+            onSort={toggleSort}
+          />
+          {/* 목록 아래: 페이지 이동 (결과 수는 툴바에만) */}
           {totalCount > 0 && (
             <PaginationNav
               page={page}

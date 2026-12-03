@@ -5,6 +5,7 @@ export type {
 } from './filter-option';
 export {
   MOVE_FILTER_GROUPS,
+  MOVE_FILTER_GROUP_TITLE,
   MOVE_FILTER_RULES,
   mapFilterGroups,
   toMoveFilterOptions,

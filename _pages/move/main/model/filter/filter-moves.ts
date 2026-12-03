@@ -49,9 +49,9 @@ const matchesGroup = (
 
 // 모든 그룹의 조건을 만족하는 기술만 남긴다 (그룹 사이 AND). 고른 게 없으면 그대로
 const filterMoves = (
-  moves: ListMove[],
+  moves: readonly ListMove[],
   values: MoveFilterValues,
-): ListMove[] => {
+): readonly ListMove[] => {
   const activeGroups = MOVE_FILTER_GROUPS.filter(
     (group) => values[group].length > 0,
   );

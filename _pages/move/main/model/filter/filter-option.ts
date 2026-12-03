@@ -15,6 +15,12 @@ const MOVE_FILTER_GROUPS = ['type', 'damageClass'] as const;
 
 type MoveFilterGroup = (typeof MOVE_FILTER_GROUPS)[number];
 
+// 그룹 이름 (패널 섹션 제목 · 그룹 버튼 · 접근 이름)
+const MOVE_FILTER_GROUP_TITLE: Record<MoveFilterGroup, string> = {
+  type: '타입',
+  damageClass: '분류',
+};
+
 // 그룹마다 값을 만든다. 그룹별 Record(URL 키·해석·초기화)는 모두 이것으로 만들어
 // 그룹을 추가하면 따라온다 (Object.fromEntries는 키 타입을 잃어 여기서만 단언한다)
 const mapFilterGroups = <T>(
@@ -95,6 +101,7 @@ export type {
 
 export {
   MOVE_FILTER_GROUPS,
+  MOVE_FILTER_GROUP_TITLE,
   MOVE_FILTER_RULES,
   mapFilterGroups,
   toMoveFilterOptions,
