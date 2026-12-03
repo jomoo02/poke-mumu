@@ -53,7 +53,7 @@ export default function SortDrawer({
         </DrawerHeader>
         <div
           className={cn(
-            'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-3',
+            'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-3 py-1 -my-1',
           )}
         >
           <SortOptionList

@@ -23,7 +23,7 @@ interface FilterGroupPopoverProps {
 
 /**
  * [타입 ⌄] 버튼 아래 팝오버 (그 그룹 선택지만, 제목·초기화 없음. 바깥을 누르거나 Esc로 닫는다).
- * modal: 열린 동안 페이지 스크롤·바깥 조작을 막는다 (정렬 팝오버와 같다)
+ * modal: 열린 동안 페이지 스크롤·바깥 조작을 막는다 (정렬 메뉴와 같다)
  */
 export function FilterGroupPopover({
   title,

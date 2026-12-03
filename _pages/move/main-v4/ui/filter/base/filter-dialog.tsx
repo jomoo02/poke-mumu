@@ -28,7 +28,7 @@ interface FilterDialogProps extends FilterActionsProps {
   children: ReactNode;
 }
 
-// 가운데 다이얼로그 (폭 512, 높이는 화면 85%까지, 안에서 스크롤) + [⚙] 트리거
+// 가운데 다이얼로그 (폭 448, 높이는 화면 85%까지, 안에서 스크롤) + [⚙] 트리거
 export function FilterDialog({
   title,
   selectedCount,

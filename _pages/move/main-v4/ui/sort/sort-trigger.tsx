@@ -14,7 +14,7 @@ interface SortTriggerProps extends Omit<
 
 /**
  * 정렬 트리거 [이름순 ⌄]: 테두리 없는 글자 버튼, 열리면 ⌄가 뒤집힌다.
- * Drawer·PopoverTrigger가 render로 넘기는 props(onClick·ref·aria-*)까지 받는다
+ * Drawer·DropdownMenuTrigger가 render로 넘기는 props(onClick·ref·aria-*)까지 받는다
  */
 export default function SortTrigger({
   label,
