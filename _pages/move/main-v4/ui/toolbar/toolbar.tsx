@@ -9,7 +9,6 @@ import {
   useScrollEdges,
 } from '../../lib/use-scroll-edges';
 import { MOVE_FILTER_GROUPS, useFilterParam } from '../../model/filter';
-import type { MoveFilterCounts } from '../../model/filter';
 import { getSortLabel } from '../../model/sort';
 import SearchBar from '../search-bar';
 import {
@@ -24,8 +23,6 @@ import { AllFilter, FilterPopover } from '../filter';
 interface ToolbarProps {
   // 지금 결과 수 (개수 줄 · 패널 아래 버튼 'N개 보기')
   resultCount: number;
-  // 고르면 나올 기술 수 (0이면 흐리게)
-  filterCounts: MoveFilterCounts;
   // 정렬 상태와 바꾸기 (개수 옆 정렬 패널)
   sort: SortProps;
 }
@@ -47,11 +44,7 @@ const COUNT_LABEL = '기술';
  * 같은 알림에 지금 정렬을 숨김 글자로 붙인다: 정렬은 개수를 바꾸지 않아 따로 읽히지 않으므로 '기술 902개, 위력 높은 순'으로 함께 읽힌다
  * 칩이 없어도 숨기기만 한다: 마지막 칩을 지운 뒤 포커스를 ⚙로 옮기는 FilterChipGroup이 남아 있어야 해서
  */
-export default function Toolbar({
-  resultCount,
-  filterCounts,
-  sort,
-}: ToolbarProps) {
+export default function Toolbar({ resultCount, sort }: ToolbarProps) {
   const resultLabel = `${resultCount.toLocaleString('ko-KR')}개 보기`;
   const { selectedItems } = useFilterParam();
 
@@ -76,13 +69,9 @@ export default function Toolbar({
           SCROLL_FADE_CLASS_NAME,
         )}
       >
-        <AllFilter resultLabel={resultLabel} filterCounts={filterCounts} />
+        <AllFilter resultLabel={resultLabel} />
         {MOVE_FILTER_GROUPS.map((group) => (
-          <FilterPopover
-            key={group}
-            group={group}
-            filterCounts={filterCounts}
-          />
+          <FilterPopover key={group} group={group} />
         ))}
       </div>
       {/* 개수 · 정렬: md 미만은 맨 아래 머리말 줄, md 이상은 첫 줄 오른쪽 끝 */}

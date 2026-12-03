@@ -20,8 +20,7 @@ interface PageViewProps {
 export default function PageView({ moves }: PageViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
 
-  const { pageMoves, page, totalPages, totalCount, filterCounts } =
-    useMoveResults(moves);
+  const { pageMoves, page, totalPages, totalCount } = useMoveResults(moves);
 
   useReloadScrollRestoration();
 
@@ -43,7 +42,6 @@ export default function PageView({ moves }: PageViewProps) {
           {/* 검색 / 버튼 줄(전체 · 그룹 · 정렬) / 고른 칩 */}
           <Toolbar
             resultCount={totalCount}
-            filterCounts={filterCounts}
             sort={{
               sortState,
               onSelectKey: selectKey,

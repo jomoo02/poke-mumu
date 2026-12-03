@@ -26,8 +26,7 @@ interface MoveResults {
 
 /**
  * 검색한 목록에서 필터 → 정렬 → 현재 페이지.
- * 검색은 여기서 하지 않는다: 검색어가 바뀔 때만 한 번 하고(useMoveResults),
- * 그 목록을 이 결과와 필터 선택지 개수(countFilterOptions)가 함께 쓴다
+ * 검색은 여기서 하지 않는다: 검색어가 바뀔 때만 한 번 하고(useMoveResults), 그 목록을 받는다
  */
 const computeMoveResults = (
   searched: readonly ListMove[],

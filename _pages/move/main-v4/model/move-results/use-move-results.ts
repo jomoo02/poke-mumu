@@ -1,14 +1,14 @@
 import { useDeferredValue, useMemo } from 'react';
 
 import type { ListMove } from '../move';
-import { countFilterOptions, useFilterParam } from '../filter';
+import { useFilterParam } from '../filter';
 import { filterMovesByKeyword, useKeywordParam } from '../search';
 import { useSortParam } from '../sort';
 import { usePageParam } from '../url-state';
 import { computeMoveResults, type MoveConditions } from './move-results';
 
 /**
- * 지금 URL 조건의 결과: 검색 → 필터 → 정렬 → 현재 페이지, 그리고 필터 선택지 옆 숫자.
+ * 지금 URL 조건의 결과: 검색 → 필터 → 정렬 → 현재 페이지.
  * 조건은 useDeferredValue로 늦춰 받는다. 검색어를 칠 때 입력창은 바로 바뀌고,
  * 목록은 뒤에서 다시 그려 다음 키 입력이 오면 버리고 새로 그린다
  */
@@ -32,16 +32,8 @@ export function useMoveResults(moves: readonly ListMove[]) {
     [moves, deferred.keyword],
   );
 
-  const results = useMemo(
+  return useMemo(
     () => computeMoveResults(searched, deferred),
     [searched, deferred],
   );
-
-  // 필터 선택지 옆 숫자 (정렬·페이지와 상관없어 검색 결과·필터가 바뀔 때만 센다)
-  const filterCounts = useMemo(
-    () => countFilterOptions(searched, deferred.filter),
-    [searched, deferred.filter],
-  );
-
-  return { ...results, filterCounts };
 }

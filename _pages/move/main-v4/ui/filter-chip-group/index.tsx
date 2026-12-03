@@ -11,7 +11,7 @@ import {
   useScrollEdges,
 } from '../../lib/use-scroll-edges';
 import { useFilterParam } from '../../model/filter';
-import { focusVisibleFilterTrigger } from '../../lib/focus-filter-trigger';
+import { focusVisibleFilterTrigger } from '../filter';
 
 interface FilterChipGroupProps {
   getFocusRoot: () => HTMLElement | null;

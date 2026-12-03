@@ -1,33 +1,28 @@
 import { DamageClassIcon } from '@/_entities/damage-class';
 import { TypeIcon } from '@/_entities/type';
 
-import type { MoveFilterGroup, MoveFilterOption } from '../../model/filter';
-import type { MoveFilterCounts } from '../../model/filter';
 import {
   MOVE_FILTER_GROUP_TITLE,
   useFilterOptions,
   useFilterParam,
+  type MoveFilterGroup,
+  type MoveFilterOption,
 } from '../../model/filter';
-import { FilterTile, FilterTileGrid } from './filter-tile';
+import { FilterTile, FilterTileGrid } from './base';
 
 interface FilterOptionListProps {
   group: MoveFilterGroup;
-  // 고르면 나올 기술 수 (0이면 흐리게)
-  filterCounts: MoveFilterCounts;
   // 타일 묶음에 붙는다 (줄 수 grid-cols-N 등)
   className?: string;
 }
 
-// 그룹 하나의 선택지 타일 [아이콘 / 이름]. 고르는 즉시 반영, 고르면 나올 기술이 없으면 흐리게 (고를 수는 있다)
+// 그룹 하나의 선택지 타일 [아이콘 / 이름]. 고르는 즉시 반영
 export default function FilterOptionList({
   group,
-  filterCounts,
   className,
 }: FilterOptionListProps) {
   const options = useFilterOptions();
   const { filter, toggleFilter } = useFilterParam();
-
-  const isEmpty = (value: string) => (filterCounts[group][value] ?? 0) === 0;
 
   return (
     <FilterTileGrid
@@ -41,7 +36,6 @@ export default function FilterOptionList({
           onPressedChange={() => toggleFilter(group, option.value)}
           label={option.label}
           icon={<OptionIcon option={option} />}
-          empty={isEmpty(option.value)}
         />
       ))}
     </FilterTileGrid>

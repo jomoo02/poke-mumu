@@ -20,9 +20,6 @@ export {
   getSelectedFilterItems,
 } from './filter-moves';
 
-export type { MoveFilterCounts } from './filter-counts';
-export { countFilterOptions } from './filter-counts';
-
 export { filterSearchParams, FILTER_RESET_PATCH } from './filter-search-params';
 export { useFilterParam } from './use-filter-param';
 export {
