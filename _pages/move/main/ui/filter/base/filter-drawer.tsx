@@ -28,7 +28,7 @@ interface FilterDrawerProps extends FilterActionsProps {
   children: ReactNode;
 }
 
-// 아래 드로어 (높이 85dvh, 끌어 내려 닫기) + [⚙] 트리거
+// 아래 드로어 (높이는 내용만큼, 화면 85%까지, 안에서 스크롤. 끌어 내려 닫기) + [⚙] 트리거
 export function FilterDrawer({
   title,
   selectedCount,
@@ -52,7 +52,7 @@ export function FilterDrawer({
           />
         }
       />
-      <DrawerContent className="max-w-160 rounded-t-3xl rounded-b-none [--drawer-content-height:85dvh] [--drawer-inset:0px] sm:mx-auto">
+      <DrawerContent className="max-w-160 rounded-t-3xl rounded-b-none [--drawer-inset:0px] data-[swipe-axis=y]:[--drawer-content-max-height:85dvh] sm:mx-auto">
         <DrawerHeader className="pb-4">
           <DrawerTitle className="text-xl font-semibold">{title}</DrawerTitle>
         </DrawerHeader>

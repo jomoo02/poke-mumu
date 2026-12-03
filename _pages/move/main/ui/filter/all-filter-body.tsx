@@ -14,7 +14,7 @@ import OptionIcon from './option-icon';
 
 /**
  * 통합 필터 내용: 필터 그룹을 모두 펼쳐 둔다 (아코디언 없음).
- * 선택지 한 줄 3개 (드로어·다이얼로그 공통), 화면 344px 이하는 2개
+ * 선택지 한 줄 3개 (드로어·다이얼로그 공통), 화면 369px 이하는 2개
  */
 export default function AllFilterBody() {
   const { filter } = useFilterParam();
@@ -67,7 +67,7 @@ function GroupOptionList({ group }: { group: MoveFilterGroup }) {
     <div
       role="group"
       aria-label={MOVE_FILTER_GROUP_TITLE[group]}
-      // max-[345px]은 345px 미만 (344px까지 2열)
+      // max-[370px]은 370px 미만 (369px까지 2열)
       className="grid grid-cols-3 gap-2.5 max-[370px]:grid-cols-2"
     >
       {options[group].map((option) => (
