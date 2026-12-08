@@ -40,7 +40,7 @@ export default function SearchBar({ className }: SearchBarProps) {
      * role="search": 보조기술의 '검색' 랜드마크
      */
     <Form
-      action="/move"
+      action="/move/all"
       // 제출로 이동하지 않으므로 미리 받지 않는다
       prefetch={false}
       role="search"

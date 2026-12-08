@@ -22,7 +22,7 @@ function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
     <ol
       data-slot="breadcrumb-list"
       className={cn(
-        'flex flex-wrap items-center gap-3 text-sm wrap-break-word text-foreground/70',
+        'flex flex-wrap items-center gap-3 wrap-break-word text-muted-foreground text-md font-medium',
         className,
       )}
       {...props}
@@ -50,10 +50,7 @@ function BreadcrumbLink({
     defaultTagName: 'a',
     props: mergeProps<'a'>(
       {
-        className: cn(
-          'font-medium transition-colors hover:text-foreground',
-          className,
-        ),
+        className: cn('transition-colors hover:text-foreground', className),
       },
       props,
     ),

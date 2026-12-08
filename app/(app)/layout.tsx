@@ -17,7 +17,7 @@ export default function MainLayout({ children, breadcrumb }: MainLayoutProps) {
           <main className="flex-1">
             {/* 본문 맨 위 (제목 자리). 폭·좌우 여백은 PageLayoutContainer와 같다. 슬롯이 비면 숨긴다 */}
             <div className="mx-auto w-full max-w-318 px-4 py-4 empty:hidden sm:px-6">
-              {breadcrumb}
+              <div className="py-1">{breadcrumb}</div>
             </div>
             {children}
           </main>

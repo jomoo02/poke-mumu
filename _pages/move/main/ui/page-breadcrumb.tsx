@@ -7,14 +7,14 @@ import {
 
 import { PAGE_TITLE } from '../config';
 
-// 기술 목록 경로: [기술]. 제목 자리를 대신하므로 글자를 키운다 (h1은 페이지에 sr-only로 남는다)
+// 기술 허브 경로: [기술]. 제목 자리를 대신하므로 글자를 키운다 (h1은 페이지에 sr-only로 남는다)
 // @breadcrumb 슬롯(app/(app)/@breadcrumb/move)이 그린다
 export default function MoveBreadcrumb() {
   return (
     <Breadcrumb>
       <BreadcrumbList>
         <BreadcrumbItem>
-          <BreadcrumbPage className="text-base">{PAGE_TITLE}</BreadcrumbPage>
+          <BreadcrumbPage className="text-md">{PAGE_TITLE}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
