@@ -11,7 +11,6 @@ description: 'UI 구현 시 지켜야 할 FSD 배치, URL state, 가상화, 호�
 ## FSD 배치
 
 - 페이지별 로직은 해당 view 슬라이스의 model/ 안에 둔다.
-- app/(admin)/admin/ 경로는 FSD 미적용, flat 구조.
 
 ## Next.js 렌더링 규칙
 
