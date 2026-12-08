@@ -167,6 +167,13 @@ move_latest_fallback
    - 쓰지 않던 `getAllRecentMoves`와 `app/pages/move-identifier/`는 지웠다. 이제 코드에서 `move_current`를 읽는 곳이 없다(`types_db.ts` 제외).
    - 주의: `move_latest.version_group_id`는 값을 가져온 버전이라 챔피언스 기술이면 23이다. 배우는 포켓몬 조회 같은 본편 버전 기준에 쓰지 않는다.
 4. **지우기**: 사용처 0건 확인 → 성능 열 백업 테이블 → `move_current` 삭제 → 성능 열 DROP → `types_db.ts` 다시 생성 후 `tsc`.
+   - 2026-12-08 완료 (마이그레이션 `drop_move_current_and_move_stat_columns`). 3단계 코드 배포 뒤 API 로그에서 `move_current` 요청이 끊긴 것을 확인하고 적용했다.
+   - 지운 열: `type_id`, `damage_class_id`, `target_id`, `power`, `pp`, `accuracy`, `priority`, `effect_chance`, `description` (FK 3개·인덱스 2개 함께 삭제).
+     `move`에 남은 열: `id`, `created_at`, `identifier`, `name_ko/en/ja`, `generation`, `variant_id`, `move_number`, `contest_*`, `is_contact`.
+   - 백업: `move_stat_backup_20261208` (902행, RLS 켜고 정책 없음 = service role만). 기술 상세 페이지 작업이 끝나면 지운다.
+   - 검증: `move_latest` 902행 전체 해시가 적용 전후 같음, 출처 분포 515/386/1 그대로, `tsc` 통과, 운영·로컬 `/move/all`·상세 정상.
+   - 이관 완료. 기술의 현재 값은 `move_latest` 하나만 본다. 외부 수집 파이프라인이 `move` 성능 열에 쓰고 있었다면 `version_move`로 바꿔야 한다.
+
 
 ## 1단계 결과 (2026-12-08 적용)
 
