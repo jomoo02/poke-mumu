@@ -28,6 +28,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           ability_number: number;
           created_at?: string;
@@ -56,6 +57,28 @@ export type Database = {
         };
         Relationships: [];
       };
+      acquisition_method: {
+        Row: {
+          id: number;
+          identifier: string;
+          name_ko: string;
+          sort_order: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          identifier: string;
+          name_ko: string;
+          sort_order: number;
+        };
+        Update: {
+          id?: never;
+          identifier?: string;
+          name_ko?: string;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
       champions_move: {
         Row: {
           accuracy: number | null;
@@ -75,6 +98,7 @@ export type Database = {
           target_id: number | null;
           type_id: number | null;
         };
+        ComputedFields: never;
         Insert: {
           accuracy?: number | null;
           base_move_id?: number | null;
@@ -115,35 +139,42 @@ export type Database = {
           {
             foreignKeyName: 'champions_move_base_move_id_fkey';
             columns: ['base_move_id'];
-            isOneToOne: false;
+            isOneToOne: true;
             referencedRelation: 'move';
             referencedColumns: ['id'];
           },
           {
             foreignKeyName: 'champions_move_base_move_id_fkey';
             columns: ['base_move_id'];
-            isOneToOne: false;
+            isOneToOne: true;
             referencedRelation: 'move_current';
             referencedColumns: ['id'];
           },
           {
             foreignKeyName: 'champions_move_base_move_id_fkey';
             columns: ['base_move_id'];
-            isOneToOne: false;
+            isOneToOne: true;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'champions_move_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: true;
             referencedRelation: 'poke_move_la_view';
             referencedColumns: ['move_id'];
           },
           {
             foreignKeyName: 'champions_move_base_move_id_fkey';
             columns: ['base_move_id'];
-            isOneToOne: false;
+            isOneToOne: true;
             referencedRelation: 'poke_move_vm_view';
             referencedColumns: ['move_id'];
           },
           {
             foreignKeyName: 'champions_move_base_move_id_fkey';
             columns: ['base_move_id'];
-            isOneToOne: false;
+            isOneToOne: true;
             referencedRelation: 'poke_move_za_view';
             referencedColumns: ['move_id'];
           },
@@ -212,12 +243,47 @@ export type Database = {
           },
         ];
       };
+      champions_move_property_map: {
+        Row: {
+          base_move_id: number;
+          created_at: string;
+          property_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          base_move_id: number;
+          created_at?: string;
+          property_id: number;
+        };
+        Update: {
+          base_move_id?: number;
+          created_at?: string;
+          property_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'champions_move_property_map_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: false;
+            referencedRelation: 'champions_move';
+            referencedColumns: ['base_move_id'];
+          },
+          {
+            foreignKeyName: 'champions_move_property_map_property_id_fkey';
+            columns: ['property_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_property';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       champions_poke_move: {
         Row: {
           id: number;
           move_id: number;
           poke_key: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           move_id: number;
@@ -241,6 +307,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'champions_poke_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -309,6 +382,7 @@ export type Database = {
           id: number;
           jam: number | null;
         };
+        ComputedFields: never;
         Insert: {
           appeal?: number | null;
           description_en?: string | null;
@@ -333,6 +407,7 @@ export type Database = {
           name_ja: string | null;
           name_ko: string | null;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           identifier: string;
@@ -357,6 +432,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           identifier: string;
@@ -380,6 +456,7 @@ export type Database = {
           id: number;
           poke_key: string;
         };
+        ComputedFields: never;
         Insert: {
           dex_number: number;
           dex_region_id: number;
@@ -444,6 +521,7 @@ export type Database = {
           id: number | null;
           poke_key: string | null;
         };
+        ComputedFields: never;
         Insert: {
           dex_number?: number | null;
           dex_region_id?: number | null;
@@ -465,6 +543,7 @@ export type Database = {
           game_group_ko: string;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           description: string;
           game_group: string;
@@ -488,6 +567,7 @@ export type Database = {
           region_ko: string | null;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           identifier: string;
@@ -522,6 +602,7 @@ export type Database = {
           region: string | null;
           region_ko: string | null;
         };
+        ComputedFields: never;
         Insert: {
           dex_group_id?: number | null;
           id?: number | null;
@@ -546,6 +627,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           identifier: string;
@@ -566,6 +648,7 @@ export type Database = {
         Row: {
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           id: number;
         };
@@ -581,6 +664,7 @@ export type Database = {
           key: string;
           value: string;
         };
+        ComputedFields: never;
         Insert: {
           evolution_detail_id: number;
           id?: never;
@@ -611,6 +695,7 @@ export type Database = {
           sort_order: number;
           trigger: string;
         };
+        ComputedFields: never;
         Insert: {
           display: string;
           evolution_node_id: number;
@@ -643,6 +728,7 @@ export type Database = {
           poke_key: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           evolution_chain_id: number;
           id?: never;
@@ -726,6 +812,7 @@ export type Database = {
           name_ko: string;
           short_ko: string | null;
         };
+        ComputedFields: never;
         Insert: {
           form_group_id?: number | null;
           id?: number;
@@ -763,6 +850,7 @@ export type Database = {
           name_ko: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           id?: never;
           identifier: string;
@@ -778,6 +866,34 @@ export type Database = {
           name_ja?: string;
           name_ko?: string;
           sort_order?: number;
+        };
+        Relationships: [];
+      };
+      location: {
+        Row: {
+          dlc: string | null;
+          id: number;
+          identifier: string;
+          name_en: string;
+          name_ko: string | null;
+          region: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          dlc?: string | null;
+          id?: never;
+          identifier: string;
+          name_en: string;
+          name_ko?: string | null;
+          region: string;
+        };
+        Update: {
+          dlc?: string | null;
+          id?: never;
+          identifier?: string;
+          name_en?: string;
+          name_ko?: string | null;
+          region?: string;
         };
         Relationships: [];
       };
@@ -806,6 +922,7 @@ export type Database = {
           type_id: number;
           variant_id: number | null;
         };
+        ComputedFields: never;
         Insert: {
           accuracy?: number | null;
           contest_effect_id?: number | null;
@@ -950,6 +1067,7 @@ export type Database = {
       };
       move_change_log: {
         Row: {
+          champions_version: string | null;
           created_at: string;
           field: string;
           id: number;
@@ -958,7 +1076,9 @@ export type Database = {
           old_value: string | null;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
+          champions_version?: string | null;
           created_at?: string;
           field: string;
           id?: number;
@@ -968,6 +1088,7 @@ export type Database = {
           version_group_id: number;
         };
         Update: {
+          champions_version?: string | null;
           created_at?: string;
           field?: string;
           id?: number;
@@ -989,6 +1110,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_change_log_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -1021,6 +1149,249 @@ export type Database = {
           },
         ];
       };
+      move_effect: {
+        Row: {
+          effect_ko: string;
+          from_version_group_id: number;
+          id: number;
+          move_id: number;
+          series: string;
+          source_rev_id: number | null;
+          to_version_group_id: number | null;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          effect_ko: string;
+          from_version_group_id: number;
+          id?: never;
+          move_id: number;
+          series: string;
+          source_rev_id?: number | null;
+          to_version_group_id?: number | null;
+          updated_at?: string;
+        };
+        Update: {
+          effect_ko?: string;
+          from_version_group_id?: number;
+          id?: never;
+          move_id?: number;
+          series?: string;
+          source_rev_id?: number | null;
+          to_version_group_id?: number | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'move_effect_from_version_group_id_fkey';
+            columns: ['from_version_group_id'];
+            isOneToOne: false;
+            referencedRelation: 'version_group';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_effect_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_effect_to_version_group_id_fkey';
+            columns: ['to_version_group_id'];
+            isOneToOne: false;
+            referencedRelation: 'version_group';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      move_latest_fallback: {
+        Row: {
+          accuracy: number | null;
+          damage_class_id: number | null;
+          description: string;
+          effect_chance: number | null;
+          move_id: number;
+          note: string | null;
+          power: number | null;
+          pp: number | null;
+          priority: number;
+          target_id: number;
+          type_id: number;
+          updated_at: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          accuracy?: number | null;
+          damage_class_id?: number | null;
+          description: string;
+          effect_chance?: number | null;
+          move_id: number;
+          note?: string | null;
+          power?: number | null;
+          pp?: number | null;
+          priority?: number;
+          target_id: number;
+          type_id: number;
+          updated_at?: string;
+        };
+        Update: {
+          accuracy?: number | null;
+          damage_class_id?: number | null;
+          description?: string;
+          effect_chance?: number | null;
+          move_id?: number;
+          note?: string | null;
+          power?: number | null;
+          pp?: number | null;
+          priority?: number;
+          target_id?: number;
+          type_id?: number;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'move_latest_fallback_damage_class_id_fkey';
+            columns: ['damage_class_id'];
+            isOneToOne: false;
+            referencedRelation: 'damage_class';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_damage_class_id_fkey';
+            columns: ['damage_class_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['damage_class_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_damage_class_id_fkey';
+            columns: ['damage_class_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['damage_class_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_damage_class_id_fkey';
+            columns: ['damage_class_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['damage_class_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_target_id_fkey';
+            columns: ['target_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_target';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_type_id_fkey';
+            columns: ['type_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['type_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_type_id_fkey';
+            columns: ['type_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['type_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_type_id_fkey';
+            columns: ['type_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['type_id'];
+          },
+          {
+            foreignKeyName: 'move_latest_fallback_type_id_fkey';
+            columns: ['type_id'];
+            isOneToOne: false;
+            referencedRelation: 'type';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       move_learn_method: {
         Row: {
           created_at: string;
@@ -1030,6 +1401,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1048,6 +1420,166 @@ export type Database = {
         };
         Relationships: [];
       };
+      move_meta: {
+        Row: {
+          ailment: string | null;
+          ailment_chance: number | null;
+          always_crit: boolean;
+          crit_stage: number;
+          drain_percent: number | null;
+          flinch_chance: number | null;
+          heal_percent: number | null;
+          max_hits: number | null;
+          min_hits: number | null;
+          move_id: number;
+          ohko: boolean;
+          recoil_percent: number | null;
+          switch_effect: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          ailment?: string | null;
+          ailment_chance?: number | null;
+          always_crit?: boolean;
+          crit_stage?: number;
+          drain_percent?: number | null;
+          flinch_chance?: number | null;
+          heal_percent?: number | null;
+          max_hits?: number | null;
+          min_hits?: number | null;
+          move_id: number;
+          ohko?: boolean;
+          recoil_percent?: number | null;
+          switch_effect?: string | null;
+        };
+        Update: {
+          ailment?: string | null;
+          ailment_chance?: number | null;
+          always_crit?: boolean;
+          crit_stage?: number;
+          drain_percent?: number | null;
+          flinch_chance?: number | null;
+          heal_percent?: number | null;
+          max_hits?: number | null;
+          min_hits?: number | null;
+          move_id?: number;
+          ohko?: boolean;
+          recoil_percent?: number | null;
+          switch_effect?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_meta_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: true;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['move_id'];
+          },
+        ];
+      };
+      move_meta_stat_change: {
+        Row: {
+          chance: number | null;
+          move_id: number;
+          stages: number;
+          stat: string;
+          target: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          chance?: number | null;
+          move_id: number;
+          stages: number;
+          stat: string;
+          target: string;
+        };
+        Update: {
+          chance?: number | null;
+          move_id?: number;
+          stages?: number;
+          stat?: string;
+          target?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_la_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_vm_view';
+            referencedColumns: ['move_id'];
+          },
+          {
+            foreignKeyName: 'move_meta_stat_change_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke_move_za_view';
+            referencedColumns: ['move_id'];
+          },
+        ];
+      };
       move_property: {
         Row: {
           id: number;
@@ -1056,6 +1588,7 @@ export type Database = {
           name_ko: string | null;
           sort_order: number | null;
         };
+        ComputedFields: never;
         Insert: {
           id?: number;
           identifier: string;
@@ -1077,6 +1610,7 @@ export type Database = {
           move_id: number;
           property_id: number;
         };
+        ComputedFields: never;
         Insert: {
           move_id: number;
           property_id: number;
@@ -1098,6 +1632,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'move_property_map_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -1139,6 +1680,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1166,6 +1708,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1214,6 +1757,7 @@ export type Database = {
           type_2_id: number | null;
           weight_hg: number | null;
         };
+        ComputedFields: never;
         Insert: {
           base_happiness: number;
           capture_rate: number;
@@ -1405,6 +1949,7 @@ export type Database = {
           poke_key: string;
           slot: number | null;
         };
+        ComputedFields: never;
         Insert: {
           ability_id: number;
           condition?:
@@ -1470,6 +2015,66 @@ export type Database = {
           },
         ];
       };
+      poke_acquisition: {
+        Row: {
+          id: number;
+          location_id: number | null;
+          method_id: number;
+          note_ko: string | null;
+          poke_id: number;
+          sort_order: number;
+          version_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          location_id?: number | null;
+          method_id: number;
+          note_ko?: string | null;
+          poke_id: number;
+          sort_order?: number;
+          version_id: number;
+        };
+        Update: {
+          id?: never;
+          location_id?: number | null;
+          method_id?: number;
+          note_ko?: string | null;
+          poke_id?: number;
+          sort_order?: number;
+          version_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'poke_acquisition_location_id_fkey';
+            columns: ['location_id'];
+            isOneToOne: false;
+            referencedRelation: 'location';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poke_acquisition_method_id_fkey';
+            columns: ['method_id'];
+            isOneToOne: false;
+            referencedRelation: 'acquisition_method';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poke_acquisition_poke_id_fkey';
+            columns: ['poke_id'];
+            isOneToOne: false;
+            referencedRelation: 'poke';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poke_acquisition_version_id_fkey';
+            columns: ['version_id'];
+            isOneToOne: false;
+            referencedRelation: 'version';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       poke_effort_value: {
         Row: {
           created_at: string;
@@ -1478,6 +2083,7 @@ export type Database = {
           stat_id: number;
           value: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           id?: number;
@@ -1548,6 +2154,7 @@ export type Database = {
           poke_key: string;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           detail?: string | null;
@@ -1609,6 +2216,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poke_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -1688,6 +2302,7 @@ export type Database = {
           speed: number;
           total: number;
         };
+        ComputedFields: never;
         Insert: {
           attack: number;
           created_at?: string;
@@ -1697,7 +2312,7 @@ export type Database = {
           special_attack: number;
           special_defense: number;
           speed: number;
-          total?: number;
+          total?: never;
         };
         Update: {
           attack?: number;
@@ -1708,7 +2323,7 @@ export type Database = {
           special_attack?: number;
           special_defense?: number;
           speed?: number;
-          total?: number;
+          total?: never;
         };
         Relationships: [
           {
@@ -1753,6 +2368,7 @@ export type Database = {
           poke_key: string;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
           poke_key: string;
           version_group_id: number;
@@ -1824,6 +2440,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           base_happiness: number;
           capture_rate: number;
@@ -1885,6 +2502,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           display_order: number;
@@ -1912,6 +2530,7 @@ export type Database = {
           description_ko: string | null;
           id: number;
         };
+        ComputedFields: never;
         Insert: {
           appeal?: number | null;
           description_en?: string | null;
@@ -1936,6 +2555,7 @@ export type Database = {
           name_ja: string;
           name_ko: string;
         };
+        ComputedFields: never;
         Insert: {
           damage_class_id?: number | null;
           generation: number;
@@ -1992,6 +2612,7 @@ export type Database = {
           effective_from: number;
           effectiveness: number;
         };
+        ComputedFields: never;
         Insert: {
           attacker_type_id: number;
           defender_type_id: number;
@@ -2063,6 +2684,45 @@ export type Database = {
           },
         ];
       };
+      version: {
+        Row: {
+          id: number;
+          identifier: string;
+          name_en: string;
+          name_ja: string | null;
+          name_ko: string;
+          sort_order: number;
+          version_group_id: number;
+        };
+        ComputedFields: never;
+        Insert: {
+          id?: never;
+          identifier: string;
+          name_en: string;
+          name_ja?: string | null;
+          name_ko: string;
+          sort_order: number;
+          version_group_id: number;
+        };
+        Update: {
+          id?: never;
+          identifier?: string;
+          name_en?: string;
+          name_ja?: string | null;
+          name_ko?: string;
+          sort_order?: number;
+          version_group_id?: number;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'version_version_group_id_fkey';
+            columns: ['version_group_id'];
+            isOneToOne: false;
+            referencedRelation: 'version_group';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
       version_group: {
         Row: {
           created_at: string;
@@ -2072,8 +2732,10 @@ export type Database = {
           name_en: string;
           name_ja: string;
           name_ko: string;
+          series: string;
           sort_order: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           generation: number;
@@ -2082,6 +2744,7 @@ export type Database = {
           name_en: string;
           name_ja: string;
           name_ko: string;
+          series: string;
           sort_order: number;
         };
         Update: {
@@ -2092,6 +2755,7 @@ export type Database = {
           name_en?: string;
           name_ja?: string;
           name_ko?: string;
+          series?: string;
           sort_order?: number;
         };
         Relationships: [];
@@ -2102,6 +2766,7 @@ export type Database = {
           description: string | null;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
           created_at?: string;
           description?: string | null;
@@ -2142,6 +2807,7 @@ export type Database = {
           type_id: number;
           version_group_id: number;
         };
+        ComputedFields: never;
         Insert: {
           accuracy?: number | null;
           created_at?: string;
@@ -2221,6 +2887,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'version_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2328,6 +3001,7 @@ export type Database = {
           type_id: number | null;
           version_group_id: number | null;
         };
+        ComputedFields: never;
         Insert: {
           accuracy_agile?: number | null;
           accuracy_standard?: number | null;
@@ -2419,6 +3093,13 @@ export type Database = {
             columns: ['base_move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'version_move_legends_arceus_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2537,6 +3218,7 @@ export type Database = {
           version_group_id: number;
           za_variant: string;
         };
+        ComputedFields: never;
         Insert: {
           base_move_id: number;
           cooldown?: number | null;
@@ -2608,6 +3290,13 @@ export type Database = {
             columns: ['base_move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'version_move_legends_za_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2733,6 +3422,7 @@ export type Database = {
             weight_hg: number | null;
           } | null;
         };
+        ComputedFields: 'poke';
         Relationships: [
           {
             foreignKeyName: 'champions_poke_move_move_id_fkey';
@@ -2746,6 +3436,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'champions_poke_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2777,6 +3474,7 @@ export type Database = {
           poke: Json | null;
           poke_key: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'champions_poke_move_move_id_fkey';
@@ -2790,6 +3488,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'champions_poke_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2823,6 +3528,7 @@ export type Database = {
           node_count: number | null;
           root_count: number | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       move_current: {
@@ -2851,6 +3557,7 @@ export type Database = {
           type_name_ko: string | null;
           version_group_id: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'version_move_version_group_id_fkey';
@@ -2860,6 +3567,36 @@ export type Database = {
             referencedColumns: ['id'];
           },
         ];
+      };
+      move_latest: {
+        Row: {
+          accuracy: number | null;
+          damage_class_id: number | null;
+          damage_class_identifier: string | null;
+          damage_class_name_ko: string | null;
+          description: string | null;
+          effect_chance: number | null;
+          generation: number | null;
+          id: number | null;
+          identifier: string | null;
+          move_number: number | null;
+          name_en: string | null;
+          name_ja: string | null;
+          name_ko: string | null;
+          power: number | null;
+          pp: number | null;
+          priority: number | null;
+          source: string | null;
+          target_id: number | null;
+          target_identifier: string | null;
+          target_name_ko: string | null;
+          type_id: number | null;
+          type_identifier: string | null;
+          type_name_ko: string | null;
+          version_group_id: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
       };
       national_pokedex_with_stat: {
         Row: {
@@ -2882,6 +3619,7 @@ export type Database = {
           type_2_identifier: string | null;
           type_2_name_ko: string | null;
         };
+        ComputedFields: never;
         Relationships: [];
       };
       poke_learnset: {
@@ -2894,6 +3632,7 @@ export type Database = {
           poke_key: string | null;
           version_group_id: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'poke_move_learn_method_id_fkey';
@@ -2935,6 +3674,13 @@ export type Database = {
             columns: ['move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'poke_move_move_id_fkey';
+            columns: ['move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -2996,6 +3742,7 @@ export type Database = {
           type_name_ko: string | null;
           version_group_id: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'poke_move_poke_key_fkey';
@@ -3057,6 +3804,13 @@ export type Database = {
             foreignKeyName: 'version_move_legends_arceus_base_move_id_fkey';
             columns: ['base_move_id'];
             isOneToOne: false;
+            referencedRelation: 'move_latest';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'version_move_legends_arceus_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: false;
             referencedRelation: 'poke_move_la_view';
             referencedColumns: ['move_id'];
           },
@@ -3101,6 +3855,7 @@ export type Database = {
           type_name_ko: string | null;
           version_group_id: number | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'poke_move_poke_key_fkey';
@@ -3181,6 +3936,7 @@ export type Database = {
           za_id: number | null;
           za_variant: string | null;
         };
+        ComputedFields: never;
         Relationships: [
           {
             foreignKeyName: 'poke_move_poke_key_fkey';
@@ -3236,6 +3992,13 @@ export type Database = {
             columns: ['base_move_id'];
             isOneToOne: false;
             referencedRelation: 'move_current';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'version_move_legends_za_base_move_id_fkey';
+            columns: ['base_move_id'];
+            isOneToOne: false;
+            referencedRelation: 'move_latest';
             referencedColumns: ['id'];
           },
           {
@@ -3334,22 +4097,55 @@ export type Database = {
           effectiveness: number;
         }[];
       };
-      reset_dex_sequences: { Args: never; Returns: undefined };
-      reset_poke_metrics: { Args: never; Returns: undefined };
-      sync_move_learn_method_sequence: { Args: never; Returns: undefined };
-      sync_move_sequence: { Args: never; Returns: undefined };
-      sync_move_target_sequence: { Args: never; Returns: undefined };
-      sync_move_variant_sequence: { Args: never; Returns: undefined };
-      sync_poke_move_sequence: { Args: never; Returns: undefined };
-      sync_version_group_sequence: { Args: never; Returns: undefined };
-      sync_version_move_legends_za_sequence: {
-        Args: never;
+      reset_dex_sequences: {
+        Args: Record<PropertyKey, never>;
         Returns: undefined;
       };
-      sync_version_move_sequence: { Args: never; Returns: undefined };
-      truncate_ability_tables: { Args: never; Returns: undefined };
-      truncate_poke: { Args: never; Returns: undefined };
-      truncate_species: { Args: never; Returns: undefined };
+      reset_poke_metrics: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_move_learn_method_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_move_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_move_target_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_move_variant_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_poke_move_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_version_group_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_version_move_legends_za_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      sync_version_move_sequence: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      truncate_ability_tables: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
+      truncate_poke: { Args: Record<PropertyKey, never>; Returns: undefined };
+      truncate_species: {
+        Args: Record<PropertyKey, never>;
+        Returns: undefined;
+      };
       type_effectiveness_at: {
         Args: { target_gen?: number };
         Returns: {
@@ -3359,7 +4155,7 @@ export type Database = {
         }[];
       };
       type_effectiveness_changes: {
-        Args: never;
+        Args: Record<PropertyKey, never>;
         Returns: {
           attacker_type_id: number;
           change_kind: string;
