@@ -2,7 +2,7 @@ import { createClient } from '@/_shared/lib/supabase/client';
 
 import type { ListMove } from '../model/move';
 
-// move_current는 view라 모든 컬럼이 nullable로 생성된다
+// move_latest는 view라 모든 컬럼이 nullable로 생성된다
 interface MoveDto {
   id: number | null;
   moveNumber: number | null;
@@ -63,7 +63,7 @@ const toListMove = (dto: ValidMoveDto): ListMove => ({
           nameKo: dto.damageClassNameKo,
         }
       : null,
-  power: dto.power === 0 ? null : dto.power,
+  power: dto.power,
   accuracy: dto.accuracy,
   pp: dto.pp,
   description: dto.description ?? '',
@@ -74,7 +74,7 @@ export const getListMoves = async (): Promise<ListMove[]> => {
 
   const supabase = createClient();
 
-  const { data, error } = await supabase.from('move_current').select(
+  const { data, error } = await supabase.from('move_latest').select(
     `
       id,
       moveNumber:move_number,
