@@ -95,13 +95,16 @@ export default function ListToolbar({
       {/* 개수 · 정렬: md 미만은 맨 아래 머리말 줄, md 이상은 첫 줄 오른쪽 끝 */}
       <div className={COUNT_SORT_CLASS_NAME}>
         {/* md 이상 두 줄(20px × 2)은 검색창 높이 40px과 같아 첫 줄 높이를 늘리지 않는다 */}
-        <p aria-live="polite" className="shrink-0 text-sm md:text-right">
+        <p
+          aria-live="polite"
+          className="shrink-0 text-sm md:text-right font-medium md:font-normal text-foreground/70"
+        >
           <span className="md:block">{countSubject}</span>{' '}
           <span className="md:block">{countValue}</span>
           {/* 화면에는 정렬 버튼이 이미 보여 주므로 스크린리더에만 */}
           <span className="sr-only">{`, ${sortLabel}`}</span>
         </p>
-        <div aria-hidden className={cn('h-4 w-px bg-border max-md:hidden')} />
+        <div aria-hidden className={cn('h-7 w-px bg-border max-md:hidden')} />
         {sort}
       </div>
       {chips !== undefined && (

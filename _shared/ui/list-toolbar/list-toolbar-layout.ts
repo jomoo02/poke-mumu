@@ -26,7 +26,7 @@ const SEARCH_BAR_SIZE_CLASS_NAME = cn('h-11 min-w-0 md:h-10 md:w-64 lg:w-80');
 
 // 개수·정렬 줄: md 미만은 맨 아래 머리말 줄(줄 전체), md 이상은 첫 줄 오른쪽 끝
 const COUNT_SORT_CLASS_NAME = cn(
-  'flex min-w-0 items-center justify-between gap-3 md:justify-end',
+  'flex min-w-0 items-center justify-between gap-4 md:justify-end',
   'max-md:order-last max-md:col-span-full',
 );
 
