@@ -1,7 +1,8 @@
+import { TableSkeleton } from '@/_shared/ui/data-table';
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
 
 import PokedexCardListSkeleton from './pokedex-card-list/skeleton';
-import PokedexTableSkeleton from './pokedex-table/skeleton';
+import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 const CARD_COUNT = 4;
@@ -38,7 +39,10 @@ export default function PageViewSkeleton() {
           <PokedexCardListSkeleton count={CARD_COUNT} />
         </div>
         <div className="hidden lg:block">
-          <PokedexTableSkeleton rowCount={TABLE_ROW_COUNT} />
+          <TableSkeleton
+            columns={POKEDEX_TABLE_COLUMNS}
+            rowCount={TABLE_ROW_COUNT}
+          />
         </div>
       </div>
     </div>

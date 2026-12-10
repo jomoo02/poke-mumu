@@ -2,20 +2,25 @@
 
 import { useRef } from 'react';
 
+import {
+  useReloadScrollRestoration,
+  useScrollToResultsTop,
+} from '@/_shared/lib/list-scroll';
+import { Table } from '@/_shared/ui/data-table';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
-import { useReloadScrollRestoration } from '@/_shared/lib/list-scroll';
-import { useScrollToResultsTop } from '@/_shared/lib/list-scroll';
 import type { BaseStatsPoke } from '../model/poke';
 import { usePokeResults } from '../model/poke-results';
 import { useSortParam } from '../model/sort';
 import PokedexCardList from './pokedex-card-list';
-import PokedexTable from './pokedex-table';
+import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
 import ResultCount from './result-count';
 import ResultEmpty from './result-empty';
 import Sort from './sort';
 import Toolbar from './toolbar';
+
+const getPokeKey = (poke: BaseStatsPoke) => poke.pokeKey;
 
 interface PageViewProps {
   pokes: BaseStatsPoke[];
@@ -63,8 +68,10 @@ export default function PageView({ pokes }: PageViewProps) {
             )}
           </div>
           <div className="hidden lg:block">
-            <PokedexTable
-              pokes={pagePokes}
+            <Table
+              columns={POKEDEX_TABLE_COLUMNS}
+              rows={pagePokes}
+              getRowKey={getPokeKey}
               sortState={sortState}
               onSort={toggleSort}
               empty={<ResultEmpty />}
