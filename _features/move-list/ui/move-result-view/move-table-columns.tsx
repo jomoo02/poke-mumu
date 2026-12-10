@@ -14,7 +14,7 @@ import type { ListMove } from '../../model/move';
 import type { SortKey } from '../../model/sort';
 
 import DamageClassEmpty from './damage-class-empty';
-import type { TableColumn } from './table';
+import type { TableColumn } from '@/_shared/ui/data-table';
 
 type MoveTableColumn = TableColumn<ListMove, SortKey>;
 

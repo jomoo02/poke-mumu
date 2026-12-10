@@ -3,7 +3,7 @@ import type { MoveSort, SortKey } from '../../model/sort';
 import ResultEmpty from './result-empty';
 import MoveGridList from './move-grid-list';
 import { getMoveTableColumns } from './move-table-columns';
-import { Table } from './table';
+import { Table } from '@/_shared/ui/data-table';
 
 interface MoveResultViewProps {
   // 이번 페이지의 기술 (필터·정렬·페이지를 거친 결과)

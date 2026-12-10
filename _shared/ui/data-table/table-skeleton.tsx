@@ -11,13 +11,15 @@ import {
   GRID_ROW_CLASS_NAME,
   HEADER_GROUP_CLASS_NAME,
   HEADER_ROW_CLASS_NAME,
-  getTableColsStyle,
+  getTableStyle,
 } from './table-layout';
 
 interface TableSkeletonProps<Row, K extends string> {
   columns: readonly TableColumn<Row, K>[];
   // 화면을 채울 만큼만 (실제 한 페이지 줄 수보다 적어도 된다)
   rowCount: number;
+  // 표(Table)에 넘긴 것과 같은 값. 기본 72px
+  rowHeight?: string;
   className?: string;
 }
 // 열에 skeleton이 없을 때 쓰는 한 줄 막대
@@ -31,12 +33,13 @@ const DEFAULT_CELL_SKELETON = <SkeletonLine className="w-3/4" />;
 export default function TableSkeleton<Row, K extends string>({
   columns,
   rowCount,
+  rowHeight,
   className,
 }: TableSkeletonProps<Row, K>) {
   return (
     <div
       aria-hidden
-      style={getTableColsStyle(columns)}
+      style={getTableStyle(columns, rowHeight)}
       className={cn('w-full', className)}
     >
       <div className={HEADER_GROUP_CLASS_NAME}>

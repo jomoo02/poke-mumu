@@ -30,7 +30,8 @@ function TableRow<Row, K extends string>({
       className={cn(
         GRID_ROW_CLASS_NAME,
         BODY_ROW_CLASS_NAME,
-        'hover:bg-muted/70',
+        // 터치 기기에서는 누른 뒤 회색이 남지 않게 hover가 있는 기기에서만
+        '[@media(hover:hover)]:hover:bg-muted/70',
       )}
     >
       {columns.map(({ id, align = 'left', cell, cellClassName }) => (

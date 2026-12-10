@@ -1,6 +1,6 @@
 import { MoveGridListSkeleton } from './move-grid-list';
 import { getMoveTableColumns } from './move-table-columns';
-import { TableSkeleton } from './table';
+import { TableSkeleton } from '@/_shared/ui/data-table';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 

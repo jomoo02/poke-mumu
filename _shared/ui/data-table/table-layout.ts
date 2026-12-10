@@ -1,53 +1,65 @@
 import type { CSSProperties } from 'react';
 
-// 실제 테이블과 스켈레톤이 같은 값을 써야 로딩 전후 레이아웃이 맞는다
+import { cn } from '@/_shared/lib/cn';
 
-// header와 row가 같은 grid 템플릿(--table-cols)을 공유해 열 정렬을 맞춘다
-const GRID_ROW_CLASS = 'grid grid-cols-(--table-cols) items-center gap-5';
+import type { ColumnAlign } from './table-column';
 
-const HEADER_ROW_CLASS =
-  'sticky top-(--header-height) z-10 h-11 rounded-sm bg-muted text-sm font-medium whitespace-nowrap text-foreground/70';
+// 머리글·행·스켈레톤이 같은 값을 써야 로딩 전후로 열과 높이가 움직이지 않는다
 
-const HEAD_CELL_CLASS = 'px-3.5';
+// 모든 줄(머리글·행)이 같은 grid 템플릿을 쓴다. 템플릿 값은 --table-cols (getTableStyle)
+const GRID_ROW_CLASS_NAME = cn('grid grid-cols-(--table-cols) items-center');
 
-// relative: 셀 안의 stretched link(after:absolute inset-0)가 행 전체를 덮도록 기준을 잡는다
-const BODY_ROW_CLASS = 'relative border-b last:border-b-0';
+// 머리글 묶음: 스크롤해도 사이트 헤더 바로 아래 붙어 있는다
+const HEADER_GROUP_CLASS_NAME = cn('sticky top-(--header-height) z-10');
 
-const CELL_CLASS = 'p-3.5';
+// 머리글 줄: 높이 44, 흰 배경 + 아래 선
+const HEADER_ROW_CLASS_NAME = cn(
+  'h-11 border-b bg-background text-sm font-medium whitespace-nowrap text-foreground',
+);
 
-// 셀(본문·스켈레톤)과 일반 헤더의 가로 정렬.
-// center: 아이콘처럼 블록인 내용도 가운데 오도록 셀을 flex로 둔다
-// right: 텍스트는 text-right, 스켈레톤 막대(SkeletonLine)는 블록이라 flex 끝으로 붙인다
-const CELL_ALIGN_CLASS = {
-  left: '',
-  center: 'flex justify-center',
-  right: 'text-right **:data-[slot=skeleton-line]:justify-end',
-} as const;
+// 본문 줄: 높이 고정. 값은 --table-row-height (getTableStyle, 기본 72px).
+// 셀 내용은 그 높이 안에 들어가게 쓰는 쪽이 맞춘다 (예: 설명은 line-clamp-2).
+// relative: 셀 안의 행 전체 링크(after:absolute inset-0)가 줄 전체를 덮는 기준.
+// hover는 실제 줄(TableRow)에만 붙인다 (스켈레톤 줄은 회색이 되면 안 된다)
+const BODY_ROW_CLASS_NAME = cn(
+  'relative h-(--table-row-height) border-b bg-background last:border-b-0',
+);
 
-// 정렬 버튼이 있는 헤더 셀의 가로 정렬.
-// right: 셀을 flex로 두고 끝으로 붙인다. 버튼의 -mx-2.5 bleed가 오른쪽으로 빠져나가
-// 버튼 내용(라벨 + 아이콘)의 끝선이 아래 셀 값의 끝선과 맞는다
-const SORTABLE_HEAD_ALIGN_CLASS = {
-  left: '',
-  center: 'flex justify-center',
-  right: 'flex justify-end',
-} as const;
+// 셀·머리글 칸 공통 좌우 여백
+const CELL_CLASS_NAME = cn('min-w-0 px-4');
 
-// Tailwind는 런타임에 조립한 클래스를 생성하지 못하므로 트랙 값은 CSS 변수로 넘긴다
-const getTableColsStyle = (
+// 본문 셀 글자 크기 (머리글은 text-sm)
+const BODY_CELL_CLASS_NAME = cn('text-md');
+
+// 가로 정렬. right: 글자는 text-right, 블록(정렬 버튼·스켈레톤 막대)은 flex 끝으로
+const ALIGN_CLASS_NAME: Record<ColumnAlign, string> = {
+  left: cn(''),
+  right: cn('flex justify-end text-right'),
+};
+
+// 본문 줄 기본 높이 (72px). 더 큰 줄(큰 이미지 등)이 필요한 표만 rowHeight로 바꾼다
+const DEFAULT_ROW_HEIGHT = '4.5rem';
+
+/**
+ * Tailwind는 실행 중에 조립한 클래스를 만들지 못하므로 열 너비·줄 높이는 CSS 변수로 넘긴다.
+ * 표 바깥에 한 번만 걸면 머리글·행·스켈레톤이 같은 값을 물려받는다
+ */
+const getTableStyle = (
   columns: readonly { width: string }[],
+  rowHeight: string = DEFAULT_ROW_HEIGHT,
 ): CSSProperties =>
   ({
     '--table-cols': columns.map((column) => column.width).join(' '),
+    '--table-row-height': rowHeight,
   }) as CSSProperties;
 
 export {
-  GRID_ROW_CLASS,
-  HEADER_ROW_CLASS,
-  HEAD_CELL_CLASS,
-  BODY_ROW_CLASS,
-  CELL_CLASS,
-  CELL_ALIGN_CLASS,
-  SORTABLE_HEAD_ALIGN_CLASS,
-  getTableColsStyle,
+  ALIGN_CLASS_NAME,
+  BODY_CELL_CLASS_NAME,
+  BODY_ROW_CLASS_NAME,
+  CELL_CLASS_NAME,
+  GRID_ROW_CLASS_NAME,
+  HEADER_GROUP_CLASS_NAME,
+  HEADER_ROW_CLASS_NAME,
+  getTableStyle,
 };
