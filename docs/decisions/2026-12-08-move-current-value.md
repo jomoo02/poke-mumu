@@ -177,7 +177,7 @@ move_latest_fallback
 
 1. **추가**: `version_group.series` 열, `move_effect.scope` → `series` 이름 변경, `move_latest_fallback` 테이블, 새 뷰 `move_latest`.
    - 출처: `champions_move`(PP 제외) → `version_move` SV 행 → `move_latest_fallback`.
-     (2026-12-09: ① 출처를 `version_move`의 `series = 'champions'` 행으로 바꾼다.)
+     (2026-12-10: ① 출처를 `version_move`의 `series = 'champions'` 행으로 바꿨다.)
    - 외전을 `version_move`로 모으는 작업(공통 열 + 확장 테이블)을 하면 뷰의 출처만 바꾼다.
    - `move_current`와 비교해 차이가 위 "달라지는 점" 목록과 같은지 확인한다.
 2. **쓰기 막기 → 건너뜀**: admin(`app/(admin)`)은 쓰지 않는 예전 코드라 2026-12-08에 지웠다. 이제 `move` 성능 열에 쓰는 코드가 없다.

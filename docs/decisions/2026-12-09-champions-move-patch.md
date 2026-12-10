@@ -167,7 +167,9 @@ version_move_property
 3. **삭제**: `champions_move_property_map`, `move_property_map`, `champions_move`를 지운다. 타입 재생성 후 `tsc`.
    - **완료** (2026-12-10, `champions_move_stage3_drop_old_tables`): 지우기 직전에 `version_move`·`version_move_property`에 빠진 행 0건, 읽는 뷰 0개를 다시 확인했다.
      백업 `backup_champions_move_20261210`: `ingest.champions_move_backup_20261210`(1.2.0 원본 값 515행), `ingest.champions_move_property_map_backup_20261210`(120), `ingest.move_property_map_backup_20261210`(163).
-     타입 재생성(3개 테이블만 빠짐), `tsc` 통과. 백업 5개(1단계 2·3단계 3)는 확인 뒤 함께 지운다.
+     타입 재생성(3개 테이블만 빠짐), `tsc` 통과.
+   - **백업 정리** (2026-12-10, `drop_champions_move_migration_backups_20261210`): 지금 테이블에 모두 들어 있는 백업 4개를 지웠다.
+     `ingest.champions_move_backup_20261210`은 1.2.0 원본 값이 여기에만 있어 남긴다.
 
 ### 먼저 적용한 것
 - 2026-12-09 `fix_luster_purge_name_ko`: 러스터퍼지 한국어 이름이 SV부터 "러스트퍼지"로 잘못 들어가 있어 `move`·`version_move`(21)·`version_move_legends_za`를 "러스터퍼지"로 고쳤다. SV 이전 "라스트버지"는 그대로다.

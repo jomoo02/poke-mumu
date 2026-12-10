@@ -21,7 +21,7 @@
 
 | 경로 | 페이지 | 데이터 |
 |---|---|---|
-| `/move/game/[versionGroup]` | 버전별 기술 목록 | 있음. 레전즈 아르세우스·Z-A·챔피언스는 별도 테이블 |
+| `/move/game/[versionGroup]` | 버전별 기술 목록 | 있음. 레전즈 아르세우스·Z-A는 별도 테이블, 챔피언스는 `version_move`(23)에 패치·사용 가능 기간과 함께 (2026-12-10) |
 | `/move/game/[versionGroup]/machine` | 기술머신·비전머신·기술레코드 | 목록 있음. 입수 장소·가격 없음 |
 | `/move/game/[versionGroup]/tutor` | 기술 NPC | 목록 있음(레츠고 누락). 장소·비용 없음 |
 | `/move/language` | 언어별 기술 이름 | 한·영·일만 있음 |
@@ -72,6 +72,7 @@
 ### 버전별 기술 목록
 - `version_move`: 적·녹 ~ 스칼렛·바이올렛 21개 버전의 이름·설명·타입·위력 등.
 - 레전즈 Z-A·챔피언스는 `version_move`에 0건이다. `version_move_legends_za`(784건), `champions_move`(515건)를 쓴다.
+  (2026-12-10: 챔피언스는 `version_move`(23) 525건으로 합치고 `champions_move`를 지웠다. 패치는 `version_patch`, 쓸 수 있던 기간은 `version_move_availability`. [챔피언스 기술 저장과 패치 적용](2026-12-09-champions-move-patch.md))
   레전즈 아르세우스는 `version_move_legends_arceus`에 전용 능력치(기본·속공·강공)가 있다. 세 게임은 열 구성이 다른 표가 필요하다.
 - `is_usable`만으로는 부족하다. 사용 가능인데 배우는 포켓몬이 없는 기술이 썬·문 36, 울트라썬·울트라문 42, 소드·실드 28, 스칼렛·바이올렛 18개 등이다. 표시 기준을 정한다.
 - 1~5세대 설명은 모두 오메가루비·알파사파이어 문구와 같다. "당시 설명"으로 보여 주지 않는다.
@@ -100,6 +101,7 @@
 
 ### 성질별
 - `move_property` 9종, `move_property_map` 132건 (챔피언스는 `champions_move_property_map`).
+  (2026-12-10: 두 표를 버전별 `version_move_property`로 합쳤다. SV 163건·챔피언스 121건.)
 - 확인 필요: 성질이 세대마다 생긴 시점(베기·바람은 9세대 등). 지금은 버전 범위가 없다.
 
 ### 버전별 변경점
