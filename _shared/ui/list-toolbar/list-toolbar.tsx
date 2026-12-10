@@ -25,8 +25,9 @@ interface ListToolbarProps {
   allFilter?: ReactNode;
   // md 이상 그룹 버튼 (FilterPopovers). 넘치면 이 자리만 가로 스크롤하고 ⚙는 고정
   filterGroups?: ReactNode;
-  // 개수 ('기술 902개'). 바뀌면 스크린리더가 읽는다
-  countLabel: string;
+  // 개수: 대상('기술') · 값('902개'). md 미만은 한 줄 '기술 902개', md 이상은 두 줄 오른쪽 정렬. 바뀌면 스크린리더가 읽는다
+  countSubject: string;
+  countValue: string;
   // 지금 정렬 이름. 정렬은 개수를 바꾸지 않아 따로 읽히지 않으므로 개수 알림에 숨김 글자로 붙인다
   sortLabel: string;
   // 정렬 버튼 (SortPanel)
@@ -39,9 +40,10 @@ interface ListToolbarProps {
 /**
  * 목록 페이지 툴바: 검색 + 필터 줄 + 개수·정렬 + 고른 칩. 필터(결과를 줄인다)와 정렬(순서만 바꾼다)을 나눠 둔다.
  *   md 미만                                   md 이상
- *   [🔍 검색 ·····················][⚙²]       [🔍 검색 ······][⚙²][타입 2 ⌄][분류 ⌄ ←스크롤] ···· 기술 94개 | 이름순 ⌄
+ *   [🔍 검색 ·····················][⚙²]       [🔍 검색 ······][⚙²][타입 2 ⌄][분류 ⌄ ←스크롤] ···· 기술² | 이름순 ⌄
  *   [불꽃 ✕][물 ✕] ······ 모두 지우기       [불꽃 ✕][물 ✕] 모두 지우기
  *   기술 94개 ··················· 이름순 ⌄
+ *   (² md 이상 개수는 두 줄 오른쪽 정렬: '기술' / '94개')
  * 필터가 없으면 [🔍 검색] / 개수 ··· 정렬 (md 이상은 [🔍 검색] ········ 개수 | 정렬).
  * 한 grid로 그린다 (DOM 순서: 검색 → 필터 줄 → 개수·정렬 → 칩). 높이: md 미만 검색·⚙ 44px (손가락), md 이상 검색 40px · 버튼 36px
  */
@@ -51,7 +53,8 @@ export default function ListToolbar({
   searchLabel,
   allFilter,
   filterGroups,
-  countLabel,
+  countSubject,
+  countValue,
   sortLabel,
   sort,
   chips,
@@ -91,8 +94,10 @@ export default function ListToolbar({
       )}
       {/* 개수 · 정렬: md 미만은 맨 아래 머리말 줄, md 이상은 첫 줄 오른쪽 끝 */}
       <div className={COUNT_SORT_CLASS_NAME}>
-        <p aria-live="polite" className={cn('shrink-0 text-sm')}>
-          {countLabel}
+        {/* md 이상 두 줄(20px × 2)은 검색창 높이 40px과 같아 첫 줄 높이를 늘리지 않는다 */}
+        <p aria-live="polite" className="shrink-0 text-sm md:text-right">
+          <span className="md:block">{countSubject}</span>{' '}
+          <span className="md:block">{countValue}</span>
           {/* 화면에는 정렬 버튼이 이미 보여 주므로 스크린리더에만 */}
           <span className="sr-only">{`, ${sortLabel}`}</span>
         </p>

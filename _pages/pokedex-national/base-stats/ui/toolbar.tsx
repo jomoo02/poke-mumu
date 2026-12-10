@@ -51,7 +51,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
         <AllFilter filter={filter} resultLabel={`${count}마리 보기`} />
       }
       filterGroups={<FilterPopovers filter={filter} />}
-      countLabel={`포켓몬 ${count}마리`}
+      countSubject="포켓몬"
+      countValue={`${count}마리`}
       sortLabel={sortLabel}
       sort={
         <SortPanel

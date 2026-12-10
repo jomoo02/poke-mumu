@@ -58,7 +58,8 @@ export default function PageView({ abilities }: PageViewProps) {
           <ListToolbar
             searchPlaceholder={'특성 이\u200B름으로 검색'}
             searchLabel="특성 검색"
-            countLabel={`특성 ${totalCount.toLocaleString('ko-KR')}개`}
+            countSubject="특성"
+            countValue={`${totalCount.toLocaleString('ko-KR')}개`}
             sortLabel={sortLabel}
             sort={
               <SortPanel

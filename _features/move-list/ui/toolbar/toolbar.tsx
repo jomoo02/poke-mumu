@@ -52,7 +52,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
       searchLabel="기술 검색"
       allFilter={<AllFilter filter={filter} resultLabel={`${count}개 보기`} />}
       filterGroups={<FilterPopovers filter={filter} />}
-      countLabel={`기술 ${count}개`}
+      countSubject="기술"
+      countValue={`${count}개`}
       sortLabel={sortLabel}
       sort={
         <SortPanel
