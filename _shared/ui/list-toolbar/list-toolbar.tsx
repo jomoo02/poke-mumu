@@ -21,8 +21,6 @@ interface ListToolbarProps {
   // 검색창 안내 글자 · 접근 이름 ('기술 검색')
   searchPlaceholder: string;
   searchLabel: string;
-  // 검색 입력창 id (필터가 없는 목록의 빈 결과 초기화가 포커스를 돌려줄 곳)
-  searchInputId?: string;
   // 필터 줄: 통합 필터 ⚙ + md 이상 그룹 버튼. 없으면 검색 · 개수|정렬만
   filters?: ReactNode;
   // 개수 ('기술 902개'). 바뀌면 스크린리더가 읽는다
@@ -49,7 +47,6 @@ export default function ListToolbar({
   ref,
   searchPlaceholder,
   searchLabel,
-  searchInputId,
   filters,
   countLabel,
   sortLabel,
@@ -67,7 +64,6 @@ export default function ListToolbar({
       <ListSearchBar
         placeholder={searchPlaceholder}
         label={searchLabel}
-        inputId={searchInputId}
         className={SEARCH_BAR_SIZE_CLASS_NAME}
       />
       {hasFilters && (

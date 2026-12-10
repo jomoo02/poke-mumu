@@ -7,6 +7,7 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { Table } from '@/_shared/ui/data-table';
+import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
 import { ListToolbar } from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 import { PaginationNav } from '@/_shared/ui/pagination';
@@ -22,7 +23,6 @@ import {
 } from '../model/sort';
 import AbilityList from './ability-list';
 import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
-import ResultEmpty, { SEARCH_INPUT_ID } from './result-empty';
 
 const getAbilityKey = (ability: ListAbility) => ability.identifier;
 
@@ -58,7 +58,6 @@ export default function PageView({ abilities }: PageViewProps) {
           <ListToolbar
             searchPlaceholder={'특성 이\u200B름으로 검색'}
             searchLabel="특성 검색"
-            searchInputId={SEARCH_INPUT_ID}
             countLabel={`특성 ${totalCount.toLocaleString('ko-KR')}개`}
             sortLabel={sortLabel}
             sort={
@@ -76,7 +75,7 @@ export default function PageView({ abilities }: PageViewProps) {
           {/* 결과가 없으면 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
           <div className="lg:hidden">
             {totalCount === 0 ? (
-              <ResultEmpty />
+              <ListResultEmpty subject="특성" />
             ) : (
               <AbilityList abilities={pageAbilities} />
             )}
@@ -88,7 +87,7 @@ export default function PageView({ abilities }: PageViewProps) {
               getRowKey={getAbilityKey}
               sortState={sortState}
               onSort={toggleSort}
-              empty={<ResultEmpty />}
+              empty={<ListResultEmpty subject="특성" />}
             />
           </div>
           {totalCount > 0 && (

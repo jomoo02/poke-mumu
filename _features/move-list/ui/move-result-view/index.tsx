@@ -1,9 +1,11 @@
+import { Table } from '@/_shared/ui/data-table';
+import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
+
+import { useFilterParam } from '../../model/filter';
 import type { ListMove } from '../../model/move';
 import type { MoveSort, SortKey } from '../../model/sort';
-import ResultEmpty from './result-empty';
 import MoveGridList from './move-grid-list';
 import { getMoveTableColumns } from './move-table-columns';
-import { Table } from '@/_shared/ui/data-table';
 
 interface MoveResultViewProps {
   // 이번 페이지의 기술 (필터·정렬·페이지를 거친 결과)
@@ -30,10 +32,17 @@ export default function MoveResultView({
   onSort,
   showDescription,
 }: MoveResultViewProps) {
+  const { resetFilters } = useFilterParam();
+
+  // 초기화는 검색어와 필터를 함께 지운다
+  const empty = (
+    <ListResultEmpty subject="기술" onResetFilters={resetFilters} />
+  );
+
   return (
     <>
       <div className="lg:hidden">
-        {moves.length === 0 ? <ResultEmpty /> : <MoveGridList moves={moves} />}
+        {moves.length === 0 ? empty : <MoveGridList moves={moves} />}
       </div>
       <div className="hidden lg:block">
         <Table
@@ -42,7 +51,7 @@ export default function MoveResultView({
           getRowKey={getMoveKey}
           sortState={sortState}
           onSort={onSort}
-          empty={<ResultEmpty />}
+          empty={empty}
         />
       </div>
     </>

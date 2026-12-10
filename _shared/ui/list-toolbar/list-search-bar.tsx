@@ -21,8 +21,6 @@ interface ListSearchBarProps {
   placeholder: string;
   // 접근 이름 ('기술 검색')
   label: string;
-  // 입력창 id (빈 결과의 초기화가 포커스를 돌려줄 때)
-  inputId?: string;
   className?: string;
 }
 
@@ -30,7 +28,6 @@ interface ListSearchBarProps {
 export default function ListSearchBar({
   placeholder,
   label,
-  inputId,
   className,
 }: ListSearchBarProps) {
   const { keyword, setKeyword } = useKeywordParam();
@@ -68,7 +65,8 @@ export default function ListSearchBar({
         </InputGroupAddon>
         <InputGroupInput
           ref={inputRef}
-          id={inputId}
+          // 빈 결과의 초기화가 포커스를 돌려줄 곳 (focusListSearchInput)
+          data-list-search-input
           type="search"
           name="search"
           placeholder={placeholder}
@@ -98,4 +96,9 @@ export default function ListSearchBar({
       </InputGroup>
     </Form>
   );
+}
+
+// 목록 검색창으로 포커스를 옮긴다 (필터가 없는 목록의 빈 결과 초기화 뒤)
+export function focusListSearchInput() {
+  document.querySelector<HTMLElement>('[data-list-search-input]')?.focus();
 }
