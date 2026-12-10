@@ -31,12 +31,15 @@ export default function ListToolbarSkeleton({
           <Skeleton
             className={cn('size-11 shrink-0 rounded-full md:size-10')}
           />
-          {Array.from({ length: filterGroupCount }, (_, index) => (
-            <Skeleton
-              key={index}
-              className={cn('h-10 w-19.5 shrink-0 rounded-full max-md:hidden')}
-            />
-          ))}
+          {/* 그룹 버튼: 넘치면 잘라 낸다 (실제 툴바는 이 자리만 가로 스크롤) */}
+          <div className="flex min-w-0 gap-2 overflow-hidden max-md:hidden">
+            {Array.from({ length: filterGroupCount }, (_, index) => (
+              <Skeleton
+                key={index}
+                className={cn('h-10 w-19.5 shrink-0 rounded-full')}
+              />
+            ))}
+          </div>
         </div>
       )}
       {/* 개수 · 정렬 (정렬 트리거 높이 h-8.5) */}

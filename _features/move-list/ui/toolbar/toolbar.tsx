@@ -50,12 +50,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
       ref={rootRef}
       searchPlaceholder={'기술 이​름으로 검색'}
       searchLabel="기술 검색"
-      filters={
-        <>
-          <AllFilter filter={filter} resultLabel={`${count}개 보기`} />
-          <FilterPopovers filter={filter} />
-        </>
-      }
+      allFilter={<AllFilter filter={filter} resultLabel={`${count}개 보기`} />}
+      filterGroups={<FilterPopovers filter={filter} />}
       countLabel={`기술 ${count}개`}
       sortLabel={sortLabel}
       sort={

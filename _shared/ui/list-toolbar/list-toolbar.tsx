@@ -21,8 +21,10 @@ interface ListToolbarProps {
   // 검색창 안내 글자 · 접근 이름 ('기술 검색')
   searchPlaceholder: string;
   searchLabel: string;
-  // 필터 줄: 통합 필터 ⚙ + md 이상 그룹 버튼. 없으면 검색 · 개수|정렬만
-  filters?: ReactNode;
+  // 통합 필터 ⚙ (AllFilter). 없으면 필터 줄 없이 검색 · 개수|정렬만
+  allFilter?: ReactNode;
+  // md 이상 그룹 버튼 (FilterPopovers). 넘치면 이 자리만 가로 스크롤하고 ⚙는 고정
+  filterGroups?: ReactNode;
   // 개수 ('기술 902개'). 바뀌면 스크린리더가 읽는다
   countLabel: string;
   // 지금 정렬 이름. 정렬은 개수를 바꾸지 않아 따로 읽히지 않으므로 개수 알림에 숨김 글자로 붙인다
@@ -37,7 +39,7 @@ interface ListToolbarProps {
 /**
  * 목록 페이지 툴바: 검색 + 필터 줄 + 개수·정렬 + 고른 칩. 필터(결과를 줄인다)와 정렬(순서만 바꾼다)을 나눠 둔다.
  *   md 미만                                   md 이상
- *   [🔍 검색 ·····················][⚙²]       [🔍 검색 ······][⚙²][타입 2 ⌄][분류 ⌄] ········ 기술 94개 | 이름순 ⌄
+ *   [🔍 검색 ·····················][⚙²]       [🔍 검색 ······][⚙²][타입 2 ⌄][분류 ⌄ ←스크롤] ···· 기술 94개 | 이름순 ⌄
  *   [불꽃 ✕][물 ✕] ······ 모두 지우기       [불꽃 ✕][물 ✕] 모두 지우기
  *   기술 94개 ··················· 이름순 ⌄
  * 필터가 없으면 [🔍 검색] / 개수 ··· 정렬 (md 이상은 [🔍 검색] ········ 개수 | 정렬).
@@ -47,17 +49,18 @@ export default function ListToolbar({
   ref,
   searchPlaceholder,
   searchLabel,
-  filters,
+  allFilter,
+  filterGroups,
   countLabel,
   sortLabel,
   sort,
   chips,
   hasChips = false,
 }: ListToolbarProps) {
-  const filterBarRef = useRef<HTMLDivElement>(null);
-  const filterBarEdges = useScrollEdges(filterBarRef);
+  const filterGroupsRef = useRef<HTMLDivElement>(null);
+  const filterGroupsEdges = useScrollEdges(filterGroupsRef);
 
-  const hasFilters = filters !== undefined;
+  const hasFilters = allFilter !== undefined;
 
   return (
     <div ref={ref} className={getToolbarGridClassName(hasFilters)}>
@@ -67,17 +70,23 @@ export default function ListToolbar({
         className={SEARCH_BAR_SIZE_CLASS_NAME}
       />
       {hasFilters && (
-        // 필터 줄. 넘치면 가로 스크롤. p-1 -m-1: 포커스 링이 스크롤 영역에 잘리지 않게
-        <div
-          ref={filterBarRef}
-          data-fade-start={filterBarEdges.start || undefined}
-          data-fade-end={filterBarEdges.end || undefined}
-          className={cn(
-            '-m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1 no-scrollbar',
-            SCROLL_FADE_CLASS_NAME,
+        // 필터 줄: ⚙는 고정 (모든 그룹의 입구 · 전체 개수 배지 · 칩을 다 지운 뒤 포커스 자리)
+        <div className="flex min-w-0 items-center gap-2">
+          {allFilter}
+          {filterGroups !== undefined && (
+            // 그룹 버튼만 넘치면 가로 스크롤. p-1 -m-1: 포커스 링이 스크롤 영역에 잘리지 않게
+            <div
+              ref={filterGroupsRef}
+              data-fade-start={filterGroupsEdges.start || undefined}
+              data-fade-end={filterGroupsEdges.end || undefined}
+              className={cn(
+                '-m-1 flex min-w-0 items-center gap-2 overflow-x-auto p-1 no-scrollbar max-md:hidden',
+                SCROLL_FADE_CLASS_NAME,
+              )}
+            >
+              {filterGroups}
+            </div>
           )}
-        >
-          {filters}
         </div>
       )}
       {/* 개수 · 정렬: md 미만은 맨 아래 머리말 줄, md 이상은 첫 줄 오른쪽 끝 */}

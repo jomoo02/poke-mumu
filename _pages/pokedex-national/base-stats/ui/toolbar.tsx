@@ -47,12 +47,10 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
       ref={rootRef}
       searchPlaceholder={'이​름·도감번호 검색'}
       searchLabel="포켓몬 검색 (이름·도감번호)"
-      filters={
-        <>
-          <AllFilter filter={filter} resultLabel={`${count}마리 보기`} />
-          <FilterPopovers filter={filter} />
-        </>
+      allFilter={
+        <AllFilter filter={filter} resultLabel={`${count}마리 보기`} />
       }
+      filterGroups={<FilterPopovers filter={filter} />}
       countLabel={`포켓몬 ${count}마리`}
       sortLabel={sortLabel}
       sort={
