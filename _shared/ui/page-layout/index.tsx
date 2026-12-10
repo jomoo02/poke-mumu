@@ -13,7 +13,7 @@ function PageLayoutContainer({
         // 'md:max-w-[calc(100vw-240px)] lg:max-w-[calc(94vw-240px)] w-full',
         // 'max-w-[calc(90rem+8.75vw)] px-4 sm:px-6 md:px-[4.375vw] pt-4 pb-12 mx-auto',
         // 'sm:max-w-[calc(90rem-240px)] px-4 sm:px-5 w-375',
-        'max-w-318 py-8 lg:py-12 px-4 sm:px-6',
+        'max-w-318 py-8 lg:py-10 px-4 sm:px-6',
         // 'px-4 sm:px-6 ',
 
         className,
@@ -43,7 +43,7 @@ function PageLayoutHeaderTitle({
   return (
     <h1
       className={cn(
-        'text-3xl font-bold tracking-tight text-balance break-keep whitespace-pre-line',
+        'text-2xl font-bold tracking-tight text-balance break-keep whitespace-pre-line',
         className,
       )}
       {...props}
@@ -88,7 +88,10 @@ function PageLayoutSectionTitle({
   return (
     <h2
       data-slot="page-layout-section"
-      className={cn('text-xl font-bold tracking-wide break-keep', className)}
+      className={cn(
+        'text-xl font-semibold tracking-wide break-keep',
+        className,
+      )}
       {...props}
     />
   );

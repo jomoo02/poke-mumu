@@ -19,17 +19,15 @@ interface MoveAllErrorProps {
 
 // 라우트 error.tsx가 연결하는 클라이언트 public API.
 // 페이지(index.tsx)는 서버 전용 조회를 import하므로 클라이언트 경계를 따로 둔다.
-// 에러 경계가 페이지 전체를 대신하므로 h1도 페이지와 같게 다시 그린다 (보이는 제목은 레이아웃의 breadcrumb)
+// 에러 경계가 페이지 전체를 대신하므로 h1도 페이지와 같게 다시 그린다
 export default function MoveAllError({ error, retry }: MoveAllErrorProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
 
   return (
-    <PageLayoutContainer className="pt-0 lg:pt-0">
-      <PageLayoutHeaderTitle className="sr-only">
-        {PAGE_TITLE}
-      </PageLayoutHeaderTitle>
+    <PageLayoutContainer>
+      <PageLayoutHeaderTitle>{PAGE_TITLE}</PageLayoutHeaderTitle>
       <PageLayoutSection className="mt-0">
         <div role="alert" className="flex flex-col items-center gap-3 py-12">
           <div className="flex flex-col items-center gap-0.5">

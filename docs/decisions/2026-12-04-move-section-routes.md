@@ -36,7 +36,7 @@
 
 ## 유력안: 버전별 페이지는 `/move/game/[versionGroup]/…` (미확정)
 
-(2026-12-10: **종류가 앞**으로 정했다. `/move/game/[vg]`, `/move/machine/[vg]`, `/move/tutor/[vg]`와 각 고르기 페이지 `/move/game`·`/move/machine`·`/move/tutor`. 챔피언스를 따로 두는 것은 보류(당분간 `/move/game/champions`). 아래 "버전을 앞에 둔다"와 버린 안의 "페이지 종류를 앞에"는 뒤집혔다 → [게임별 기술 목록·기술머신·NPC 기술과 허브 구성](2026-12-10-move-version-list.md))
+(2026-12-10: **종류가 앞**으로 정했다. `/move/game/[vg]`, `/move/machine/[vg]`, `/move/tutor/[vg]`와 각 고르기 페이지 `/move/game`·`/move/machine`·`/move/tutor`. 챔피언스를 따로 두는 것은 보류(그동안 게임 목록에서 뺀다). 아래 "버전을 앞에 둔다"와 버린 안의 "페이지 종류를 앞에"는 뒤집혔다 → [게임별 기술 목록·기술머신·NPC 기술과 허브 구성](2026-12-10-move-version-list.md))
 
 ### 남은 고민: 기술머신·기술 NPC의 입구 (2026-12-07)
 - NPC는 23개 게임 중 15개 정도에만 있어, 게임 탭으로만 들어가면 빈 탭을 만난다. 그래서 NPC → 게임 순서의 입구를 따로 두고 싶다.

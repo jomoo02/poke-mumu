@@ -20,16 +20,13 @@ import PageViewSkeleton from './ui/page-view-skeleton';
 export { default as MoveAllBreadcrumb } from './ui/page-breadcrumb';
 
 export default function MoveAllPage() {
-  // 보이는 제목은 레이아웃의 breadcrumb (@breadcrumb/move/all). h1은 문서 구조·스크린리더용으로만 남긴다.
-  // 위 여백 16: breadcrumb → 툴바(검색). breadcrumb 위 여백은 레이아웃 쪽이 가진다
+  // 제목은 h1로 보인다 (breadcrumb는 끔: 레이아웃의 @breadcrumb 슬롯을 그리지 않는다)
   // md 미만 아래 여백 80: 목록 끝에서 페이지 번호 줄이 맨 위로 버튼(아래 19 + 높이 44)보다 위에 놓이게
   return (
-    <PageLayoutContainer className="pt-0 lg:pt-0 pb-20 md:pb-8 lg:pb-12">
+    <PageLayoutContainer className="pb-20 md:pb-8 lg:pb-12">
       <TypeIconPreload />
       <DamageClassIconPreload />
-      <PageLayoutHeaderTitle className="sr-only">
-        {PAGE_TITLE}
-      </PageLayoutHeaderTitle>
+      <PageLayoutHeaderTitle>{PAGE_TITLE}</PageLayoutHeaderTitle>
       <Suspense
         fallback={
           <PageLayoutSection className="mt-0">
