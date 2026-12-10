@@ -7,21 +7,14 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { Table } from '@/_shared/ui/data-table';
-import { SortPanel } from '@/_shared/ui/sort-menu';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
 import type { BaseStatsPoke } from '../model/poke';
 import { usePokeResults } from '../model/poke-results';
-import {
-  SORT_OPTIONS,
-  getOrderOptions,
-  getSortLabel,
-  useSortParam,
-} from '../model/sort';
+import { useSortParam } from '../model/sort';
 import PokedexCardList from './pokedex-card-list';
 import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
-import ResultCount from './result-count';
 import ResultEmpty from './result-empty';
 import Toolbar from './toolbar';
 
@@ -47,25 +40,20 @@ export default function PageView({ pokes }: PageViewProps) {
     <>
       <ScrollToTopButton />
       <div className="flex flex-col">
-        <Toolbar resultCount={totalCount} />
         <section
           ref={sectionRef}
-          className="flex flex-col gap-y-4 w-full scroll-mt-(--header-height)"
+          // 툴바 → 콘텐츠(카드·표) 12px · md 이상 24px (기술 목록과 같다)
+          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
-          {/* 결과 줄: 개수 + 정렬(lg 미만). lg 이상은 개수만, 정렬은 표 머리글로 한다 */}
-          <div className="h-9 flex items-center justify-between gap-3">
-            <ResultCount count={totalCount} />
-            <div className="lg:hidden">
-              <SortPanel
-                sortState={sortState}
-                options={SORT_OPTIONS}
-                getOrderOptions={getOrderOptions}
-                sortLabel={getSortLabel(sortState)}
-                onSelectKey={selectKey}
-                onSelectOrder={selectOrder}
-              />
-            </div>
-          </div>
+          {/* 검색 / 필터 / 개수 · 정렬 / 고른 칩 */}
+          <Toolbar
+            resultCount={totalCount}
+            sort={{
+              sortState,
+              onSelectKey: selectKey,
+              onSelectOrder: selectOrder,
+            }}
+          />
 
           {/* 결과가 없으면 카드 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
           <div className="lg:hidden">

@@ -9,7 +9,7 @@ import { Button } from '@/_shared/ui/button';
 import {
   SCROLL_FADE_CLASS_NAME,
   useScrollEdges,
-} from '../../lib/use-scroll-edges';
+} from '@/_shared/lib/use-scroll-edges';
 import { useFilterParam } from '../../model/filter';
 import { focusVisibleFilterTrigger } from '../filter';
 

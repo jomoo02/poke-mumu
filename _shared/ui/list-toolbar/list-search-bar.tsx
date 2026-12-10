@@ -2,10 +2,12 @@
 
 import { useRef } from 'react';
 import Form from 'next/form';
+import { usePathname } from 'next/navigation';
 import { SearchIcon, XIcon } from 'lucide-react';
 
 import { cn } from '@/_shared/lib/cn';
 import { useSearchInput } from '@/_shared/lib/search-input';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import {
   InputGroup,
   InputGroupAddon,
@@ -13,16 +15,26 @@ import {
   InputGroupInput,
 } from '@/_shared/ui/input-group';
 
-import { useKeywordParam } from '@/_shared/lib/list-url-state';
-
-const SEARCH_PLACEHOLDER = '기술 이\u200B름으로 검색';
-
-interface SearchBarProps {
+interface ListSearchBarProps {
+  // 안내 글자. '이름'이 들어가면 '이'와 '름' 사이에 폭 없는 공백(U+200B)을 둔다:
+  // iOS Safari가 '이름'을 보고 키보드 위에 연락처 자동 완성을 띄우는 것을 막는다
+  placeholder: string;
+  // 접근 이름 ('기술 검색')
+  label: string;
+  // 입력창 id (빈 결과의 초기화가 포커스를 돌려줄 때)
+  inputId?: string;
   className?: string;
 }
 
-export default function SearchBar({ className }: SearchBarProps) {
+// 검색어(?search=)는 URL 상태라 부모에게서 받지 않고 훅으로 읽는다
+export default function ListSearchBar({
+  placeholder,
+  label,
+  inputId,
+  className,
+}: ListSearchBarProps) {
   const { keyword, setKeyword } = useKeywordParam();
+  const pathname = usePathname();
 
   const { value, onChange, onCompositionEnd, clear } = useSearchInput({
     value: keyword,
@@ -40,7 +52,7 @@ export default function SearchBar({ className }: SearchBarProps) {
      * role="search": 보조기술의 '검색' 랜드마크
      */
     <Form
-      action="/move/all"
+      action={pathname}
       // 제출로 이동하지 않으므로 미리 받지 않는다
       prefetch={false}
       role="search"
@@ -56,16 +68,17 @@ export default function SearchBar({ className }: SearchBarProps) {
         </InputGroupAddon>
         <InputGroupInput
           ref={inputRef}
+          id={inputId}
           type="search"
           name="search"
-          placeholder={SEARCH_PLACEHOLDER}
+          placeholder={placeholder}
           className="h-full [&::-webkit-search-cancel-button]:appearance-none"
           value={value}
           onChange={(event) => onChange(event.target.value)}
           onCompositionEnd={onCompositionEnd}
           autoComplete="off"
           enterKeyHint="search"
-          aria-label="기술 검색"
+          aria-label={label}
         />
         <InputGroupAddon align="inline-end">
           <InputGroupButton

@@ -7,6 +7,7 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { Table } from '@/_shared/ui/data-table';
+import { ListToolbar } from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
@@ -21,9 +22,7 @@ import {
 } from '../model/sort';
 import AbilityList from './ability-list';
 import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
-import ResultCount from './result-count';
-import ResultEmpty from './result-empty';
-import Toolbar from './toolbar';
+import ResultEmpty, { SEARCH_INPUT_ID } from './result-empty';
 
 const getAbilityKey = (ability: ListAbility) => ability.identifier;
 
@@ -44,29 +43,35 @@ export default function PageView({ abilities }: PageViewProps) {
 
   useScrollToResultsTop(pageAbilities, sectionRef);
 
+  const sortLabel = getSortLabel(sortState);
+
   return (
     <>
       <ScrollToTopButton />
       <div className="flex flex-col">
-        <Toolbar />
         <section
           ref={sectionRef}
-          className="flex flex-col gap-y-4 w-full scroll-mt-(--header-height)"
+          // 툴바 → 콘텐츠(카드·표) 12px · md 이상 24px (기술 목록과 같다)
+          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
-          {/* 결과 줄: 개수 + 정렬(lg 미만). lg 이상은 개수만, 정렬은 표 머리글로 한다 */}
-          <div className="h-9 flex items-center justify-between gap-3">
-            <ResultCount count={totalCount} />
-            <div className="lg:hidden">
+          {/* 검색 / 개수 · 정렬 (필터 없음) */}
+          <ListToolbar
+            searchPlaceholder={'특성 이\u200B름으로 검색'}
+            searchLabel="특성 검색"
+            searchInputId={SEARCH_INPUT_ID}
+            countLabel={`특성 ${totalCount.toLocaleString('ko-KR')}개`}
+            sortLabel={sortLabel}
+            sort={
               <SortPanel
                 sortState={sortState}
                 options={SORT_OPTIONS}
                 getOrderOptions={getOrderOptions}
-                sortLabel={getSortLabel(sortState)}
+                sortLabel={sortLabel}
                 onSelectKey={selectKey}
                 onSelectOrder={selectOrder}
               />
-            </div>
-          </div>
+            }
+          />
 
           {/* 결과가 없으면 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
           <div className="lg:hidden">

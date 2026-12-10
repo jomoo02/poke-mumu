@@ -1,33 +1,61 @@
+'use client';
+
 import { useCallback, useRef } from 'react';
 
-import { FilterChips, FilterSheet } from './filter';
-import SearchBar from './search-bar';
+import { ListToolbar } from '@/_shared/ui/list-toolbar';
+import { SortPanel } from '@/_shared/ui/sort-menu';
 
-interface ToolbarProps {
-  // 지금 결과 수 (필터 시트의 'N마리 보기')
-  resultCount: number;
+import { useFilterParam } from '../../model/filter';
+import {
+  SORT_OPTIONS,
+  getOrderOptions,
+  getSortLabel,
+  type PokeSort,
+  type SortKey,
+  type SortOrder,
+} from '../../model/sort';
+import { FilterChips, FilterSheet } from './filter';
+
+// 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
+interface ToolbarSort {
+  sortState: PokeSort;
+  onSelectKey: (key: SortKey) => void;
+  onSelectOrder: (order: SortOrder) => void;
 }
 
-/**
- * 검색 + 통합 필터 (기술 페이지와 같은 표 페이지 툴바).
- * [🔍 이름·도감번호 검색 ……………………… ][⚙ 필터 N]   ← 검색창이 남는 폭을 다 써 트리거와 붙는다
- * [불꽃 ✕] [비행 ✕] [알로라의 모습 ✕]              ← 고른 값이 있을 때만
- * 개수는 결과 줄(표 위, 모바일은 개수 · 정렬)에 보인다
- */
-export default function Toolbar({ resultCount }: ToolbarProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
+interface ToolbarProps {
+  // 지금 결과 수 (개수 줄 · 필터 시트의 'N마리 보기')
+  resultCount: number;
+  sort: ToolbarSort;
+}
 
+// 전국도감 종족값 툴바: 공용 배치(ListToolbar)에 도감 필터·정렬·칩을 넣는다
+export default function Toolbar({ resultCount, sort }: ToolbarProps) {
+  const count = resultCount.toLocaleString('ko-KR');
+  const sortLabel = getSortLabel(sort.sortState);
+  const { selectedItems } = useFilterParam();
+
+  const rootRef = useRef<HTMLDivElement>(null);
   const getFocusRoot = useCallback(() => rootRef.current, []);
 
-  const resultLabel = `${resultCount.toLocaleString('ko-KR')}마리 보기`;
-
   return (
-    <div ref={rootRef} className="mb-3">
-      <div className="flex items-center justify-between gap-3">
-        <SearchBar className="flex-1" />
-        <FilterSheet resultLabel={resultLabel} />
-      </div>
-      <FilterChips getFocusRoot={getFocusRoot} />
-    </div>
+    <ListToolbar
+      ref={rootRef}
+      searchPlaceholder={'이​름·도감번호 검색'}
+      searchLabel="포켓몬 검색 (이름·도감번호)"
+      filters={<FilterSheet resultLabel={`${count}마리 보기`} />}
+      countLabel={`포켓몬 ${count}마리`}
+      sortLabel={sortLabel}
+      sort={
+        <SortPanel
+          {...sort}
+          options={SORT_OPTIONS}
+          getOrderOptions={getOrderOptions}
+          sortLabel={sortLabel}
+        />
+      }
+      chips={<FilterChips getFocusRoot={getFocusRoot} />}
+      hasChips={selectedItems.length > 0}
+    />
   );
 }

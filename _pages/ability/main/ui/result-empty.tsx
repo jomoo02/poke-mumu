@@ -3,7 +3,9 @@ import { SearchIcon } from 'lucide-react';
 import { Button } from '@/_shared/ui/button';
 
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
-import { SEARCH_INPUT_ID } from './search-bar';
+
+// 초기화가 포커스를 돌려줄 검색 입력창 (툴바에 넘긴다)
+export const SEARCH_INPUT_ID = 'ability-search-input';
 
 /**
  * 결과 0개. 전국도감 종족값과 같은 빈 결과: 가운데에 아이콘 · 제목 · 한 줄 안내 · 초기화 버튼.

@@ -1,7 +1,9 @@
 import { cn } from '@/_shared/lib/cn';
+import { ListToolbarSkeleton } from '@/_shared/ui/list-toolbar';
 
 import { MoveResultViewSkeleton } from './move-result-view';
-import { ToolbarSkeleton } from './toolbar';
+// 필터 그룹 수만 (훅이 없는 파일에서 읽는다: 서버에서 그리는 로딩 화면)
+import { MOVE_FILTER_GROUPS } from '../model/filter/filter-option';
 
 interface MoveListViewSkeletonProps {
   showDescription?: boolean;
@@ -19,7 +21,7 @@ export default function MoveListViewSkeleton({
       <span role="status" className={cn('sr-only')}>
         기술 목록을 불러오는 중
       </span>
-      <ToolbarSkeleton />
+      <ListToolbarSkeleton filterGroupCount={MOVE_FILTER_GROUPS.length} />
       <MoveResultViewSkeleton showDescription={showDescription} />
     </div>
   );
