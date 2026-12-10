@@ -1,6 +1,7 @@
 import { cn } from '@/_shared/lib/cn';
 import { IntentPrefetchLink } from '@/_shared/ui/intent-prefetch-link';
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
+import type { TableColumn } from '@/_shared/ui/data-table';
 import { DamageClassIcon } from '@/_entities/damage-class';
 import {
   MOVE_STAT_LABEL,
@@ -14,7 +15,6 @@ import type { ListMove } from '../../model/move';
 import type { SortKey } from '../../model/sort';
 
 import DamageClassEmpty from './damage-class-empty';
-import type { TableColumn } from '@/_shared/ui/data-table';
 
 type MoveTableColumn = TableColumn<ListMove, SortKey>;
 

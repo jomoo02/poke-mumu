@@ -2,11 +2,13 @@
 
 import { useRef } from 'react';
 
+import {
+  useReloadScrollRestoration,
+  useScrollToResultsTop,
+} from '@/_shared/lib/list-scroll';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
-import { useReloadScrollRestoration } from '@/_shared/lib/list-scroll';
-import { useScrollToResultsTop } from '@/_shared/lib/list-scroll';
 import type { ListMove } from '../model/move';
 import { useMoveResults } from '../model/move-results';
 import { useSortParam } from '../model/sort';
