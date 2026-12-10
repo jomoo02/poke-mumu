@@ -1,6 +1,6 @@
 'use client';
 
-import { MAX_MD_QUERY, MD_QUERY } from '../../lib/breakpoint';
+import { MAX_MD_QUERY, MD_QUERY } from '@/_shared/lib/breakpoint';
 import { useFilterParam } from '../../model/filter';
 import AllFilterBody from './all-filter-body';
 import { FilterDialog, FilterDrawer } from './base';

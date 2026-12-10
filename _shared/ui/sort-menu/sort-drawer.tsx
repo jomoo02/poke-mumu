@@ -15,18 +15,14 @@ import {
   DrawerTrigger,
 } from '@/_shared/ui/drawer';
 
-import { MAX_MD_QUERY } from '../../lib/breakpoint';
-import { getSortLabel } from '../../model/sort';
+import { MAX_MD_QUERY } from '@/_shared/lib/breakpoint';
+
 import SortOptionList from './sort-option-list';
-import type { SortProps } from './sort-props';
+import type { SortPanelProps } from './sort-props';
 import SortTrigger from './sort-trigger';
 
 // md 미만: 정렬 드로어. 골라도 닫지 않는다 (고른 줄을 다시 눌러 방향을 바꿀 수 있게). 아래 [닫기]·끌어 내리기·바깥 누르기로 닫는다
-export default function SortDrawer({
-  sortState,
-  onSelectKey,
-  onSelectOrder,
-}: SortProps) {
+export default function SortDrawer<K extends string>(props: SortPanelProps<K>) {
   const [open, setOpen] = useState(false);
 
   useCloseOutsideMedia(MAX_MD_QUERY, open, () => setOpen(false));
@@ -35,10 +31,7 @@ export default function SortDrawer({
     <Drawer open={open} onOpenChange={setOpen} showSwipeHandle>
       <DrawerTrigger
         render={
-          <SortTrigger
-            label={getSortLabel(sortState)}
-            className={cn('md:hidden')}
-          />
+          <SortTrigger label={props.sortLabel} className={cn('md:hidden')} />
         }
       />
       <DrawerContent
@@ -56,11 +49,7 @@ export default function SortDrawer({
             'flex min-h-0 flex-1 flex-col overflow-y-auto no-scrollbar px-3 py-1 -my-1',
           )}
         >
-          <SortOptionList
-            sortState={sortState}
-            onSelectKey={onSelectKey}
-            onSelectOrder={onSelectOrder}
-          />
+          <SortOptionList {...props} />
         </div>
         {/* 바닥에 붙으므로 아래 여백에 홈 표시줄 영역을 더한다 */}
         <DrawerFooter className="pt-4">

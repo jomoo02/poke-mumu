@@ -4,7 +4,7 @@ import { cn } from '@/_shared/lib/cn';
 import { Button } from '@/_shared/ui/button';
 
 import { getSortItems, selectSortItem } from './sort-items';
-import type { SortProps } from './sort-props';
+import type { SortPanelProps } from './sort-props';
 
 /**
  * 드로어의 정렬 선택지 (1열 버튼):
@@ -13,10 +13,12 @@ import type { SortProps } from './sort-props';
  *   높은 순
  * 방향은 이름 아래(왼쪽)에 둔다: 모바일에서 줄 오른쪽을 엄지로 누르면 오른쪽 글자가 가려서
  */
-export default function SortOptionList(props: SortProps) {
+export default function SortOptionList<K extends string>(
+  props: SortPanelProps<K>,
+) {
   return (
     <div className="flex flex-col">
-      {getSortItems(props.sortState).map(
+      {getSortItems(props).map(
         ({ key, label, isSelected, orderLabel, accessibleLabel }) => (
           <Button
             key={key}

@@ -1,13 +1,7 @@
-import {
-  SORT_OPTIONS,
-  getOrderOptions,
-  type MoveSort,
-  type SortKey,
-} from '../../model/sort';
-import type { SortProps } from './sort-props';
+import type { SortPanelProps } from './sort-props';
 
-interface SortItem {
-  key: SortKey;
+interface SortItem<K extends string> {
+  key: K;
   label: string;
   isSelected: boolean;
   // 고른 줄만: 지금 방향 ('높은 순')
@@ -17,12 +11,16 @@ interface SortItem {
 }
 
 // 드로어·메뉴가 함께 쓰는 정렬 줄
-const getSortItems = (sortState: MoveSort): SortItem[] => {
+const getSortItems = <K extends string>({
+  sortState,
+  options,
+  getOrderOptions,
+}: SortPanelProps<K>): SortItem<K>[] => {
   const orderOptions = getOrderOptions(sortState.sort);
   const current = orderOptions.find(({ order }) => order === sortState.order);
   const next = orderOptions.find(({ order }) => order !== sortState.order);
 
-  return SORT_OPTIONS.map(({ key, label }) => {
+  return options.map(({ key, label }) => {
     const isSelected = key === sortState.sort;
 
     return {
@@ -39,9 +37,9 @@ const getSortItems = (sortState: MoveSort): SortItem[] => {
 };
 
 // 다른 줄은 그 기준의 첫 방향으로, 고른 줄은 반대 방향으로 (표 머리글과 같은 규칙)
-const selectSortItem = (
-  key: SortKey,
-  { sortState, onSelectKey, onSelectOrder }: SortProps,
+const selectSortItem = <K extends string>(
+  key: K,
+  { sortState, getOrderOptions, onSelectKey, onSelectOrder }: SortPanelProps<K>,
 ) => {
   if (key !== sortState.sort) {
     onSelectKey(key);

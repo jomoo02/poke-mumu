@@ -7,17 +7,22 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { Table } from '@/_shared/ui/data-table';
+import { SortPanel } from '@/_shared/ui/sort-menu';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
 import type { BaseStatsPoke } from '../model/poke';
 import { usePokeResults } from '../model/poke-results';
-import { useSortParam } from '../model/sort';
+import {
+  SORT_OPTIONS,
+  getOrderOptions,
+  getSortLabel,
+  useSortParam,
+} from '../model/sort';
 import PokedexCardList from './pokedex-card-list';
 import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
 import ResultCount from './result-count';
 import ResultEmpty from './result-empty';
-import Sort from './sort';
 import Toolbar from './toolbar';
 
 const getPokeKey = (poke: BaseStatsPoke) => poke.pokeKey;
@@ -51,8 +56,11 @@ export default function PageView({ pokes }: PageViewProps) {
           <div className="h-9 flex items-center justify-between gap-3">
             <ResultCount count={totalCount} />
             <div className="lg:hidden">
-              <Sort
+              <SortPanel
                 sortState={sortState}
+                options={SORT_OPTIONS}
+                getOrderOptions={getOrderOptions}
+                sortLabel={getSortLabel(sortState)}
                 onSelectKey={selectKey}
                 onSelectOrder={selectOrder}
               />

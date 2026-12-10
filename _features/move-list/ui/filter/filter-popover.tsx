@@ -2,7 +2,7 @@
 
 import { cn } from '@/_shared/lib/cn';
 
-import { MD_QUERY } from '../../lib/breakpoint';
+import { MD_QUERY } from '@/_shared/lib/breakpoint';
 import {
   MOVE_FILTER_GROUP_TITLE,
   useFilterOptions,

@@ -3,28 +3,42 @@
 import { useCallback, useRef } from 'react';
 
 import { cn } from '@/_shared/lib/cn';
+import { SortPanel } from '@/_shared/ui/sort-menu';
 
 import {
   SCROLL_FADE_CLASS_NAME,
   useScrollEdges,
 } from '../../lib/use-scroll-edges';
 import { MOVE_FILTER_GROUPS, useFilterParam } from '../../model/filter';
-import { getSortLabel } from '../../model/sort';
+import {
+  SORT_OPTIONS,
+  getOrderOptions,
+  getSortLabel,
+  type MoveSort,
+  type SortKey,
+  type SortOrder,
+} from '../../model/sort';
 import SearchBar from '../search-bar';
 import {
   COUNT_SORT_CLASS_NAME,
   SEARCH_BAR_SIZE_CLASS_NAME,
   TOOLBAR_GRID_CLASS_NAME,
 } from './toolbar-layout';
-import SortPanel, { type SortProps } from '../sort';
 import FilterChipGroup from '../filter-chip-group';
 import { AllFilter, FilterPopover } from '../filter';
+
+// 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
+interface ToolbarSort {
+  sortState: MoveSort;
+  onSelectKey: (key: SortKey) => void;
+  onSelectOrder: (order: SortOrder) => void;
+}
 
 interface ToolbarProps {
   // 지금 결과 수 (개수 줄 · 패널 아래 버튼 'N개 보기')
   resultCount: number;
   // 정렬 상태와 바꾸기 (개수 옆 정렬 패널)
-  sort: SortProps;
+  sort: ToolbarSort;
 }
 
 const COUNT_LABEL = '기술';
@@ -82,7 +96,12 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           <span className="sr-only">{`, ${getSortLabel(sort.sortState)}`}</span>
         </p>
         <div aria-hidden className={cn('h-4 w-px bg-border max-md:hidden')} />
-        <SortPanel {...sort} />
+        <SortPanel
+          {...sort}
+          options={SORT_OPTIONS}
+          getOrderOptions={getOrderOptions}
+          sortLabel={getSortLabel(sort.sortState)}
+        />
       </div>
       <div
         className={cn(
