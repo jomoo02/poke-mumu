@@ -1,7 +1,8 @@
+import { TableSkeleton } from '@/_shared/ui/data-table';
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
 
 import AbilityListSkeleton from './ability-list/skeleton';
-import AbilityTableSkeleton from './ability-table/skeleton';
+import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 const LIST_ROW_COUNT = 10;
@@ -32,7 +33,10 @@ export default function PageViewSkeleton() {
           <AbilityListSkeleton count={LIST_ROW_COUNT} />
         </div>
         <div className="hidden lg:block">
-          <AbilityTableSkeleton rowCount={TABLE_ROW_COUNT} />
+          <TableSkeleton
+            columns={ABILITY_TABLE_COLUMNS}
+            rowCount={TABLE_ROW_COUNT}
+          />
         </div>
       </div>
     </div>

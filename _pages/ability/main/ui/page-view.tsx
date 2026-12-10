@@ -2,20 +2,25 @@
 
 import { useRef } from 'react';
 
+import {
+  useReloadScrollRestoration,
+  useScrollToResultsTop,
+} from '@/_shared/lib/list-scroll';
+import { Table } from '@/_shared/ui/data-table';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
-import { useReloadScrollRestoration } from '@/_shared/lib/list-scroll';
-import { useScrollToResultsTop } from '@/_shared/lib/list-scroll';
 import type { ListAbility } from '../model/ability';
 import { useAbilityResults } from '../model/ability-results';
 import { useSortParam } from '../model/sort';
 import AbilityList from './ability-list';
-import AbilityTable from './ability-table';
+import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
 import ResultCount from './result-count';
 import ResultEmpty from './result-empty';
 import Sort from './sort';
 import Toolbar from './toolbar';
+
+const getAbilityKey = (ability: ListAbility) => ability.identifier;
 
 interface PageViewProps {
   abilities: ListAbility[];
@@ -64,8 +69,10 @@ export default function PageView({ abilities }: PageViewProps) {
             )}
           </div>
           <div className="hidden lg:block">
-            <AbilityTable
-              abilities={pageAbilities}
+            <Table
+              columns={ABILITY_TABLE_COLUMNS}
+              rows={pageAbilities}
+              getRowKey={getAbilityKey}
               sortState={sortState}
               onSort={toggleSort}
               empty={<ResultEmpty />}
