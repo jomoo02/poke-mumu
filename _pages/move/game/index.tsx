@@ -38,3 +38,5 @@ export default async function MoveGamePage() {
     </PageLayoutContainer>
   );
 }
+
+export { default as MoveGameMovePage } from './ui/game-move-page';

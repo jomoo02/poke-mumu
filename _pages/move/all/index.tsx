@@ -10,12 +10,15 @@ import { getAllType } from '@/_entities/type/index.server';
 import { DamageClassIconPreload } from '@/_entities/damage-class';
 import { getAllDamageClass } from '@/_entities/damage-class/index.server';
 
+import {
+  FilterOptionsProvider,
+  MoveListView,
+  MoveListViewSkeleton,
+  toMoveFilterOptions,
+} from '@/_features/move-list';
+
 import { getListMoves } from './api/move';
 import { PAGE_TITLE } from './config';
-import { toMoveFilterOptions } from './model/filter/filter-option';
-import { FilterOptionsProvider } from './model/filter/filter-options-context';
-import PageView from './ui/page-view';
-import PageViewSkeleton from './ui/page-view-skeleton';
 
 export { default as MoveAllBreadcrumb } from './ui/page-breadcrumb';
 
@@ -30,7 +33,7 @@ export default function MoveAllPage() {
       <Suspense
         fallback={
           <PageLayoutSection className="mt-0">
-            <PageViewSkeleton />
+            <MoveListViewSkeleton />
           </PageLayoutSection>
         }
       >
@@ -52,8 +55,8 @@ async function MoveAllContent() {
       <FilterOptionsProvider
         options={toMoveFilterOptions(types, damageClasses)}
       >
-        <Suspense fallback={<PageViewSkeleton />}>
-          <PageView moves={moves} />
+        <Suspense fallback={<MoveListViewSkeleton />}>
+          <MoveListView moves={moves} />
         </Suspense>
       </FilterOptionsProvider>
     </PageLayoutSection>

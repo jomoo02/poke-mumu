@@ -2,7 +2,7 @@ import type { ListMove } from '../../model/move';
 import type { MoveSort, SortKey } from '../../model/sort';
 import ResultEmpty from './result-empty';
 import MoveGridList from './move-grid-list';
-import { MOVE_TABLE_COLUMNS } from './move-table-columns';
+import { getMoveTableColumns } from './move-table-columns';
 import { Table } from './table';
 
 interface MoveResultViewProps {
@@ -11,6 +11,8 @@ interface MoveResultViewProps {
   sortState: MoveSort;
   // 표 머리글을 눌렀을 때 (같은 열이면 방향을 뒤집는다)
   onSort: (sortKey: SortKey) => void;
+  // 표의 설명 열 (카드에는 그대로 보인다)
+  showDescription: boolean;
 }
 
 // 줄 key (모듈 상수: 렌더마다 새 함수를 만들지 않게)
@@ -26,6 +28,7 @@ export default function MoveResultView({
   moves,
   sortState,
   onSort,
+  showDescription,
 }: MoveResultViewProps) {
   return (
     <>
@@ -34,7 +37,7 @@ export default function MoveResultView({
       </div>
       <div className="hidden lg:block">
         <Table
-          columns={MOVE_TABLE_COLUMNS}
+          columns={getMoveTableColumns(showDescription)}
           rows={moves}
           getRowKey={getMoveKey}
           sortState={sortState}

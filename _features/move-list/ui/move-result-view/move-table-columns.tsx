@@ -102,3 +102,12 @@ export const MOVE_TABLE_COLUMNS: readonly MoveTableColumn[] = [
     skeleton: <SkeletonLine className="w-4/5" />,
   },
 ];
+
+// 설명 열을 뺀 표 (게임별 기술 목록). 같은 이유로 모듈 상수
+export const MOVE_TABLE_COLUMNS_WITHOUT_DESCRIPTION: readonly MoveTableColumn[] =
+  MOVE_TABLE_COLUMNS.filter((column) => column.id !== 'description');
+
+export const getMoveTableColumns = (
+  showDescription: boolean,
+): readonly MoveTableColumn[] =>
+  showDescription ? MOVE_TABLE_COLUMNS : MOVE_TABLE_COLUMNS_WITHOUT_DESCRIPTION;

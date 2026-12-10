@@ -13,11 +13,17 @@ import { useSortParam } from '../model/sort';
 import MoveResultView from './move-result-view';
 import { Toolbar } from './toolbar';
 
-interface PageViewProps {
+interface MoveListViewProps {
   moves: ListMove[];
+  // 표의 설명 열 (기본: 보임)
+  showDescription?: boolean;
 }
 
-export default function PageView({ moves }: PageViewProps) {
+// 기술 목록: 검색·필터·정렬 툴바 + 결과(카드·표) + 페이지 이동. 조건은 URL 쿼리에 둔다
+export default function MoveListView({
+  moves,
+  showDescription = true,
+}: MoveListViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
 
   const { pageMoves, page, totalPages, totalCount } = useMoveResults(moves);
@@ -31,7 +37,7 @@ export default function PageView({ moves }: PageViewProps) {
 
   return (
     <>
-      {/* 모바일에도 띄운다 (목록 끝 여백은 index.tsx의 pb-20) */}
+      {/* 모바일에도 띄운다 (목록 끝 여백은 페이지 쪽 pb-20) */}
       <ScrollToTopButton className="flex" />
       <div className="flex flex-col gap-y-2">
         <section
@@ -54,6 +60,7 @@ export default function PageView({ moves }: PageViewProps) {
             moves={pageMoves}
             sortState={sortState}
             onSort={toggleSort}
+            showDescription={showDescription}
           />
           {/* 목록 아래: 페이지 이동 (결과 수는 툴바에만) */}
           {totalCount > 0 && (

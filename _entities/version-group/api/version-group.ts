@@ -29,3 +29,36 @@ export const getAllVersionGroups = async (): Promise<VersionGroup[]> => {
 
   return data;
 };
+
+// identifier(경로의 [versionGroup])로 게임 하나. 없으면 null
+export const getVersionGroup = async (
+  identifier: string,
+): Promise<VersionGroup | null> => {
+  'use cache';
+
+  const supabase = createClient();
+
+  const { data, error } = await supabase
+    .from('version_group')
+    .select(
+      `
+      id,
+      identifier,
+      nameKo:name_ko,
+      nameEn:name_en,
+      generation,
+      sortOrder:sort_order,
+      series
+    `,
+    )
+    .eq('identifier', identifier)
+    .maybeSingle();
+
+  if (error) {
+    throw new Error(
+      `Failed to fetch version group "${identifier}": ${error.message}`,
+    );
+  }
+
+  return data;
+};

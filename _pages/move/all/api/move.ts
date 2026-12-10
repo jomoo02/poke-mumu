@@ -1,6 +1,6 @@
 import { createClient } from '@/_shared/lib/supabase/client';
 
-import type { ListMove } from '../model/move';
+import type { ListMove } from '@/_features/move-list';
 
 // move_latest는 view라 모든 컬럼이 nullable로 생성된다
 interface MoveDto {
