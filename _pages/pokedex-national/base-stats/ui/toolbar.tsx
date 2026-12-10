@@ -2,10 +2,14 @@
 
 import { useCallback, useRef } from 'react';
 
+import {
+  AllFilter,
+  FilterChipGroup,
+  FilterPopovers,
+} from '@/_shared/ui/filter';
 import { ListToolbar } from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 
-import { useFilterParam } from '../../model/filter';
 import {
   SORT_OPTIONS,
   getOrderOptions,
@@ -13,8 +17,8 @@ import {
   type PokeSort,
   type SortKey,
   type SortOrder,
-} from '../../model/sort';
-import { FilterChips, FilterSheet } from './filter';
+} from '../model/sort';
+import { usePokeFilterView } from './use-poke-filter-view';
 
 // 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
 interface ToolbarSort {
@@ -33,7 +37,7 @@ interface ToolbarProps {
 export default function Toolbar({ resultCount, sort }: ToolbarProps) {
   const count = resultCount.toLocaleString('ko-KR');
   const sortLabel = getSortLabel(sort.sortState);
-  const { selectedItems } = useFilterParam();
+  const filter = usePokeFilterView();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const getFocusRoot = useCallback(() => rootRef.current, []);
@@ -43,7 +47,12 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
       ref={rootRef}
       searchPlaceholder={'이​름·도감번호 검색'}
       searchLabel="포켓몬 검색 (이름·도감번호)"
-      filters={<FilterSheet resultLabel={`${count}마리 보기`} />}
+      filters={
+        <>
+          <AllFilter filter={filter} resultLabel={`${count}마리 보기`} />
+          <FilterPopovers filter={filter} />
+        </>
+      }
       countLabel={`포켓몬 ${count}마리`}
       sortLabel={sortLabel}
       sort={
@@ -54,8 +63,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           sortLabel={sortLabel}
         />
       }
-      chips={<FilterChips getFocusRoot={getFocusRoot} />}
-      hasChips={selectedItems.length > 0}
+      chips={<FilterChipGroup filter={filter} getFocusRoot={getFocusRoot} />}
+      hasChips={filter.selectedItems.length > 0}
     />
   );
 }
