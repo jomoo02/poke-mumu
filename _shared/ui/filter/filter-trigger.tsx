@@ -1,48 +1,107 @@
 import type { ComponentProps } from 'react';
+import { ChevronDownIcon, SlidersHorizontalIcon } from 'lucide-react';
 
 import { cn } from '@/_shared/lib/cn';
-import { ControlTriggerButton } from '@/_shared/ui/control';
+import { Button } from '@/_shared/ui/button';
 
-import {
-  getFilterTriggerLabel,
-  getFilterTriggerSummary,
-  type FilterTriggerSource,
-} from './filter-group';
+// 필터 트리거 공통 색: 평소 회색 채움, 고른 값이 있으면 primary 채움
+const TRIGGER_CLASS_NAME = cn(
+  'shrink-0 cursor-pointer group',
+  'bg-input/50 dark:bg-input/70 text-foreground hover:bg-input/80 dark:hover:bg-input aria-expanded:bg-input/80 dark:aria-expanded:bg-input',
+);
 
-interface FilterTriggerProps extends ComponentProps<'button'> {
-  group: FilterTriggerSource;
+const TRIGGER_ACTIVE_CLASS_NAME = cn(
+  'border-transparent bg-primary text-primary-foreground hover:bg-primary/80 hover:text-primary-foreground aria-expanded:bg-primary/80 aria-expanded:text-primary-foreground dark:bg-primary dark:hover:bg-primary/80 dark:aria-expanded:bg-primary/80',
+);
+
+const TRIGGER_ICON_CLASS_NAME = cn('text-foreground/70');
+
+const TRIGGER_ICON_ACTIVE_CLASS_NAME = cn('text-primary-foreground');
+
+interface FilterTriggerProps extends Omit<
+  ComponentProps<typeof Button>,
+  'children'
+> {
+  // 패널 제목 ('필터'). 접근 이름은 '필터, 2개 선택됨'
+  title: string;
+  selectedCount: number;
 }
 
-// [모든 타입 ⌄] / [불꽃 ⌄] / [불꽃 +2 ⌄]. 팝오버·시트의 render로 쓰여 열기 props를 받아 넘긴다.
-// 고른 게 있으면 selected 모양. data-filter-trigger는 초기화 뒤 포커스를 돌려줄 대상 (focusVisibleFilterTrigger)
+/**
+ * 통합 필터 트리거 [⚙]. 고른 값이 있으면 채운다.
+ * data-filter-trigger: 칩을 모두 지운 뒤·빈 결과의 초기화 뒤 포커스를 돌려줄 대상 (focusVisibleFilterTrigger).
+ * Drawer·DialogTrigger가 render로 넘기는 props(onClick·ref·aria-*)까지 받는다
+ */
 export function FilterTrigger({
-  group,
+  title,
+  selectedCount,
   className,
   ...props
 }: FilterTriggerProps) {
-  const { first, rest } = getFilterTriggerSummary(group);
+  const active = selectedCount > 0;
 
   return (
-    <ControlTriggerButton
+    <Button
       data-filter-trigger
-      variant={first === null ? 'default' : 'active'}
-      aria-label={getFilterTriggerLabel(group)}
-      className={cn('h-10 max-w-60', className)}
+      variant="secondary"
+      size="icon"
+      aria-label={active ? `${title}, ${selectedCount}개 선택됨` : title}
+      className={cn(
+        TRIGGER_CLASS_NAME,
+        'relative transition-none',
+        active && TRIGGER_ACTIVE_CLASS_NAME,
+        className,
+      )}
       {...props}
     >
-      {/* '모든 타입' / '불꽃' / '불꽃 +2' (처음 고른 값 + 나머지 수) */}
-      <span aria-hidden className="flex min-w-0 items-center gap-1.5">
-        {first === null ? (
-          <span className="truncate">{group.title}</span>
-        ) : (
-          <>
-            <span className="truncate font-medium">{`${group.title}: ${first}`}</span>
-            {rest > 0 && (
-              <span className="shrink-0 tabular-nums font-medium">+{rest}</span>
-            )}
-          </>
+      <SlidersHorizontalIcon
+        aria-hidden
+        className={cn(
+          'size-4.25 md:size-4',
+          TRIGGER_ICON_CLASS_NAME,
+          active && TRIGGER_ICON_ACTIVE_CLASS_NAME,
         )}
-      </span>
-    </ControlTriggerButton>
+      />
+    </Button>
+  );
+}
+
+/**
+ * 그룹 필터 트리거 [타입 ⌄] · 고르면 [타입 2 ⌄] 채움. 접근 이름 '타입 필터, 2개 선택됨'.
+ * PopoverTrigger가 render로 넘기는 props까지 받는다
+ */
+export function FilterGroupTrigger({
+  title,
+  selectedCount,
+  className,
+  ...props
+}: FilterTriggerProps) {
+  const active = selectedCount > 0;
+
+  return (
+    <Button
+      variant="secondary"
+      aria-label={
+        active ? `${title} 필터, ${selectedCount}개 선택됨` : `${title} 필터`
+      }
+      className={cn(
+        TRIGGER_CLASS_NAME,
+        'flex transition-none',
+        active && TRIGGER_ACTIVE_CLASS_NAME,
+        className,
+      )}
+      {...props}
+    >
+      {active ? `${title} ${selectedCount}` : title}
+      <ChevronDownIcon
+        aria-hidden
+        data-icon="inline-end"
+        className={cn(
+          'size-4.5 group-aria-expanded:rotate-180',
+          TRIGGER_ICON_CLASS_NAME,
+          active && TRIGGER_ICON_ACTIVE_CLASS_NAME,
+        )}
+      />
+    </Button>
   );
 }

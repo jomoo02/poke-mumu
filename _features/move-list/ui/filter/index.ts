@@ -1,4 +1,2 @@
-// 기술 페이지 필터: 통합 필터 [⚙](드로어·다이얼로그), 그룹 팝오버 [타입 ⌄]. 나머지 파일은 밖에서 import하지 않는다
-export { default as AllFilter } from './all-filter';
-export { default as FilterPopover } from './filter-popover';
-export { focusVisibleFilterTrigger } from './base';
+// 기술 필터 모델 → 공용 필터 UI(_shared/ui/filter) 값
+export { useMoveFilterView } from './use-move-filter-view';

@@ -2,10 +2,14 @@
 
 import { useCallback, useRef } from 'react';
 
+import {
+  AllFilter,
+  FilterChipGroup,
+  FilterPopovers,
+} from '@/_shared/ui/filter';
 import { ListToolbar } from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 
-import { MOVE_FILTER_GROUPS, useFilterParam } from '../../model/filter';
 import {
   SORT_OPTIONS,
   getOrderOptions,
@@ -14,8 +18,7 @@ import {
   type SortKey,
   type SortOrder,
 } from '../../model/sort';
-import FilterChipGroup from '../filter-chip-group';
-import { AllFilter, FilterPopover } from '../filter';
+import { useMoveFilterView } from '../filter';
 
 // 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
 interface ToolbarSort {
@@ -37,7 +40,7 @@ interface ToolbarProps {
 export default function Toolbar({ resultCount, sort }: ToolbarProps) {
   const count = resultCount.toLocaleString('ko-KR');
   const sortLabel = getSortLabel(sort.sortState);
-  const { selectedItems } = useFilterParam();
+  const filter = useMoveFilterView();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const getFocusRoot = useCallback(() => rootRef.current, []);
@@ -49,10 +52,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
       searchLabel="기술 검색"
       filters={
         <>
-          <AllFilter resultLabel={`${count}개 보기`} />
-          {MOVE_FILTER_GROUPS.map((group) => (
-            <FilterPopover key={group} group={group} />
-          ))}
+          <AllFilter filter={filter} resultLabel={`${count}개 보기`} />
+          <FilterPopovers filter={filter} />
         </>
       }
       countLabel={`기술 ${count}개`}
@@ -65,8 +66,8 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           sortLabel={sortLabel}
         />
       }
-      chips={<FilterChipGroup getFocusRoot={getFocusRoot} />}
-      hasChips={selectedItems.length > 0}
+      chips={<FilterChipGroup filter={filter} getFocusRoot={getFocusRoot} />}
+      hasChips={filter.selectedItems.length > 0}
     />
   );
 }
