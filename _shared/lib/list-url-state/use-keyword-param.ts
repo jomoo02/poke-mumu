@@ -1,4 +1,4 @@
-import { useListQueryStates } from '../url-state';
+import { useListQueryStates } from './use-list-query-states';
 import { keywordSearchParams } from './keyword-search-params';
 
 // 검색어 (?search=)

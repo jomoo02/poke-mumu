@@ -2,9 +2,10 @@ import { useDeferredValue, useMemo } from 'react';
 
 import type { ListMove } from '../move';
 import { useFilterParam } from '../filter';
-import { filterMovesByKeyword, useKeywordParam } from '../search';
+import { filterMovesByKeyword } from '../search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import { useSortParam } from '../sort';
-import { usePageParam } from '../url-state';
+import { usePageParam } from '@/_shared/lib/list-url-state';
 import { computeMoveResults, type MoveConditions } from './move-results';
 
 /**

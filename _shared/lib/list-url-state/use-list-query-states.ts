@@ -11,7 +11,7 @@ import { pageSearchParams } from './use-page-param';
 type ListPatch<P extends UseQueryStatesKeysMap> = Partial<Nullable<Values<P>>>;
 
 /**
- * 기능 하나의 URL 상태 읽기·쓰기. 이 페이지에서 nuqs 훅을 쓰는 곳은 여기뿐이다.
+ * 기능 하나의 URL 상태 읽기·쓰기. 목록 페이지에서 nuqs 훅을 쓰는 곳은 여기(와 usePageParam)뿐이다.
  * 기능마다 자기 키(parsers)만 넘겨, 다른 기능의 키가 바뀌어도 다시 그리지 않는다.
  * - values: URL 값 그대로 (잘못된 값은 기본값. 필터처럼 선택지에 맞춰야 하는 값은 기능 훅이 해석한다)
  * - write: 목록이 달라지는 변경. 항상 1페이지로 되돌린다 (page: null)

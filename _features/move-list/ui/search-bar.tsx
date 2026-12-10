@@ -13,7 +13,7 @@ import {
   InputGroupInput,
 } from '@/_shared/ui/input-group';
 
-import { useKeywordParam } from '../model/search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 
 const SEARCH_PLACEHOLDER = '기술 이\u200B름으로 검색';
 

@@ -2,9 +2,9 @@ import { useDeferredValue, useMemo } from 'react';
 
 import type { BaseStatsPoke } from '../poke';
 import { useFilterParam } from '../filter';
-import { useKeywordParam } from '../search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import { useSortParam } from '../sort';
-import { usePageParam } from '../url-state';
+import { usePageParam } from '@/_shared/lib/list-url-state';
 import { computePokeResults, type PokeConditions } from './poke-results';
 
 /**

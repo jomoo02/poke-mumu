@@ -1,9 +1,9 @@
 import { useDeferredValue, useMemo } from 'react';
 
 import type { ListAbility } from '../ability';
-import { useKeywordParam } from '../search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import { useSortParam } from '../sort';
-import { usePageParam } from '../url-state';
+import { usePageParam } from '@/_shared/lib/list-url-state';
 import {
   computeAbilityResults,
   type AbilityConditions,

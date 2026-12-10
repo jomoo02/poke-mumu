@@ -10,7 +10,7 @@ import {
   InputGroupInput,
 } from '@/_shared/ui/input-group';
 
-import { useKeywordParam } from '../model/search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 
 // 빈 결과의 초기화가 포커스를 돌려줄 입력창
 export const SEARCH_INPUT_ID = 'ability-search-input';

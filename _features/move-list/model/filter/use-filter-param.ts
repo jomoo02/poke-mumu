@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 
-import { useListQueryStates } from '../url-state';
+import { useListQueryStates } from '@/_shared/lib/list-url-state';
 import type { MoveFilterGroup } from './filter-option';
 import { useFilterOptions } from './filter-options-context';
 import {

@@ -5,8 +5,8 @@ import { useRef } from 'react';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
-import { useReloadScrollRestoration } from '../lib/use-reload-scroll-restoration';
-import { useScrollToResultsTop } from '../lib/use-scroll-to-results-top';
+import { useReloadScrollRestoration } from '@/_shared/lib/list-scroll';
+import { useScrollToResultsTop } from '@/_shared/lib/list-scroll';
 import type { BaseStatsPoke } from '../model/poke';
 import { usePokeResults } from '../model/poke-results';
 import { useSortParam } from '../model/sort';

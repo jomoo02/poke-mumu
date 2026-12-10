@@ -2,7 +2,7 @@ import { SearchIcon } from 'lucide-react';
 
 import { Button } from '@/_shared/ui/button';
 
-import { useKeywordParam } from '../model/search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import { SEARCH_INPUT_ID } from './search-bar';
 
 /**

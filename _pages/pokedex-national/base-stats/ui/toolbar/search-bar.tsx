@@ -10,7 +10,7 @@ import {
   InputGroupInput,
 } from '@/_shared/ui/input-group';
 
-import { useKeywordParam } from '../../model/search';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 
 // 안내 글자. '이'와 '름' 사이에 폭 없는 공백(U+200B):
 // iOS Safari가 '이름'을 보고 키보드 위에 연락처 자동 완성을 띄우는 것을 막는다
