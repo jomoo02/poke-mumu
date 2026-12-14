@@ -72,6 +72,7 @@ export default function MoveListView({
             sortState={sortState}
             onSort={toggleSort}
             showDescription={showDescription}
+            focusRootRef={sectionRef}
           />
           {/* 목록 아래: 페이지 이동 (결과 수는 툴바에만) */}
           {totalCount > 0 && (

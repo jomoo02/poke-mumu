@@ -105,6 +105,6 @@ export function ListToolbarSearch({
 }
 
 // 목록 검색창으로 포커스를 옮긴다 (필터가 없는 목록의 빈 결과 초기화 뒤)
-export function focusListSearchInput() {
-  document.querySelector<HTMLElement>('[data-list-search-input]')?.focus();
+export function focusListSearchInput(root: ParentNode = document) {
+  root.querySelector<HTMLElement>('[data-list-search-input]')?.focus();
 }

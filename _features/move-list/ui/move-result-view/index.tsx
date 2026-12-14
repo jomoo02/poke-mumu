@@ -1,5 +1,14 @@
 import { Table } from '@/_shared/ui/data-table';
-import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
+import type { RefObject } from 'react';
+
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
+import {
+  ListResultEmpty,
+  ListResultEmptyDescription,
+  ListResultEmptyIcon,
+  ListResultEmptyReset,
+  ListResultEmptyTitle,
+} from '@/_shared/ui/list-result-empty';
 
 import { useFilterParam } from '../../model/filter';
 import { useNewMoveParam } from '../../model/new-move';
@@ -16,6 +25,8 @@ interface MoveResultViewProps {
   onSort: (sortKey: SortKey) => void;
   // 표의 설명 열 (카드에는 그대로 보인다)
   showDescription: boolean;
+  // 빈 결과에서 초기화한 뒤 포커스를 돌려줄 툴바가 든 영역 (목록 section)
+  focusRootRef: RefObject<HTMLElement | null>;
 }
 
 // 줄 key (모듈 상수: 렌더마다 새 함수를 만들지 않게)
@@ -32,19 +43,28 @@ export default function MoveResultView({
   sortState,
   onSort,
   showDescription,
+  focusRootRef,
 }: MoveResultViewProps) {
+  const { clearKeyword } = useKeywordParam();
   const { resetFilters } = useFilterParam();
   const { clearNewMoves } = useNewMoveParam();
 
   // 초기화는 검색어와 필터(이 게임에서 처음 등장 토글 포함)를 함께 지운다. 같은 틱의 쓰기는 URL 갱신 한 번
+  const resetAll = () => {
+    clearKeyword();
+    resetFilters();
+    clearNewMoves();
+  };
+
   const empty = (
-    <ListResultEmpty
-      subject="기술"
-      onResetFilters={() => {
-        resetFilters();
-        clearNewMoves();
-      }}
-    />
+    <ListResultEmpty>
+      <ListResultEmptyIcon />
+      <ListResultEmptyTitle>검색 결과가 없어요</ListResultEmptyTitle>
+      <ListResultEmptyDescription>
+        조건에 맞는 기술을 찾지 못했어요
+      </ListResultEmptyDescription>
+      <ListResultEmptyReset onReset={resetAll} focusRootRef={focusRootRef} />
+    </ListResultEmpty>
   );
 
   return (

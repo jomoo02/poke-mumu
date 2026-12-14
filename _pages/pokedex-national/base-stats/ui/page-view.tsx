@@ -6,8 +6,15 @@ import {
   useReloadScrollRestoration,
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import { Table } from '@/_shared/ui/data-table';
-import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
+import {
+  ListResultEmpty,
+  ListResultEmptyDescription,
+  ListResultEmptyIcon,
+  ListResultEmptyReset,
+  ListResultEmptyTitle,
+} from '@/_shared/ui/list-result-empty';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
@@ -29,17 +36,30 @@ export default function PageView({ pokes }: PageViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
 
   const { pagePokes, page, totalPages, totalCount } = usePokeResults(pokes);
+  const { clearKeyword } = useKeywordParam();
   const { resetFilters } = useFilterParam();
-
-  // 초기화는 검색어와 필터를 함께 지운다
-  const empty = (
-    <ListResultEmpty subject="포켓몬" onResetFilters={resetFilters} />
-  );
 
   useReloadScrollRestoration();
 
-  // 조건·페이지가 바뀌면 결과 위로 올린다
+  // 조건·페이지가 바뀌면 결과 위로 올린다 (빈 결과 초기화 뒤 포커스를 찾는 범위이기도 하다)
   const sectionRef = useRef<HTMLElement>(null);
+
+  // 초기화는 검색어와 필터를 함께 지운다 (정렬은 둔다)
+  const resetAll = () => {
+    clearKeyword();
+    resetFilters();
+  };
+
+  const empty = (
+    <ListResultEmpty>
+      <ListResultEmptyIcon />
+      <ListResultEmptyTitle>검색 결과가 없어요</ListResultEmptyTitle>
+      <ListResultEmptyDescription>
+        조건에 맞는 포켓몬을 찾지 못했어요
+      </ListResultEmptyDescription>
+      <ListResultEmptyReset onReset={resetAll} focusRootRef={sectionRef} />
+    </ListResultEmpty>
+  );
 
   useScrollToResultsTop(pagePokes, sectionRef);
 

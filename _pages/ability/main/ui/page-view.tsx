@@ -19,7 +19,13 @@ import {
   FilterSection,
   FilterToggleButton,
 } from '@/_shared/ui/filter';
-import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
+import {
+  ListResultEmpty,
+  ListResultEmptyDescription,
+  ListResultEmptyIcon,
+  ListResultEmptyReset,
+  ListResultEmptyTitle,
+} from '@/_shared/ui/list-result-empty';
 import {
   ListToolbar,
   ListToolbarChips,
@@ -57,7 +63,7 @@ interface PageViewProps {
 
 export default function PageView({ abilities }: PageViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
-  const { keyword, setKeyword } = useKeywordParam();
+  const { keyword, setKeyword, clearKeyword } = useKeywordParam();
   const { championsOnly, toggleChampions, clearChampions } =
     useChampionsParam();
 
@@ -74,8 +80,25 @@ export default function PageView({ abilities }: PageViewProps) {
   const sortLabel = getSortLabel(sortState);
   const count = totalCount.toLocaleString('ko-KR');
 
-  // 칩을 모두 지운 뒤 포커스를 ⚙로 옮길 때 찾는 영역
+  // 칩을 모두 지운 뒤 · 빈 결과를 초기화한 뒤 포커스를 ⚙로 옮길 때 찾는 영역
   const toolbarRef = useRef<HTMLDivElement>(null);
+
+  // 빈 결과의 초기화: 검색어와 챔피언스 토글을 함께 지운다 (정렬은 둔다)
+  const resetAll = () => {
+    clearKeyword();
+    clearChampions();
+  };
+
+  const empty = (
+    <ListResultEmpty>
+      <ListResultEmptyIcon />
+      <ListResultEmptyTitle>검색 결과가 없어요</ListResultEmptyTitle>
+      <ListResultEmptyDescription>
+        조건에 맞는 특성을 찾지 못했어요
+      </ListResultEmptyDescription>
+      <ListResultEmptyReset onReset={resetAll} focusRootRef={toolbarRef} />
+    </ListResultEmpty>
+  );
 
   return (
     <>
@@ -154,7 +177,7 @@ export default function PageView({ abilities }: PageViewProps) {
           {/* 결과가 없으면 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
           <div className="lg:hidden">
             {totalCount === 0 ? (
-              <ListResultEmpty subject="특성" onResetFilters={clearChampions} />
+              empty
             ) : (
               <AbilityList abilities={pageAbilities} />
             )}
@@ -166,12 +189,7 @@ export default function PageView({ abilities }: PageViewProps) {
               getRowKey={getAbilityKey}
               sortState={sortState}
               onSort={toggleSort}
-              empty={
-                <ListResultEmpty
-                  subject="특성"
-                  onResetFilters={clearChampions}
-                />
-              }
+              empty={empty}
             />
           </div>
           {totalCount > 0 && (
