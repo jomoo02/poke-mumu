@@ -1,8 +1,14 @@
 import { TableSkeleton } from '@/_shared/ui/data-table';
 import {
+  FilterToggleButtonSkeleton,
+  FilterTriggerSkeleton,
+} from '@/_shared/ui/filter';
+import {
   ListToolbar,
   ListToolbarCountSkeleton,
   ListToolbarDivider,
+  ListToolbarFilterGroups,
+  ListToolbarFilters,
   ListToolbarSearchSkeleton,
   ListToolbarSortSkeleton,
   ListToolbarSummary,
@@ -17,7 +23,7 @@ const TABLE_ROW_COUNT = 10;
 
 /**
  * PageView와 같은 구조·크기로 자리를 잡는다 (App Shell에 들어가는 로딩 화면).
- * - 툴바: 검색 / 개수 · 정렬 (필터 없음)
+ * - 툴바: 검색 + 필터(챔피언스 등장 토글) / 개수 · 정렬
  * - lg 미만 카드 / lg 이상 표 (머리글은 진짜로)
  */
 export default function PageViewSkeleton() {
@@ -26,9 +32,15 @@ export default function PageViewSkeleton() {
       <span role="status" className="sr-only">
         특성 목록을 불러오는 중
       </span>
-      {/* 툴바: 검색 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립) */}
+      {/* 툴바: 검색 + ⚙·토글 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립) */}
       <ListToolbar aria-hidden>
         <ListToolbarSearchSkeleton />
+        <ListToolbarFilters>
+          <FilterTriggerSkeleton />
+          <ListToolbarFilterGroups>
+            <FilterToggleButtonSkeleton label="챔피언스 등장" />
+          </ListToolbarFilterGroups>
+        </ListToolbarFilters>
         <ListToolbarSummary>
           <ListToolbarCountSkeleton />
           <ListToolbarDivider />

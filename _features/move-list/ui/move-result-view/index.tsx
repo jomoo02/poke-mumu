@@ -2,6 +2,7 @@ import { Table } from '@/_shared/ui/data-table';
 import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
 
 import { useFilterParam } from '../../model/filter';
+import { useNewMoveParam } from '../../model/new-move';
 import type { ListMove } from '../../model/move';
 import type { MoveSort, SortKey } from '../../model/sort';
 import MoveGridList from './move-grid-list';
@@ -33,10 +34,17 @@ export default function MoveResultView({
   showDescription,
 }: MoveResultViewProps) {
   const { resetFilters } = useFilterParam();
+  const { clearNewMoves } = useNewMoveParam();
 
-  // 초기화는 검색어와 필터를 함께 지운다
+  // 초기화는 검색어와 필터(이 게임에서 등장 토글 포함)를 함께 지운다. 같은 틱의 쓰기는 URL 갱신 한 번
   const empty = (
-    <ListResultEmpty subject="기술" onResetFilters={resetFilters} />
+    <ListResultEmpty
+      subject="기술"
+      onResetFilters={() => {
+        resetFilters();
+        clearNewMoves();
+      }}
+    />
   );
 
   return (

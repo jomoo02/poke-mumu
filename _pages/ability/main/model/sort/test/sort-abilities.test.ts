@@ -60,7 +60,7 @@ describe('sortAbilities', () => {
       makeAbility({ nameKo: '맹화', gen: 3, abilityNumber: 66 }),
     ];
 
-    it('asc: 세대 오름차순, 같은 세대에서는 일반 → 챔피언스, 같은 순위는 번호순', () => {
+    it('asc: 세대 오름차순, 같은 세대는 번호순 (챔피언스 특성은 번호가 뒤라 9세대 끝)', () => {
       expect(sortNames(abilities, asc('appearance'))).toEqual([
         '맹화',
         '파워스폿',
@@ -71,7 +71,7 @@ describe('sortAbilities', () => {
       ]);
     });
 
-    it('desc: 챔피언스 → 같은 세대 일반 → 이전 세대, 같은 순위는 번호 반대순', () => {
+    it('desc: 세대 내림차순, 같은 세대는 번호 반대순', () => {
       expect(sortNames(abilities, desc('appearance'))).toEqual([
         '하바네로분출',
         '관통드릴',

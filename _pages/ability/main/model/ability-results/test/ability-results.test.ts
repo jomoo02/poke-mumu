@@ -12,6 +12,7 @@ const conditions = (
   partial: Partial<AbilityConditions>,
 ): AbilityConditions => ({
   keyword: '',
+  championsOnly: false,
   sortState: DEFAULT_SORT,
   page: 1,
   ...partial,

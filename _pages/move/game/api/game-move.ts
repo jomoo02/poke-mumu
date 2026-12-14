@@ -58,3 +58,25 @@ export const getGameMoves = async (
         ],
   );
 };
+
+// 첫 등장 게임이 이 게임인 기술 id (DB 뷰 move_debut: 쓸 수 있게 된 가장 이른 게임). 기술마다 한 행이라 1,000행을 넘지 않는다
+export const getGameDebutMoveIds = async (
+  versionGroupId: number,
+): Promise<number[]> => {
+  'use cache';
+
+  const supabase = createClient();
+
+  const { data, error } = await supabase
+    .from('move_debut')
+    .select('moveId:move_id')
+    .eq('version_group_id', versionGroupId);
+
+  if (error) {
+    throw new Error(
+      `Failed to fetch debut moves of version group ${versionGroupId}: ${error.message}`,
+    );
+  }
+
+  return data.flatMap(({ moveId }) => (moveId == null ? [] : [moveId]));
+};

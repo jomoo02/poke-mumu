@@ -3258,6 +3258,14 @@ export type Database = {
         ComputedFields: never;
         Relationships: [];
       };
+      move_debut: {
+        Row: {
+          move_id: number | null;
+          version_group_id: number | null;
+        };
+        ComputedFields: never;
+        Relationships: [];
+      };
       move_latest: {
         Row: {
           accuracy: number | null;

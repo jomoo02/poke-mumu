@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 
 import {
   useReloadScrollRestoration,
@@ -19,16 +19,24 @@ interface MoveListViewProps {
   moves: ListMove[];
   // 표의 설명 열 (기본: 보임)
   showDescription?: boolean;
+  // 그 게임에서 처음 쓸 수 있게 된 기술 id (게임별 목록). 하나라도 있으면 '이 게임에서 등장' 토글을 보인다
+  newMoveIds?: readonly number[];
 }
 
 // 기술 목록: 검색·필터·정렬 툴바 + 결과(카드·표) + 페이지 이동. 조건은 URL 쿼리에 둔다
 export default function MoveListView({
   moves,
   showDescription = true,
+  newMoveIds,
 }: MoveListViewProps) {
+  const newMoveSet = useMemo(() => new Set(newMoveIds), [newMoveIds]);
+
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
 
-  const { pageMoves, page, totalPages, totalCount } = useMoveResults(moves);
+  const { pageMoves, page, totalPages, totalCount } = useMoveResults(
+    moves,
+    newMoveSet,
+  );
 
   useReloadScrollRestoration();
 
@@ -50,6 +58,7 @@ export default function MoveListView({
           {/* 검색 / 버튼 줄(전체 · 그룹 · 정렬) / 고른 칩 */}
           <Toolbar
             resultCount={totalCount}
+            hasNewMoves={newMoveSet.size > 0}
             sort={{
               sortState,
               onSelectKey: selectKey,

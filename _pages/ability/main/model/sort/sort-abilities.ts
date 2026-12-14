@@ -22,18 +22,14 @@ const isSameSort = (a: AbilitySort, b: AbilitySort) =>
 // 이름순 정렬 규칙 (CLDR): 숫자 → 한글 → 영어
 const NAME_COLLATOR = new Intl.Collator('ko', { numeric: true });
 
-// 등장 순서 기준값. 챔피언스 특성은 해당 세대에 속하지만 같은 세대의 일반 특성 뒤에 둔다
-// (asc: 9세대 → 챔피언스, desc: 챔피언스 → 9세대 → 8세대)
-const getAppearanceRank = ({ gen, isChampions }: ListAbility) =>
-  gen * 2 + (isChampions ? 1 : 0);
-
 // 한 기준으로 오름차순 비교
 const compareBy = (a: ListAbility, b: ListAbility, sort: SortKey): number => {
   switch (sort) {
     case 'name':
       return NAME_COLLATOR.compare(a.nameKo, b.nameKo);
     case 'appearance':
-      return getAppearanceRank(a) - getAppearanceRank(b);
+      // 등장 세대. 같은 세대는 아래 번호순 (챔피언스 특성은 번호가 뒤라 9세대 끝에 온다)
+      return a.gen - b.gen;
   }
 };
 

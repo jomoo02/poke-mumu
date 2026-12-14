@@ -19,8 +19,9 @@ import { getAllType } from '@/_entities/type/index.server';
 import { DamageClassIconPreload } from '@/_entities/damage-class';
 import { getAllDamageClass } from '@/_entities/damage-class/index.server';
 
-import { getGameMoves } from '../api/game-move';
+import { getGameDebutMoveIds, getGameMoves } from '../api/game-move';
 import { isMoveGameSeries } from '../config';
+import { getNewMoveIds } from '../model/new-move';
 
 interface MoveGameMovePageProps {
   params: Promise<{ versionGroup: string }>;
@@ -59,11 +60,15 @@ async function MoveGameMoveContent({ identifier }: { identifier: string }) {
     notFound();
   }
 
-  const [moves, types, damageClasses] = await Promise.all([
+  const [moves, debutMoveIds, types, damageClasses] = await Promise.all([
     getGameMoves(game.id),
+    getGameDebutMoveIds(game.id),
     getAllType(),
     getAllDamageClass(),
   ]);
+
+  // '이 게임에서 등장' 토글 (Z기술·다이맥스기술은 뺀다. 없으면 토글이 없다)
+  const newMoveIds = getNewMoveIds(moves, debutMoveIds);
 
   return (
     <>
@@ -73,7 +78,11 @@ async function MoveGameMoveContent({ identifier }: { identifier: string }) {
           options={toMoveFilterOptions(types, damageClasses)}
         >
           <Suspense fallback={<MoveListViewSkeleton showDescription={false} />}>
-            <MoveListView moves={moves} showDescription={false} />
+            <MoveListView
+              moves={moves}
+              showDescription={false}
+              newMoveIds={newMoveIds}
+            />
           </Suspense>
         </FilterOptionsProvider>
       </PageLayoutSection>

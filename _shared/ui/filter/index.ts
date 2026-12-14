@@ -17,5 +17,7 @@ export {
 export { focusVisibleFilterTrigger } from './focus-filter-trigger';
 export {
   FilterGroupTriggerSkeleton,
+  FilterToggleButton,
+  FilterToggleButtonSkeleton,
   FilterTriggerSkeleton,
 } from './filter-trigger';

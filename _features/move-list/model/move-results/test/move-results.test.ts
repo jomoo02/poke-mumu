@@ -10,6 +10,7 @@ type ResultConditions = Omit<MoveConditions, 'keyword'>;
 
 const conditions = (partial: Partial<ResultConditions>): ResultConditions => ({
   filter: { type: [], damageClass: [] },
+  newOnly: false,
   sortState: DEFAULT_SORT,
   page: 1,
   ...partial,

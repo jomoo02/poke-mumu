@@ -8,7 +8,7 @@ interface AppearedBadgeProps {
   className?: string;
 }
 
-// 등장 세대 ('3세대', '챔피언스')
+// 등장 세대 ('3세대')
 export default function AppearedBadge({
   ability,
   className,

@@ -114,6 +114,38 @@ export function FilterGroupTrigger({
   );
 }
 
+interface FilterToggleButtonProps {
+  // 버튼 글자 ('챔피언스 등장'). 접근 이름도 이것 (켜짐은 aria-pressed로 읽힌다)
+  label: string;
+  pressed: boolean;
+  onPressedChange: () => void;
+}
+
+/**
+ * md 이상 토글 필터 [챔피언스 등장]: 그룹 트리거와 같은 모양에 아이콘 없이, 켜면 채운다 (다시 누르면 끈다).
+ * md 미만은 숨긴다 (통합 필터 안 선택지로 고른다)
+ */
+export function FilterToggleButton({
+  label,
+  pressed,
+  onPressedChange,
+}: FilterToggleButtonProps) {
+  return (
+    <Button
+      variant="secondary"
+      aria-pressed={pressed}
+      onClick={onPressedChange}
+      className={cn(
+        TRIGGER_CLASS_NAME,
+        'flex transition-none max-md:hidden',
+        pressed && TRIGGER_ACTIVE_CLASS_NAME,
+      )}
+    >
+      {label}
+    </Button>
+  );
+}
+
 // [⚙] 자리 (AllFilter와 같은 두 트리거 크기·보이는 구간)
 export function FilterTriggerSkeleton() {
   return (
@@ -141,6 +173,19 @@ export function FilterGroupTriggerSkeleton({ title }: { title: string }) {
     >
       <span className="invisible">{title}</span>
       <span className="size-4.5" />
+    </Skeleton>
+  );
+}
+
+// [챔피언스 등장] 자리 (FilterToggleButton: 아이콘 없이 양쪽 여백 16px)
+export function FilterToggleButtonSkeleton({ label }: { label: string }) {
+  return (
+    <Skeleton
+      className={cn(
+        'flex h-10 shrink-0 items-center rounded-4xl border border-transparent px-4 text-sm font-medium',
+      )}
+    >
+      <span className="invisible">{label}</span>
     </Skeleton>
   );
 }

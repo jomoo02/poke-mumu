@@ -18,10 +18,9 @@ const getAbilityHref = (ability: Ability) => {
   return `/ability/${ability.identifier}`;
 };
 
-const getAbilityAppeared = (
-  ability: Pick<AbilityDetail, 'gen' | 'isChampions'>,
-) => {
-  return ability.isChampions ? '챔피언스' : `${ability.gen}세대`;
+// 등장 세대 ('9세대'). 챔피언스에서 나온 특성도 세대로 적는다 (챔피언스인지는 목록의 '챔피언스 등장' 토글이 보여 준다)
+const getAbilityAppeared = (ability: Pick<AbilityDetail, 'gen'>) => {
+  return `${ability.gen}세대`;
 };
 
 const getAbilitySubName = (ability: AbilityDetail) => {
