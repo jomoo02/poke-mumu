@@ -49,8 +49,11 @@ const POPOVER_COLUMNS: Record<MoveFilterGroup, 1 | 3> = {
   damageClass: 1,
 };
 
-// 토글 이름 (툴바 버튼 · 통합 필터 선택지 · 칩)
+// 토글 이름 (툴바 버튼 · 통합 필터 선택지)
 const NEW_MOVE_LABEL = '이 게임에서 처음 등장';
+
+// 고른 칩은 짧게: 칩 줄이 좁고(모바일 가로 스크롤), 제목(게임 + 기술)이 이미 '이 게임'을 말한다
+const NEW_MOVE_CHIP_LABEL = '처음 등장';
 
 // 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
 interface ToolbarSort {
@@ -198,7 +201,10 @@ export default function Toolbar({
               />
             ))}
             {isNewOn && (
-              <FilterChip label={NEW_MOVE_LABEL} onRemove={toggleNewMoves} />
+              <FilterChip
+                label={NEW_MOVE_CHIP_LABEL}
+                onRemove={toggleNewMoves}
+              />
             )}
           </FilterChipList>
           <FilterChipsClear onClear={resetAll} />

@@ -22,7 +22,8 @@ const isZOrMaxMove = (moveNumber: number) =>
 
 /**
  * 이 게임에서 처음 쓸 수 있게 된 기술 id ('이 게임에서 처음 등장' 토글).
- * debutMoveIds는 첫 등장 게임이 이 게임인 기술 (DB 뷰 move_debut). 목록에 있는 기술만 남기고 Z기술·다이맥스기술은 뺀다
+ * debutMoveIds는 첫 등장 게임이 이 게임인 기술 (DB 뷰 move_debut). 목록에 있는 기술만 남기고 Z기술·다이맥스기술은 뺀다.
+ * 목록 전부가 새 기술이면(레드·블루) 토글을 켜도 목록이 같으므로 []를 돌려준다 (빈 배열이면 토글이 없다)
  */
 const getNewMoveIds = (
   moves: readonly ListMove[],
@@ -30,9 +31,11 @@ const getNewMoveIds = (
 ): number[] => {
   const debut = new Set(debutMoveIds);
 
-  return moves
+  const newMoveIds = moves
     .filter((move) => debut.has(move.id) && !isZOrMaxMove(move.moveNumber))
     .map((move) => move.id);
+
+  return newMoveIds.length === moves.length ? [] : newMoveIds;
 };
 
 /**

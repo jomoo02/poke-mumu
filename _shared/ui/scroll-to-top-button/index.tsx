@@ -7,7 +7,7 @@ import { cn } from '@/shared/lib/cn';
 import { Button } from '@/shared/ui/button';
 
 interface ScrollToTopButtonProps {
-  // 기본은 sm 이상만 보인다. 모바일에도 띄우려면 'flex' (목록 아래에 버튼만큼 여백을 둘 것)
+  // 기본은 sm 이상만 보인다. 모바일에도 띄우려면 'flex' (목록 끝 여백은 PageLayoutContainer의 pb-20이 맡는다)
   className?: string;
 }
 

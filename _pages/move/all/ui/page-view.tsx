@@ -34,7 +34,7 @@ export default function PageView({ moves }: PageViewProps) {
 
   return (
     <>
-      {/* 모바일에도 띄운다 (목록 끝 여백은 페이지 쪽 pb-20) */}
+      {/* 모바일에도 띄운다 (목록 끝 여백은 PageLayoutContainer의 pb-20) */}
       <ScrollToTopButton className="flex" />
       <div className="flex flex-col gap-y-2">
         <section

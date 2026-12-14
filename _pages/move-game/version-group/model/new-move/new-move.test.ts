@@ -52,6 +52,16 @@ describe('getNewMoveIds', () => {
   it('목록에 없는 기술 id는 무시한다', () => {
     expect(getNewMoveIds(moves, [5, 999])).toEqual([5]);
   });
+
+  it('목록 전부가 새 기술이면 토글이 의미 없으므로 빈 배열', () => {
+    const firstGameMoves = [move(1, 1), move(2, 2)];
+
+    expect(getNewMoveIds(firstGameMoves, [1, 2])).toEqual([]);
+  });
+
+  it('빈 목록은 빈 배열', () => {
+    expect(getNewMoveIds([], [1])).toEqual([]);
+  });
 });
 
 describe('filterNewMoves', () => {
