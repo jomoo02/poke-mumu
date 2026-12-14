@@ -78,7 +78,7 @@ export default function PageView({ abilities }: PageViewProps) {
 
   useReloadScrollRestoration();
 
-  // 조건·페이지가 바뀌면 결과 위로 올린다
+  // 조건·페이지가 바뀌면 결과 위로 올린다 (빈 결과 초기화 뒤 포커스를 찾는 범위이기도 하다)
   const sectionRef = useRef<HTMLElement>(null);
 
   useScrollToResultsTop(pageAbilities, sectionRef);
@@ -86,7 +86,7 @@ export default function PageView({ abilities }: PageViewProps) {
   const sortLabel = getSortLabel(sortState);
   const count = totalCount.toLocaleString('ko-KR');
 
-  // 칩을 모두 지운 뒤 · 빈 결과를 초기화한 뒤 포커스를 ⚙로 옮길 때 찾는 영역
+  // 칩을 모두 지운 뒤 포커스를 ⚙로 옮길 때 찾는 영역 (툴바)
   const toolbarRef = useRef<HTMLDivElement>(null);
 
   // 빈 결과의 초기화: 검색어와 챔피언스 토글을 함께 지운다 (정렬은 둔다)
@@ -102,7 +102,7 @@ export default function PageView({ abilities }: PageViewProps) {
       <ListResultEmptyDescription>
         조건에 맞는 특성을 찾지 못했어요
       </ListResultEmptyDescription>
-      <ListResultEmptyReset onReset={resetAll} focusRootRef={toolbarRef} />
+      <ListResultEmptyReset onReset={resetAll} focusRootRef={sectionRef} />
     </ListResultEmpty>
   );
 
