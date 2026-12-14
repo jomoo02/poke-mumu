@@ -21,7 +21,7 @@ const isZOrMaxMove = (moveNumber: number) =>
   );
 
 /**
- * 이 게임에서 처음 쓸 수 있게 된 기술 id ('이 게임에서 등장' 토글).
+ * 이 게임에서 처음 쓸 수 있게 된 기술 id ('이 게임에서 처음 등장' 토글).
  * debutMoveIds는 첫 등장 게임이 이 게임인 기술 (DB 뷰 move_debut). 목록에 있는 기술만 남기고 Z기술·다이맥스기술은 뺀다
  */
 const getNewMoveIds = (

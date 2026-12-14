@@ -1,5 +1,5 @@
-import { MoveGameMovePage } from '@/_pages/move/game';
-import { generateGameMoveMetadata } from '@/_pages/move/game/metadata';
+import MoveGameMovePage from '@/_pages/move-game/version-group';
+import { generateGameMoveMetadata } from '@/_pages/move-game/version-group/metadata';
 
 export const generateMetadata = generateGameMoveMetadata;
 

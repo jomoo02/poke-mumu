@@ -6,9 +6,10 @@ import {
   PageLayoutSection,
   PageLayoutSectionTitle,
 } from '@/_shared/ui/page-layout';
+import { MOVE_LIST_EXCLUDED_SERIES } from '@/_entities/version-group';
 import { getAllVersionGroups } from '@/_entities/version-group/index.server';
 
-import { PAGE_TITLE, EXCLUDED_SERIES } from './config';
+import { PAGE_TITLE } from './config';
 import { getMoveGameHref, groupGamesByGeneration } from './model/game-group';
 import GameLink from './ui/game-link';
 
@@ -16,7 +17,7 @@ import GameLink from './ui/game-link';
 export default async function MoveGamePage() {
   const groups = groupGamesByGeneration(
     await getAllVersionGroups(),
-    EXCLUDED_SERIES,
+    MOVE_LIST_EXCLUDED_SERIES,
   );
 
   return (
@@ -38,5 +39,3 @@ export default async function MoveGamePage() {
     </PageLayoutContainer>
   );
 }
-
-export { default as MoveGameMovePage } from './ui/game-move-page';

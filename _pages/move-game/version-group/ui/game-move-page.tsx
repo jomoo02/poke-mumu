@@ -13,6 +13,7 @@ import {
   MoveListViewSkeleton,
   toMoveFilterOptions,
 } from '@/_features/move-list';
+import { isMoveListSeries } from '@/_entities/version-group';
 import { getVersionGroup } from '@/_entities/version-group/index.server';
 import { TypeIconPreload } from '@/_entities/type';
 import { getAllType } from '@/_entities/type/index.server';
@@ -20,7 +21,6 @@ import { DamageClassIconPreload } from '@/_entities/damage-class';
 import { getAllDamageClass } from '@/_entities/damage-class/index.server';
 
 import { getGameDebutMoveIds, getGameMoves } from '../api/game-move';
-import { isMoveGameSeries } from '../config';
 import { getNewMoveIds } from '../model/new-move';
 
 interface MoveGameMovePageProps {
@@ -56,7 +56,7 @@ async function MoveGameMoveContent({ identifier }: { identifier: string }) {
   const game = await getVersionGroup(identifier);
 
   // 없는 게임, 게임별 기술에서 뺀 계열(챔피언스·아르세우스·Z-A)은 404
-  if (!game || !isMoveGameSeries(game.series)) {
+  if (!game || !isMoveListSeries(game.series)) {
     notFound();
   }
 
@@ -67,7 +67,7 @@ async function MoveGameMoveContent({ identifier }: { identifier: string }) {
     getAllDamageClass(),
   ]);
 
-  // '이 게임에서 등장' 토글 (Z기술·다이맥스기술은 뺀다. 없으면 토글이 없다)
+  // '이 게임에서 처음 등장' 토글 (Z기술·다이맥스기술은 뺀다. 없으면 토글이 없다)
   const newMoveIds = getNewMoveIds(moves, debutMoveIds);
 
   return (

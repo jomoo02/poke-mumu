@@ -2,3 +2,7 @@
 
 // model
 export type { VersionGroup } from './model/version-group';
+export {
+  MOVE_LIST_EXCLUDED_SERIES,
+  isMoveListSeries,
+} from './model/move-list-series';
