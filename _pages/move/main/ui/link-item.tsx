@@ -2,10 +2,11 @@ import Link from 'next/link';
 
 import { cn } from '@/_shared/lib/cn';
 import { buttonVariants } from '@/_shared/ui/button';
-import { ArrowRightIcon, ChevronRightIcon } from 'lucide-react';
+import { ChevronRightIcon } from 'lucide-react';
 
-interface LinkItemprops extends React.ComponentProps<typeof Link> {
+interface LinkItemProps extends React.ComponentProps<typeof Link> {
   children: React.ReactNode;
+  // 아직 만들지 않은 페이지: 흐리게 보이고 누르거나 Tab으로 갈 수 없다
   disabled?: boolean;
 }
 
@@ -15,7 +16,7 @@ function LinkItem({
   disabled = false,
   className,
   ...props
-}: LinkItemprops) {
+}: LinkItemProps) {
   return (
     <Link
       href={href}
@@ -25,12 +26,8 @@ function LinkItem({
         disabled && 'opacity-50 pointer-events-none',
         className,
       )}
-      // className={cn(
-      //   'group/item flex w-full rounded-lg gap-1 bg-muted/50',
-      //   'px-2 py-1  h-12 hover:bg-muted/50 dark:hover:bg-muted/70',
-      //   'transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-      //   className,
-      // )}
+      aria-disabled={disabled || undefined}
+      tabIndex={disabled ? -1 : undefined}
       {...props}
     >
       {children}
@@ -52,20 +49,4 @@ function LinkItemTitle({ className, ...props }: React.ComponentProps<'div'>) {
   );
 }
 
-function LinkItemDescription({
-  className,
-  ...props
-}: React.ComponentProps<'p'>) {
-  return (
-    <p
-      data-slot="item-description"
-      className={cn(
-        'line-clamp-2 text-left text-md font-normal text-foreground/70 [&>a:hover]:text-primary',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
-export { LinkItem, LinkItemTitle, LinkItemDescription };
+export { LinkItem, LinkItemTitle };
