@@ -1,9 +1,25 @@
 import { cn } from '@/_shared/lib/cn';
-import { ListToolbarSkeleton } from '@/_shared/ui/list-toolbar';
+import {
+  FilterGroupTriggerSkeleton,
+  FilterTriggerSkeleton,
+} from '@/_shared/ui/filter';
+import {
+  ListToolbar,
+  ListToolbarCountSkeleton,
+  ListToolbarDivider,
+  ListToolbarFilterGroups,
+  ListToolbarFilters,
+  ListToolbarSearchSkeleton,
+  ListToolbarSortSkeleton,
+  ListToolbarSummary,
+} from '@/_shared/ui/list-toolbar';
 
 import { MoveResultViewSkeleton } from './move-result-view';
-// 필터 그룹 수만 (훅이 없는 파일에서 읽는다: 서버에서 그리는 로딩 화면)
-import { MOVE_FILTER_GROUPS } from '../model/filter/filter-option';
+// 필터 그룹·이름만 (훅이 없는 파일에서 읽는다: 서버에서 그리는 로딩 화면)
+import {
+  MOVE_FILTER_GROUPS,
+  MOVE_FILTER_GROUP_TITLE,
+} from '../model/filter/filter-option';
 
 interface MoveListViewSkeletonProps {
   showDescription?: boolean;
@@ -21,7 +37,26 @@ export default function MoveListViewSkeleton({
       <span role="status" className={cn('sr-only')}>
         기술 목록을 불러오는 중
       </span>
-      <ListToolbarSkeleton filterGroupCount={MOVE_FILTER_GROUPS.length} />
+      {/* 툴바: 검색 + 필터 줄 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립). 칩 줄은 고른 필터가 있을 때만이라 그리지 않는다 */}
+      <ListToolbar aria-hidden>
+        <ListToolbarSearchSkeleton />
+        <ListToolbarFilters>
+          <FilterTriggerSkeleton />
+          <ListToolbarFilterGroups>
+            {MOVE_FILTER_GROUPS.map((group) => (
+              <FilterGroupTriggerSkeleton
+                key={group}
+                title={MOVE_FILTER_GROUP_TITLE[group]}
+              />
+            ))}
+          </ListToolbarFilterGroups>
+        </ListToolbarFilters>
+        <ListToolbarSummary>
+          <ListToolbarCountSkeleton />
+          <ListToolbarDivider />
+          <ListToolbarSortSkeleton />
+        </ListToolbarSummary>
+      </ListToolbar>
       <MoveResultViewSkeleton showDescription={showDescription} />
     </div>
   );

@@ -3,6 +3,14 @@ import { ChevronDownIcon, SlidersHorizontalIcon } from 'lucide-react';
 
 import { cn } from '@/_shared/lib/cn';
 import { Button } from '@/_shared/ui/button';
+import { Skeleton } from '@/_shared/ui/skeleton';
+
+// 통합 필터 [⚙] 크기·보이는 구간. md 미만 드로어 트리거는 툴바 첫 줄 검색창(44px) 옆이라 같은 높이,
+// md 이상 다이얼로그 트리거는 40px. AllFilter와 스켈레톤이 함께 쓴다
+const ALL_FILTER_TRIGGER_CLASS_NAME = {
+  drawer: cn('size-11 md:hidden'),
+  dialog: cn('size-10 max-md:hidden'),
+};
 
 // 필터 트리거 공통 색: 평소 회색 채움, 고른 값이 있으면 primary 채움
 const TRIGGER_CLASS_NAME = cn(
@@ -105,3 +113,36 @@ export function FilterGroupTrigger({
     </Button>
   );
 }
+
+// [⚙] 자리 (AllFilter와 같은 두 트리거 크기·보이는 구간)
+export function FilterTriggerSkeleton() {
+  return (
+    <>
+      <Skeleton
+        className={cn(ALL_FILTER_TRIGGER_CLASS_NAME.drawer, 'rounded-full')}
+      />
+      <Skeleton
+        className={cn(ALL_FILTER_TRIGGER_CLASS_NAME.dialog, 'rounded-full')}
+      />
+    </>
+  );
+}
+
+/**
+ * [타입 ⌄] 자리. 실제 버튼(Button 기본 크기)과 같은 높이·패딩·글자에 제목을 투명하게 넣어 폭이 저절로 맞는다.
+ * 고른 값('타입 2')은 로드 전에는 몰라 넣지 않는다
+ */
+export function FilterGroupTriggerSkeleton({ title }: { title: string }) {
+  return (
+    <Skeleton
+      className={cn(
+        'flex h-10 shrink-0 items-center gap-1.5 rounded-4xl border border-transparent pr-3 pl-4 text-sm font-medium',
+      )}
+    >
+      <span className="invisible">{title}</span>
+      <span className="size-4.5" />
+    </Skeleton>
+  );
+}
+
+export { ALL_FILTER_TRIGGER_CLASS_NAME };

@@ -2,12 +2,22 @@
 
 import { useCallback, useRef } from 'react';
 
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import {
   AllFilter,
   FilterChipGroup,
   FilterPopovers,
 } from '@/_shared/ui/filter';
-import { ListToolbar } from '@/_shared/ui/list-toolbar';
+import {
+  ListToolbar,
+  ListToolbarChips,
+  ListToolbarCount,
+  ListToolbarDivider,
+  ListToolbarFilterGroups,
+  ListToolbarFilters,
+  ListToolbarSearch,
+  ListToolbarSummary,
+} from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 
 import {
@@ -38,32 +48,42 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
   const count = resultCount.toLocaleString('ko-KR');
   const sortLabel = getSortLabel(sort.sortState);
   const filter = usePokeFilterView();
+  const { keyword, setKeyword } = useKeywordParam();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const getFocusRoot = useCallback(() => rootRef.current, []);
 
   return (
-    <ListToolbar
-      ref={rootRef}
-      searchPlaceholder={'이​름·도감번호 검색'}
-      searchLabel="포켓몬 검색 (이름·도감번호)"
-      allFilter={
+    <ListToolbar ref={rootRef}>
+      <ListToolbarSearch
+        value={keyword}
+        onCommit={setKeyword}
+        placeholder={'이\u200B름·도감번호 검색'}
+        label="포켓몬 검색 (이름·도감번호)"
+      />
+      <ListToolbarFilters>
         <AllFilter filter={filter} resultLabel={`${count}마리 보기`} />
-      }
-      filterGroups={<FilterPopovers filter={filter} />}
-      countSubject="포켓몬"
-      countValue={`${count}마리`}
-      sortLabel={sortLabel}
-      sort={
+        <ListToolbarFilterGroups>
+          <FilterPopovers filter={filter} />
+        </ListToolbarFilterGroups>
+      </ListToolbarFilters>
+      <ListToolbarSummary>
+        <ListToolbarCount
+          subject="포켓몬"
+          value={`${count}마리`}
+          srSuffix={sortLabel}
+        />
+        <ListToolbarDivider />
         <SortPanel
           {...sort}
           options={SORT_OPTIONS}
           getOrderOptions={getOrderOptions}
           sortLabel={sortLabel}
         />
-      }
-      chips={<FilterChipGroup filter={filter} getFocusRoot={getFocusRoot} />}
-      hasChips={filter.selectedItems.length > 0}
-    />
+      </ListToolbarSummary>
+      <ListToolbarChips hidden={filter.selectedItems.length === 0}>
+        <FilterChipGroup filter={filter} getFocusRoot={getFocusRoot} />
+      </ListToolbarChips>
+    </ListToolbar>
   );
 }

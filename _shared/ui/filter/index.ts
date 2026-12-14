@@ -4,6 +4,10 @@ export { default as AllFilter } from './all-filter';
 export { default as FilterPopovers } from './filter-popover';
 export { default as FilterChipGroup } from './filter-chip-group';
 export { focusVisibleFilterTrigger } from './focus-filter-trigger';
+export {
+  FilterGroupTriggerSkeleton,
+  FilterTriggerSkeleton,
+} from './filter-trigger';
 
 export type {
   FilterChoiceView,

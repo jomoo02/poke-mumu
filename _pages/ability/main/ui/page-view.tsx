@@ -2,13 +2,20 @@
 
 import { useRef } from 'react';
 
+import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import {
   useReloadScrollRestoration,
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { Table } from '@/_shared/ui/data-table';
 import { ListResultEmpty } from '@/_shared/ui/list-result-empty';
-import { ListToolbar } from '@/_shared/ui/list-toolbar';
+import {
+  ListToolbar,
+  ListToolbarCount,
+  ListToolbarDivider,
+  ListToolbarSearch,
+  ListToolbarSummary,
+} from '@/_shared/ui/list-toolbar';
 import { SortPanel } from '@/_shared/ui/sort-menu';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
@@ -32,6 +39,7 @@ interface PageViewProps {
 
 export default function PageView({ abilities }: PageViewProps) {
   const { sortState, toggleSort, selectKey, selectOrder } = useSortParam();
+  const { keyword, setKeyword } = useKeywordParam();
 
   const { pageAbilities, page, totalPages, totalCount } =
     useAbilityResults(abilities);
@@ -55,13 +63,20 @@ export default function PageView({ abilities }: PageViewProps) {
           className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
           {/* 검색 / 개수 · 정렬 (필터 없음) */}
-          <ListToolbar
-            searchPlaceholder={'특성 이\u200B름으로 검색'}
-            searchLabel="특성 검색"
-            countSubject="특성"
-            countValue={`${totalCount.toLocaleString('ko-KR')}개`}
-            sortLabel={sortLabel}
-            sort={
+          <ListToolbar>
+            <ListToolbarSearch
+              value={keyword}
+              onCommit={setKeyword}
+              placeholder={'특성 이\u200B름으로 검색'}
+              label="특성 검색"
+            />
+            <ListToolbarSummary>
+              <ListToolbarCount
+                subject="특성"
+                value={`${totalCount.toLocaleString('ko-KR')}개`}
+                srSuffix={sortLabel}
+              />
+              <ListToolbarDivider />
               <SortPanel
                 sortState={sortState}
                 options={SORT_OPTIONS}
@@ -70,8 +85,8 @@ export default function PageView({ abilities }: PageViewProps) {
                 onSelectKey={selectKey}
                 onSelectOrder={selectOrder}
               />
-            }
-          />
+            </ListToolbarSummary>
+          </ListToolbar>
 
           {/* 결과가 없으면 목록은 안내로 바꾸고, 표는 머리글을 남긴 채 본문에 안내를 보인다 */}
           <div className="lg:hidden">

@@ -1,5 +1,12 @@
 import { TableSkeleton } from '@/_shared/ui/data-table';
-import { ListToolbarSkeleton } from '@/_shared/ui/list-toolbar';
+import {
+  ListToolbar,
+  ListToolbarCountSkeleton,
+  ListToolbarDivider,
+  ListToolbarSearchSkeleton,
+  ListToolbarSortSkeleton,
+  ListToolbarSummary,
+} from '@/_shared/ui/list-toolbar';
 
 import AbilityListSkeleton from './ability-list/skeleton';
 import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
@@ -19,7 +26,15 @@ export default function PageViewSkeleton() {
       <span role="status" className="sr-only">
         특성 목록을 불러오는 중
       </span>
-      <ListToolbarSkeleton />
+      {/* 툴바: 검색 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립) */}
+      <ListToolbar aria-hidden>
+        <ListToolbarSearchSkeleton />
+        <ListToolbarSummary>
+          <ListToolbarCountSkeleton />
+          <ListToolbarDivider />
+          <ListToolbarSortSkeleton />
+        </ListToolbarSummary>
+      </ListToolbar>
       <div aria-hidden className="lg:hidden">
         <AbilityListSkeleton count={LIST_ROW_COUNT} />
       </div>

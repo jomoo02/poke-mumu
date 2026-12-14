@@ -5,6 +5,7 @@ import { MAX_MD_QUERY, MD_QUERY } from '@/_shared/lib/breakpoint';
 import AllFilterBody from './all-filter-body';
 import { FilterDialog } from './filter-dialog';
 import { FilterDrawer } from './filter-drawer';
+import { ALL_FILTER_TRIGGER_CLASS_NAME } from './filter-trigger';
 import type { FilterView } from './filter-view';
 
 interface AllFilterProps<G extends string> {
@@ -34,15 +35,14 @@ export default function AllFilter<G extends string>({
       <FilterDrawer
         {...filterProps}
         media={MAX_MD_QUERY}
-        // 툴바 첫 줄에서 검색창(44px) 옆에 놓이므로 같은 높이
-        triggerClassName="size-11 md:hidden"
+        triggerClassName={ALL_FILTER_TRIGGER_CLASS_NAME.drawer}
       >
         <AllFilterBody filter={filter} />
       </FilterDrawer>
       <FilterDialog
         {...filterProps}
         media={MD_QUERY}
-        triggerClassName="max-md:hidden"
+        triggerClassName={ALL_FILTER_TRIGGER_CLASS_NAME.dialog}
       >
         <AllFilterBody filter={filter} />
       </FilterDialog>

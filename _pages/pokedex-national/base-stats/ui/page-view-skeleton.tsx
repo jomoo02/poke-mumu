@@ -1,8 +1,24 @@
 import { TableSkeleton } from '@/_shared/ui/data-table';
-import { ListToolbarSkeleton } from '@/_shared/ui/list-toolbar';
+import {
+  FilterGroupTriggerSkeleton,
+  FilterTriggerSkeleton,
+} from '@/_shared/ui/filter';
+import {
+  ListToolbar,
+  ListToolbarCountSkeleton,
+  ListToolbarDivider,
+  ListToolbarFilterGroups,
+  ListToolbarFilters,
+  ListToolbarSearchSkeleton,
+  ListToolbarSortSkeleton,
+  ListToolbarSummary,
+} from '@/_shared/ui/list-toolbar';
 
-// 필터 그룹 수만 (훅이 없는 파일에서 읽는다: 서버에서 그리는 로딩 화면)
-import { POKE_FILTER_GROUPS } from '../model/filter/filter-option';
+// 필터 그룹·이름만 (훅이 없는 파일에서 읽는다: 서버에서 그리는 로딩 화면)
+import {
+  POKE_FILTER_GROUPS,
+  POKE_FILTER_GROUP_TITLE,
+} from '../model/filter/filter-option';
 import PokedexCardListSkeleton from './pokedex-card-list/skeleton';
 import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
 
@@ -23,7 +39,26 @@ export default function PageViewSkeleton() {
       <span role="status" className="sr-only">
         포켓몬 목록을 불러오는 중
       </span>
-      <ListToolbarSkeleton filterGroupCount={POKE_FILTER_GROUPS.length} />
+      {/* 툴바: 검색 + 필터 줄 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립). 칩 줄은 고른 필터가 있을 때만이라 그리지 않는다 */}
+      <ListToolbar aria-hidden>
+        <ListToolbarSearchSkeleton />
+        <ListToolbarFilters>
+          <FilterTriggerSkeleton />
+          <ListToolbarFilterGroups>
+            {POKE_FILTER_GROUPS.map((group) => (
+              <FilterGroupTriggerSkeleton
+                key={group}
+                title={POKE_FILTER_GROUP_TITLE[group]}
+              />
+            ))}
+          </ListToolbarFilterGroups>
+        </ListToolbarFilters>
+        <ListToolbarSummary>
+          <ListToolbarCountSkeleton />
+          <ListToolbarDivider />
+          <ListToolbarSortSkeleton />
+        </ListToolbarSummary>
+      </ListToolbar>
       <div aria-hidden className="contents">
         <div className="lg:hidden">
           <PokedexCardListSkeleton count={CARD_COUNT} />

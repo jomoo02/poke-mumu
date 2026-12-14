@@ -5,6 +5,7 @@ export type {
 } from './filter-option';
 export {
   POKE_FILTER_GROUPS,
+  POKE_FILTER_GROUP_TITLE,
   POKE_FILTER_RULES,
   mapFilterGroups,
   toPokeFilterOptions,

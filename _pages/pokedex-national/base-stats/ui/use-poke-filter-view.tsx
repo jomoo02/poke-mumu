@@ -5,18 +5,12 @@ import { TypeIcon } from '@/_entities/type';
 
 import {
   POKE_FILTER_GROUPS,
+  POKE_FILTER_GROUP_TITLE,
   POKE_FILTER_RULES,
   useFilterOptions,
   useFilterParam,
   type PokeFilterGroup,
 } from '../model/filter';
-
-// 그룹 이름 (통합 필터 섹션 제목 · 그룹 버튼 · 접근 이름)
-const POKE_FILTER_GROUP_TITLE: Record<PokeFilterGroup, string> = {
-  type: '타입',
-  form: '모습',
-  gen: '세대',
-};
 
 // 그룹별 선택지 배열: 타입·세대는 3열 격자, 모습은 이름 길이가 제각각이라 줄바꿈
 const POKE_FILTER_LAYOUT: Record<PokeFilterGroup, FilterGroupLayout> = {

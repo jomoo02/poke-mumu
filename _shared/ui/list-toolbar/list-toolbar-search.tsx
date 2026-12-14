@@ -7,7 +7,6 @@ import { SearchIcon, XIcon } from 'lucide-react';
 
 import { cn } from '@/_shared/lib/cn';
 import { useSearchInput } from '@/_shared/lib/search-input';
-import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import {
   InputGroup,
   InputGroupAddon,
@@ -15,7 +14,12 @@ import {
   InputGroupInput,
 } from '@/_shared/ui/input-group';
 
-interface ListSearchBarProps {
+import { SEARCH_SIZE_CLASS_NAME } from './list-toolbar-layout';
+
+interface ListToolbarSearchProps {
+  // 확정된 검색어와 확정할 때 부를 함수 (URL·로컬 상태 어느 쪽이든 쓰는 쪽이 연결한다)
+  value: string;
+  onCommit: (value: string) => void;
   // 안내 글자. '이름'이 들어가면 '이'와 '름' 사이에 폭 없는 공백(U+200B)을 둔다:
   // iOS Safari가 '이름'을 보고 키보드 위에 연락처 자동 완성을 띄우는 것을 막는다
   placeholder: string;
@@ -24,18 +28,19 @@ interface ListSearchBarProps {
   className?: string;
 }
 
-// 검색어(?search=)는 URL 상태라 부모에게서 받지 않고 훅으로 읽는다
-export default function ListSearchBar({
+// 툴바 검색창. 입력 상태는 받고, 한글 조합·Enter로 키보드 닫기·지우기 버튼만 가진다
+export function ListToolbarSearch({
+  value: committedValue,
+  onCommit,
   placeholder,
   label,
   className,
-}: ListSearchBarProps) {
-  const { keyword, setKeyword } = useKeywordParam();
+}: ListToolbarSearchProps) {
   const pathname = usePathname();
 
   const { value, onChange, onCompositionEnd, clear } = useSearchInput({
-    value: keyword,
-    onCommit: setKeyword,
+    value: committedValue,
+    onCommit,
   });
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -57,7 +62,8 @@ export default function ListSearchBar({
         event.preventDefault();
         inputRef.current?.blur();
       }}
-      className={cn('min-w-0', className)}
+      data-slot="list-toolbar-search"
+      className={cn(SEARCH_SIZE_CLASS_NAME, className)}
     >
       <InputGroup className="h-full">
         <InputGroupAddon align="inline-start">
