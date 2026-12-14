@@ -1,50 +1,56 @@
 'use client';
 
+import type { ReactNode } from 'react';
+
 import { MAX_MD_QUERY, MD_QUERY } from '@/_shared/lib/breakpoint';
 
-import AllFilterBody from './all-filter-body';
 import { FilterDialog } from './filter-dialog';
 import { FilterDrawer } from './filter-drawer';
 import { ALL_FILTER_TRIGGER_CLASS_NAME } from './filter-trigger';
-import type { FilterView } from './filter-view';
 
-interface AllFilterProps<G extends string> {
-  filter: FilterView<G>;
+interface AllFilterProps {
+  // 패널 제목·트리거 접근 이름
+  title?: string;
+  // 고른 값 수 (트리거를 채운다)
+  selectedCount: number;
   // 아래 닫기 버튼 문구 ('120개 보기')
   resultLabel: string;
+  // 아래 초기화 버튼 (켜진 필터가 없으면 막는다)
+  canReset: boolean;
+  onReset: () => void;
+  // 패널 내용 (FilterSection들)
+  children: ReactNode;
 }
 
 /**
- * 통합 필터 [⚙]: 그룹을 모두 펼친 패널. md 미만은 드로어, md 이상은 다이얼로그.
+ * 통합 필터 [⚙]: 섹션을 모두 펼친 패널. md 미만은 드로어, md 이상은 다이얼로그.
  * 둘 다 그리고 트리거를 CSS로 하나만 보인다 (첫 화면부터 맞는 트리거). 닫힌 패널은 트리거만 그린다
  */
-export default function AllFilter<G extends string>({
-  filter,
+export function AllFilter({
+  title = '필터',
+  selectedCount,
   resultLabel,
-}: AllFilterProps<G>) {
-  const filterProps = {
-    title: '필터',
-    selectedCount: filter.selectedItems.length,
-    resultLabel,
-    canReset: filter.isActive,
-    onReset: filter.onReset,
-  };
+  canReset,
+  onReset,
+  children,
+}: AllFilterProps) {
+  const panelProps = { title, selectedCount, resultLabel, canReset, onReset };
 
   return (
     <>
       <FilterDrawer
-        {...filterProps}
+        {...panelProps}
         media={MAX_MD_QUERY}
         triggerClassName={ALL_FILTER_TRIGGER_CLASS_NAME.drawer}
       >
-        <AllFilterBody filter={filter} />
+        {children}
       </FilterDrawer>
       <FilterDialog
-        {...filterProps}
+        {...panelProps}
         media={MD_QUERY}
         triggerClassName={ALL_FILTER_TRIGGER_CLASS_NAME.dialog}
       >
-        <AllFilterBody filter={filter} />
+        {children}
       </FilterDialog>
     </>
   );

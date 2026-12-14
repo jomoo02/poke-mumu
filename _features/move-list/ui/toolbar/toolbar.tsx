@@ -1,12 +1,18 @@
 'use client';
 
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
 import {
   AllFilter,
-  FilterChipGroup,
-  FilterPopovers,
+  FilterChip,
+  FilterChipList,
+  FilterChips,
+  FilterChipsClear,
+  FilterChoice,
+  FilterChoiceGrid,
+  FilterGroupPopover,
+  FilterSection,
 } from '@/_shared/ui/filter';
 import {
   ListToolbar,
@@ -21,6 +27,13 @@ import {
 import { SortPanel } from '@/_shared/ui/sort-menu';
 
 import {
+  MOVE_FILTER_GROUPS,
+  MOVE_FILTER_GROUP_TITLE,
+  useFilterOptions,
+  useFilterParam,
+  type MoveFilterGroup,
+} from '../../model/filter';
+import {
   SORT_OPTIONS,
   getOrderOptions,
   getSortLabel,
@@ -28,7 +41,13 @@ import {
   type SortKey,
   type SortOrder,
 } from '../../model/sort';
-import { useMoveFilterView } from '../filter';
+import OptionIcon from '../filter/option-icon';
+
+// 그룹 팝오버 열 수: 타입은 3열 격자, 분류(3개)는 1열
+const POPOVER_COLUMNS: Record<MoveFilterGroup, 1 | 3> = {
+  type: 3,
+  damageClass: 1,
+};
 
 // 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
 interface ToolbarSort {
@@ -50,11 +69,33 @@ interface ToolbarProps {
 export default function Toolbar({ resultCount, sort }: ToolbarProps) {
   const count = resultCount.toLocaleString('ko-KR');
   const sortLabel = getSortLabel(sort.sortState);
-  const filter = useMoveFilterView();
   const { keyword, setKeyword } = useKeywordParam();
 
+  const options = useFilterOptions();
+  const { filter, selectedItems, isFilterActive, toggleFilter, resetFilters } =
+    useFilterParam();
+
   const rootRef = useRef<HTMLDivElement>(null);
-  const getFocusRoot = useCallback(() => rootRef.current, []);
+
+  // 그룹 하나의 선택지 (통합 필터 섹션 · 그룹 팝오버가 함께 쓴다)
+  const renderChoices = (group: MoveFilterGroup) => (
+    <FilterChoiceGrid
+      label={MOVE_FILTER_GROUP_TITLE[group]}
+      popoverColumns={POPOVER_COLUMNS[group]}
+    >
+      {options[group].map((option) => (
+        <FilterChoice
+          key={option.value}
+          label={option.label}
+          pressed={filter[group].includes(option.value)}
+          onPressedChange={() => toggleFilter(group, option.value)}
+          icon={(className) => (
+            <OptionIcon option={option} className={className} />
+          )}
+        />
+      ))}
+    </FilterChoiceGrid>
+  );
 
   return (
     <ListToolbar ref={rootRef}>
@@ -65,9 +106,32 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
         label="기술 검색"
       />
       <ListToolbarFilters>
-        <AllFilter filter={filter} resultLabel={`${count}개 보기`} />
+        <AllFilter
+          selectedCount={selectedItems.length}
+          resultLabel={`${count}개 보기`}
+          canReset={isFilterActive}
+          onReset={resetFilters}
+        >
+          {MOVE_FILTER_GROUPS.map((group) => (
+            <FilterSection
+              key={group}
+              title={MOVE_FILTER_GROUP_TITLE[group]}
+              count={filter[group].length}
+            >
+              {renderChoices(group)}
+            </FilterSection>
+          ))}
+        </AllFilter>
         <ListToolbarFilterGroups>
-          <FilterPopovers filter={filter} />
+          {MOVE_FILTER_GROUPS.map((group) => (
+            <FilterGroupPopover
+              key={group}
+              title={MOVE_FILTER_GROUP_TITLE[group]}
+              selectedCount={filter[group].length}
+            >
+              {renderChoices(group)}
+            </FilterGroupPopover>
+          ))}
         </ListToolbarFilterGroups>
       </ListToolbarFilters>
       <ListToolbarSummary>
@@ -84,8 +148,19 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           sortLabel={sortLabel}
         />
       </ListToolbarSummary>
-      <ListToolbarChips hidden={filter.selectedItems.length === 0}>
-        <FilterChipGroup filter={filter} getFocusRoot={getFocusRoot} />
+      <ListToolbarChips hidden={selectedItems.length === 0}>
+        <FilterChips focusRootRef={rootRef}>
+          <FilterChipList>
+            {selectedItems.map((item) => (
+              <FilterChip
+                key={`${item.group}-${item.value}`}
+                label={item.label}
+                onRemove={() => toggleFilter(item.group, item.value)}
+              />
+            ))}
+          </FilterChipList>
+          <FilterChipsClear onClear={resetFilters} />
+        </FilterChips>
       </ListToolbarChips>
     </ListToolbar>
   );
