@@ -1,9 +1,4 @@
 import {
-  TableHeaderSkeleton,
-  TableRowsSkeleton,
-  TableSkeleton,
-} from '@/_shared/ui/data-table';
-import {
   FilterToggleButtonSkeleton,
   FilterTriggerSkeleton,
 } from '@/_shared/ui/filter';
@@ -19,7 +14,11 @@ import {
 } from '@/_shared/ui/list-toolbar';
 
 import AbilityListSkeleton from './ability-list/skeleton';
-import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
+import {
+  AbilityTableHeaderSkeleton,
+  AbilityTableRowsSkeleton,
+  AbilityTableSkeleton,
+} from './ability-table';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 const LIST_ROW_COUNT = 10;
@@ -55,13 +54,10 @@ export default function PageViewSkeleton() {
         <AbilityListSkeleton count={LIST_ROW_COUNT} />
       </div>
       <div className="hidden lg:block">
-        <TableSkeleton columns={ABILITY_TABLE_COLUMNS}>
-          <TableHeaderSkeleton columns={ABILITY_TABLE_COLUMNS} />
-          <TableRowsSkeleton
-            columns={ABILITY_TABLE_COLUMNS}
-            rowCount={TABLE_ROW_COUNT}
-          />
-        </TableSkeleton>
+        <AbilityTableSkeleton>
+          <AbilityTableHeaderSkeleton />
+          <AbilityTableRowsSkeleton rowCount={TABLE_ROW_COUNT} />
+        </AbilityTableSkeleton>
       </div>
     </div>
   );

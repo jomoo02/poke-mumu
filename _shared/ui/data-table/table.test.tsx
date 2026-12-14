@@ -3,14 +3,8 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
 import type { ReactNode } from 'react';
 
-import { Table, TableBody, TableEmpty } from './table';
-import { TableHeader } from './table-header';
-import { TableRows } from './table-row';
-import {
-  TableHeaderSkeleton,
-  TableRowsSkeleton,
-  TableSkeleton,
-} from './table-skeleton';
+import { defineTable } from './define-table';
+import { TableBody } from './table';
 import type { SortState, TableColumn } from './table-column';
 
 interface Row {
@@ -54,29 +48,30 @@ interface RenderOptions {
   rowHeight?: string;
 }
 
-// 쓰는 쪽과 같은 조립: 줄이 없으면 빈 칸, 있으면 줄들
+// 쓰는 쪽과 같은 조립 (defineTable로 열을 묶은 부품): 줄이 없으면 빈 칸, 있으면 줄들
 const renderTable = ({
   rows = ROWS,
   onSort = () => {},
   empty,
   rowHeight,
-}: RenderOptions = {}) =>
-  render(
-    <Table columns={COLUMNS} rowHeight={rowHeight}>
-      <TableHeader columns={COLUMNS} sortState={SORT_STATE} onSort={onSort} />
+}: RenderOptions = {}) => {
+  const { Table, TableHeader, TableRows, TableEmpty } = defineTable(COLUMNS, {
+    rowHeight,
+  });
+
+  return render(
+    <Table>
+      <TableHeader sortState={SORT_STATE} onSort={onSort} />
       <TableBody>
         {rows.length === 0 ? (
-          <TableEmpty colSpan={COLUMNS.length}>{empty}</TableEmpty>
+          <TableEmpty>{empty}</TableEmpty>
         ) : (
-          <TableRows
-            rows={rows}
-            columns={COLUMNS}
-            getRowKey={(row) => row.id}
-          />
+          <TableRows rows={rows} getRowKey={(row) => row.id} />
         )}
       </TableBody>
     </Table>,
   );
+};
 
 afterEach(cleanup);
 
@@ -152,10 +147,12 @@ describe('Table', () => {
 
 describe('TableSkeleton', () => {
   it('표와 같은 열 너비·줄 높이 변수를 쓰고 rowCount만큼 줄을 그린다', () => {
+    const { TableSkeleton, TableHeaderSkeleton, TableRowsSkeleton } =
+      defineTable(COLUMNS, { rowHeight: '5rem' });
     const { container } = render(
-      <TableSkeleton columns={COLUMNS} rowHeight="5rem">
-        <TableHeaderSkeleton columns={COLUMNS} />
-        <TableRowsSkeleton columns={COLUMNS} rowCount={4} />
+      <TableSkeleton>
+        <TableHeaderSkeleton />
+        <TableRowsSkeleton rowCount={4} />
       </TableSkeleton>,
     );
 

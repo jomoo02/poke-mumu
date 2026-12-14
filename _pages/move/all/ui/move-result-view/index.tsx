@@ -1,10 +1,4 @@
-import {
-  Table,
-  TableBody,
-  TableEmpty,
-  TableHeader,
-  TableRows,
-} from '@/_shared/ui/data-table';
+import { TableBody } from '@/_shared/ui/data-table';
 import type { RefObject } from 'react';
 
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
@@ -19,7 +13,12 @@ import type { ListMove, MoveSort, SortKey } from '@/_entities/move';
 
 import { useFilterParam } from '../../model/filter';
 import MoveGridList from './move-grid-list';
-import { MOVE_TABLE_COLUMNS } from './move-table-columns';
+import {
+  MoveTable,
+  MoveTableEmpty,
+  MoveTableHeader,
+  MoveTableRows,
+} from './move-table';
 
 interface MoveResultViewProps {
   // 이번 페이지의 기술 (필터·정렬·페이지를 거친 결과)
@@ -73,26 +72,16 @@ export default function MoveResultView({
         {moves.length === 0 ? empty : <MoveGridList moves={moves} />}
       </div>
       <div className="hidden lg:block">
-        <Table columns={MOVE_TABLE_COLUMNS}>
-          <TableHeader
-            columns={MOVE_TABLE_COLUMNS}
-            sortState={sortState}
-            onSort={onSort}
-          />
+        <MoveTable>
+          <MoveTableHeader sortState={sortState} onSort={onSort} />
           <TableBody>
             {moves.length === 0 ? (
-              <TableEmpty colSpan={MOVE_TABLE_COLUMNS.length}>
-                {empty}
-              </TableEmpty>
+              <MoveTableEmpty>{empty}</MoveTableEmpty>
             ) : (
-              <TableRows
-                rows={moves}
-                columns={MOVE_TABLE_COLUMNS}
-                getRowKey={getMoveKey}
-              />
+              <MoveTableRows rows={moves} getRowKey={getMoveKey} />
             )}
           </TableBody>
-        </Table>
+        </MoveTable>
       </div>
     </>
   );

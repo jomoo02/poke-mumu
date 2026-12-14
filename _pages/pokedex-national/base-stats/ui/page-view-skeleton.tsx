@@ -1,9 +1,4 @@
 import {
-  TableHeaderSkeleton,
-  TableRowsSkeleton,
-  TableSkeleton,
-} from '@/_shared/ui/data-table';
-import {
   FilterGroupTriggerSkeleton,
   FilterTriggerSkeleton,
 } from '@/_shared/ui/filter';
@@ -24,7 +19,11 @@ import {
   POKE_FILTER_GROUP_TITLE,
 } from '../model/filter/filter-option';
 import PokedexCardListSkeleton from './pokedex-card-list/skeleton';
-import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
+import {
+  PokedexTableHeaderSkeleton,
+  PokedexTableRowsSkeleton,
+  PokedexTableSkeleton,
+} from './pokedex-table';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 const CARD_COUNT = 4;
@@ -68,13 +67,10 @@ export default function PageViewSkeleton() {
           <PokedexCardListSkeleton count={CARD_COUNT} />
         </div>
         <div className="hidden lg:block">
-          <TableSkeleton columns={POKEDEX_TABLE_COLUMNS}>
-            <TableHeaderSkeleton columns={POKEDEX_TABLE_COLUMNS} />
-            <TableRowsSkeleton
-              columns={POKEDEX_TABLE_COLUMNS}
-              rowCount={TABLE_ROW_COUNT}
-            />
-          </TableSkeleton>
+          <PokedexTableSkeleton>
+            <PokedexTableHeaderSkeleton />
+            <PokedexTableRowsSkeleton rowCount={TABLE_ROW_COUNT} />
+          </PokedexTableSkeleton>
         </div>
       </div>
     </div>

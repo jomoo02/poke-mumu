@@ -1,7 +1,7 @@
 import { cn } from '@/_shared/lib/cn';
 import { IntentPrefetchLink } from '@/_shared/ui/intent-prefetch-link';
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
-import type { TableColumn } from '@/_shared/ui/data-table';
+import { defineTable, type TableColumn } from '@/_shared/ui/data-table';
 import { DamageClassIcon } from '@/_entities/damage-class';
 import {
   MOVE_STAT_LABEL,
@@ -39,7 +39,7 @@ const statColumn = (key: MoveStatKey, width: string): MoveTableColumn => ({
  * 기술 표의 열 (배열 순서 = 화면 순서): 이름 · 타입 · 분류 · 위력 · 명중 · PP · 설명.
  * 모듈 상수로 둔다: TableRow의 memo가 같은 참조일 때만 다시 그리지 않으므로
  */
-export const MOVE_TABLE_COLUMNS: readonly MoveTableColumn[] = [
+const MOVE_TABLE_COLUMNS: readonly MoveTableColumn[] = [
   {
     id: 'name',
     header: '이름',
@@ -101,3 +101,14 @@ export const MOVE_TABLE_COLUMNS: readonly MoveTableColumn[] = [
     skeleton: <SkeletonLine className="w-4/5" />,
   },
 ];
+
+// 표 부품 (열이 묶여 있다). 표·스켈레톤이 같은 열을 쓴다
+export const {
+  Table: MoveTable,
+  TableHeader: MoveTableHeader,
+  TableRows: MoveTableRows,
+  TableEmpty: MoveTableEmpty,
+  TableSkeleton: MoveTableSkeleton,
+  TableHeaderSkeleton: MoveTableHeaderSkeleton,
+  TableRowsSkeleton: MoveTableRowsSkeleton,
+} = defineTable(MOVE_TABLE_COLUMNS);

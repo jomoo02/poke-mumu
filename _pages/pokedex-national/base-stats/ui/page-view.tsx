@@ -7,13 +7,7 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
-import {
-  Table,
-  TableBody,
-  TableEmpty,
-  TableHeader,
-  TableRows,
-} from '@/_shared/ui/data-table';
+import { TableBody } from '@/_shared/ui/data-table';
 import {
   ListResultEmpty,
   ListResultEmptyDescription,
@@ -29,7 +23,12 @@ import { usePokeResults } from '../model/poke-results';
 import { useFilterParam } from '../model/filter';
 import { useSortParam } from '../model/sort';
 import PokedexCardList from './pokedex-card-list';
-import { POKEDEX_TABLE_COLUMNS } from './pokedex-table-columns';
+import {
+  PokedexTable,
+  PokedexTableEmpty,
+  PokedexTableHeader,
+  PokedexTableRows,
+} from './pokedex-table';
 import Toolbar from './toolbar';
 
 const getPokeKey = (poke: BaseStatsPoke) => poke.pokeKey;
@@ -93,26 +92,16 @@ export default function PageView({ pokes }: PageViewProps) {
             {totalCount === 0 ? empty : <PokedexCardList pokes={pagePokes} />}
           </div>
           <div className="hidden lg:block">
-            <Table columns={POKEDEX_TABLE_COLUMNS}>
-              <TableHeader
-                columns={POKEDEX_TABLE_COLUMNS}
-                sortState={sortState}
-                onSort={toggleSort}
-              />
+            <PokedexTable>
+              <PokedexTableHeader sortState={sortState} onSort={toggleSort} />
               <TableBody>
                 {pagePokes.length === 0 ? (
-                  <TableEmpty colSpan={POKEDEX_TABLE_COLUMNS.length}>
-                    {empty}
-                  </TableEmpty>
+                  <PokedexTableEmpty>{empty}</PokedexTableEmpty>
                 ) : (
-                  <TableRows
-                    rows={pagePokes}
-                    columns={POKEDEX_TABLE_COLUMNS}
-                    getRowKey={getPokeKey}
-                  />
+                  <PokedexTableRows rows={pagePokes} getRowKey={getPokeKey} />
                 )}
               </TableBody>
-            </Table>
+            </PokedexTable>
           </div>
           {totalCount > 0 && (
             <PaginationNav

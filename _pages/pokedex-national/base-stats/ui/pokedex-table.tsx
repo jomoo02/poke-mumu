@@ -1,7 +1,7 @@
 import { cn } from '@/_shared/lib/cn';
 import { IntentPrefetchLink } from '@/_shared/ui/intent-prefetch-link';
 import { Skeleton, SkeletonLine } from '@/_shared/ui/skeleton';
-import type { TableColumn } from '@/_shared/ui/data-table';
+import { defineTable, type TableColumn } from '@/_shared/ui/data-table';
 import {
   PokeSprite,
   formatDexNumber,
@@ -53,7 +53,7 @@ const statColumn = (key: StatKey): PokedexTableColumn => ({
  * 모듈 상수로 둔다: TableRow의 memo가 같은 참조일 때만 다시 그리지 않으므로.
  * 줄 높이는 표 기본(72px): 50px 스프라이트가 들어간다
  */
-export const POKEDEX_TABLE_COLUMNS: readonly PokedexTableColumn[] = [
+const POKEDEX_TABLE_COLUMNS: readonly PokedexTableColumn[] = [
   {
     id: 'dexNumber',
     header: '도감번호',
@@ -119,3 +119,14 @@ export const POKEDEX_TABLE_COLUMNS: readonly PokedexTableColumn[] = [
   },
   ...STAT_KEYS.map(statColumn),
 ];
+
+// 표 부품 (열이 묶여 있다). 표·스켈레톤이 같은 열을 쓴다
+export const {
+  Table: PokedexTable,
+  TableHeader: PokedexTableHeader,
+  TableRows: PokedexTableRows,
+  TableEmpty: PokedexTableEmpty,
+  TableSkeleton: PokedexTableSkeleton,
+  TableHeaderSkeleton: PokedexTableHeaderSkeleton,
+  TableRowsSkeleton: PokedexTableRowsSkeleton,
+} = defineTable(POKEDEX_TABLE_COLUMNS);

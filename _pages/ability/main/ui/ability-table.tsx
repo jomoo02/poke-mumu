@@ -1,7 +1,7 @@
 import { cn } from '@/_shared/lib/cn';
 import { IntentPrefetchLink } from '@/_shared/ui/intent-prefetch-link';
 import { SkeletonLine } from '@/_shared/ui/skeleton';
-import type { TableColumn } from '@/_shared/ui/data-table';
+import { defineTable, type TableColumn } from '@/_shared/ui/data-table';
 import { getAbilityAppeared, getAbilityHref } from '@/_entities/ability';
 
 import type { ListAbility } from '../model/ability';
@@ -13,7 +13,7 @@ type AbilityTableColumn = TableColumn<ListAbility, SortKey>;
  * 특성 표의 열 (배열 순서 = 화면 순서): 이름 · 설명 · 등장.
  * 모듈 상수로 둔다: TableRow의 memo가 같은 참조일 때만 다시 그리지 않으므로
  */
-export const ABILITY_TABLE_COLUMNS: readonly AbilityTableColumn[] = [
+const ABILITY_TABLE_COLUMNS: readonly AbilityTableColumn[] = [
   {
     id: 'name',
     header: '이름',
@@ -55,3 +55,14 @@ export const ABILITY_TABLE_COLUMNS: readonly AbilityTableColumn[] = [
     skeleton: <SkeletonLine className="w-10" />,
   },
 ];
+
+// 표 부품 (열이 묶여 있다). 표·스켈레톤이 같은 열을 쓴다
+export const {
+  Table: AbilityTable,
+  TableHeader: AbilityTableHeader,
+  TableRows: AbilityTableRows,
+  TableEmpty: AbilityTableEmpty,
+  TableSkeleton: AbilityTableSkeleton,
+  TableHeaderSkeleton: AbilityTableHeaderSkeleton,
+  TableRowsSkeleton: AbilityTableRowsSkeleton,
+} = defineTable(ABILITY_TABLE_COLUMNS);
