@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
 
-import type { ListMove } from '@/_features/move-list';
+import type { ListMove } from '@/_entities/move';
 
-import { getNewMoveIds, isZOrMaxMove } from './new-move';
+import { makeMove, names } from '../move.fixture';
+import { filterNewMoves, getNewMoveIds, isZOrMaxMove } from './new-move';
 
 const move = (id: number, moveNumber: number): ListMove => ({
   id,
@@ -50,5 +51,31 @@ describe('getNewMoveIds', () => {
 
   it('목록에 없는 기술 id는 무시한다', () => {
     expect(getNewMoveIds(moves, [5, 999])).toEqual([5]);
+  });
+});
+
+describe('filterNewMoves', () => {
+  const MOVES = [
+    makeMove({ id: 1, nameKo: '몸통박치기' }),
+    makeMove({ id: 2, nameKo: '테라버스트' }),
+    makeMove({ id: 3, nameKo: '10만볼트' }),
+  ];
+
+  it('꺼져 있으면 전부 남긴다', () => {
+    expect(names(filterNewMoves(MOVES, new Set([2]), false))).toEqual([
+      '몸통박치기',
+      '테라버스트',
+      '10만볼트',
+    ]);
+  });
+
+  it('켜면 새 기술만 남긴다', () => {
+    expect(names(filterNewMoves(MOVES, new Set([2]), true))).toEqual([
+      '테라버스트',
+    ]);
+  });
+
+  it('새 기술이 없는 게임은 켜져 있어도 거르지 않는다', () => {
+    expect(filterNewMoves(MOVES, new Set(), true)).toHaveLength(3);
   });
 });

@@ -7,27 +7,25 @@ import {
   PageLayoutSection,
 } from '@/_shared/ui/page-layout';
 import { SkeletonLine } from '@/_shared/ui/skeleton';
-import {
-  FilterOptionsProvider,
-  MoveListView,
-  MoveListViewSkeleton,
-  toMoveFilterOptions,
-} from '@/_features/move-list';
 import { isMoveListSeries } from '@/_entities/version-group';
 import { getVersionGroup } from '@/_entities/version-group/index.server';
 import { TypeIconPreload } from '@/_entities/type';
 import { getAllType } from '@/_entities/type/index.server';
 import { DamageClassIconPreload } from '@/_entities/damage-class';
 import { getAllDamageClass } from '@/_entities/damage-class/index.server';
+import { toMoveFilterOptions } from '@/_entities/move';
 
 import { getGameDebutMoveIds, getGameMoves } from '../api/game-move';
+import { FilterOptionsProvider } from '../model/filter';
 import { getNewMoveIds } from '../model/new-move';
+import PageView from './page-view';
+import PageViewSkeleton from './page-view-skeleton';
 
 interface MoveGameMovePageProps {
   params: Promise<{ versionGroup: string }>;
 }
 
-// 게임 하나의 기술 목록 (/move/game/[versionGroup]). 뼈대는 /move/all과 같고 표에서 설명 열만 뺀다
+// 게임 하나의 기술 목록 (/move/game/[versionGroup]). 뼈대는 /move/all과 같고 '이 게임에서 처음 등장' 토글이 더 있다
 // md 미만 아래 여백 80: 목록 끝에서 페이지 번호 줄이 맨 위로 버튼(아래 19 + 높이 44)보다 위에 놓이게
 export default function MoveGameMovePage({ params }: MoveGameMovePageProps) {
   return (
@@ -39,7 +37,7 @@ export default function MoveGameMovePage({ params }: MoveGameMovePageProps) {
           <>
             <SkeletonLine className="h-8 w-48" />
             <PageLayoutSection className="mt-0">
-              <MoveListViewSkeleton showDescription={false} />
+              <PageViewSkeleton />
             </PageLayoutSection>
           </>
         }
@@ -77,12 +75,8 @@ async function MoveGameMoveContent({ identifier }: { identifier: string }) {
         <FilterOptionsProvider
           options={toMoveFilterOptions(types, damageClasses)}
         >
-          <Suspense fallback={<MoveListViewSkeleton showDescription={false} />}>
-            <MoveListView
-              moves={moves}
-              showDescription={false}
-              newMoveIds={newMoveIds}
-            />
+          <Suspense fallback={<PageViewSkeleton />}>
+            <PageView moves={moves} newMoveIds={newMoveIds} />
           </Suspense>
         </FilterOptionsProvider>
       </PageLayoutSection>

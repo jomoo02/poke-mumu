@@ -1,4 +1,4 @@
-import type { ListMove } from '@/_features/move-list';
+import type { ListMove } from '@/_entities/move';
 
 /**
  * Z기술·다이맥스기술의 기술 번호 (Bulbapedia #). 둘 다 닫힌 묶음이라 번호로 가린다.
@@ -35,4 +35,17 @@ const getNewMoveIds = (
     .map((move) => move.id);
 };
 
-export { getNewMoveIds, isZOrMaxMove };
+/**
+ * '이 게임에서 처음 등장' 토글: 켜면 이 게임에서 처음 쓸 수 있게 된 기술(newMoveIds)만 남긴다.
+ * 새 기술이 0개인 게임은 토글이 없으므로 URL에 켜져 있어도 거르지 않는다
+ */
+const filterNewMoves = (
+  moves: readonly ListMove[],
+  newMoveIds: ReadonlySet<number>,
+  newOnly: boolean,
+): readonly ListMove[] =>
+  newOnly && newMoveIds.size > 0
+    ? moves.filter((move) => newMoveIds.has(move.id))
+    : moves;
+
+export { getNewMoveIds, isZOrMaxMove, filterNewMoves };

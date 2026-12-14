@@ -1,4 +1,4 @@
-import type { ListMove } from '@/_features/move-list';
+import type { ListMove } from '@/_entities/move';
 import { createClient } from '@/_shared/lib/supabase/client';
 
 // 게임 하나에서 쓸 수 있는 기술 (version_move.is_usable). 이름·성능·설명은 그 게임 당시 값
