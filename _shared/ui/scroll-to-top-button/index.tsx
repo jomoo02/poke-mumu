@@ -3,8 +3,8 @@
 import { ArrowUpIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-import { cn } from '@/shared/lib/cn';
-import { Button } from '@/shared/ui/button';
+import { cn } from '@/_shared/lib/cn';
+import { Button } from '@/_shared/ui/button';
 
 interface ScrollToTopButtonProps {
   // 기본은 sm 이상만 보인다. 모바일에도 띄우려면 'flex' (목록 끝 여백은 PageLayoutContainer의 pb-20이 맡는다)

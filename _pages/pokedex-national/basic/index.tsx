@@ -2,7 +2,7 @@ import {
   PageLayoutContainer,
   PageLayoutSection,
 } from '@/_shared/ui/page-layout';
-import ScrollToTopButton from '@/shared/ui/scroll-to-top-button';
+import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 import { getAllType } from '@/entities/type/api';
 
 import { getNationalPokes } from './api';
@@ -25,7 +25,8 @@ export default async function PokedexNationalBasicPage() {
 
   return (
     <>
-      <ScrollToTopButton />
+      {/* 모바일에도 띄운다 (예전 버튼과 같게. 목록 끝 여백은 PageLayoutContainer의 pb-20) */}
+      <ScrollToTopButton className="flex" />
       <PageLayoutContainer>
         <PageLayoutSection className="mt-0 gap-4">
           <PokeSearch />
