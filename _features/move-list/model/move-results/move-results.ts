@@ -11,7 +11,7 @@ import { sortMoves } from '../sort';
 interface MoveConditions {
   // 선택지에 맞춰 해석한 필터 (parseMoveFilter)
   filter: MoveFilterValues;
-  // 이 게임에서 등장 토글
+  // 이 게임에서 처음 등장 토글
   newOnly: boolean;
   keyword: string;
   sortState: MoveSort;
@@ -31,7 +31,7 @@ interface MoveResults {
 const NO_NEW_MOVES: ReadonlySet<number> = new Set();
 
 /**
- * 검색한 목록에서 필터 → 이 게임에서 등장 → 정렬 → 현재 페이지.
+ * 검색한 목록에서 필터 → 이 게임에서 처음 등장 → 정렬 → 현재 페이지.
  * 검색은 여기서 하지 않는다: 검색어가 바뀔 때만 한 번 하고(useMoveResults), 그 목록을 받는다
  */
 const computeMoveResults = (

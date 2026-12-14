@@ -49,7 +49,7 @@ import { ABILITY_TABLE_COLUMNS } from './ability-table-columns';
 const getAbilityKey = (ability: ListAbility) => ability.identifier;
 
 // 토글 이름 (툴바 버튼 · 통합 필터 선택지 · 칩)
-const CHAMPIONS_LABEL = '챔피언스 등장';
+const CHAMPIONS_LABEL = '챔피언스에서 처음 등장';
 
 interface PageViewProps {
   abilities: ListAbility[];
@@ -86,7 +86,7 @@ export default function PageView({ abilities }: PageViewProps) {
           // 툴바 → 콘텐츠(카드·표) 12px · md 이상 24px (기술 목록과 같다)
           className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
         >
-          {/* 검색 · 필터(챔피언스 등장 토글) / 개수 · 정렬 / 칩 */}
+          {/* 검색 · 필터(챔피언스에서 처음 등장 토글) / 개수 · 정렬 / 칩 */}
           <ListToolbar ref={toolbarRef}>
             <ListToolbarSearch
               value={keyword}

@@ -10,7 +10,7 @@ import { usePageParam } from '@/_shared/lib/list-url-state';
 import { computeMoveResults, type MoveConditions } from './move-results';
 
 /**
- * 지금 URL 조건의 결과: 검색 → 필터 → 이 게임에서 등장 → 정렬 → 현재 페이지.
+ * 지금 URL 조건의 결과: 검색 → 필터 → 이 게임에서 처음 등장 → 정렬 → 현재 페이지.
  * newMoveIds: 그 게임에서 처음 나온 기술 (게임별 목록만. 없으면 토글이 거르지 않는다).
  * 조건은 useDeferredValue로 늦춰 받는다. 검색어를 칠 때 입력창은 바로 바뀌고,
  * 목록은 뒤에서 다시 그려 다음 키 입력이 오면 버리고 새로 그린다

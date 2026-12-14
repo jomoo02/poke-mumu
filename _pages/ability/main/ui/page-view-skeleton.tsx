@@ -23,7 +23,7 @@ const TABLE_ROW_COUNT = 10;
 
 /**
  * PageView와 같은 구조·크기로 자리를 잡는다 (App Shell에 들어가는 로딩 화면).
- * - 툴바: 검색 + 필터(챔피언스 등장 토글) / 개수 · 정렬
+ * - 툴바: 검색 + 필터(챔피언스에서 처음 등장 토글) / 개수 · 정렬
  * - lg 미만 카드 / lg 이상 표 (머리글은 진짜로)
  */
 export default function PageViewSkeleton() {
@@ -38,7 +38,7 @@ export default function PageViewSkeleton() {
         <ListToolbarFilters>
           <FilterTriggerSkeleton />
           <ListToolbarFilterGroups>
-            <FilterToggleButtonSkeleton label="챔피언스 등장" />
+            <FilterToggleButtonSkeleton label="챔피언스에서 처음 등장" />
           </ListToolbarFilterGroups>
         </ListToolbarFilters>
         <ListToolbarSummary>

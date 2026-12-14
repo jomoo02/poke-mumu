@@ -53,7 +53,7 @@ const POPOVER_COLUMNS: Record<MoveFilterGroup, 1 | 3> = {
 };
 
 // 토글 이름 (툴바 버튼 · 통합 필터 선택지 · 칩)
-const NEW_MOVE_LABEL = '이 게임에서 등장';
+const NEW_MOVE_LABEL = '이 게임에서 처음 등장';
 
 // 정렬 상태와 바꾸기 (useSortParam 값을 그대로 넘긴다)
 interface ToolbarSort {
@@ -66,7 +66,7 @@ interface ToolbarProps {
   // 지금 결과 수 (개수 줄 · 패널 아래 버튼 'N개 보기')
   resultCount: number;
   sort: ToolbarSort;
-  // 이 게임에서 처음 나온 기술이 있는지 (게임별 목록). 있으면 '이 게임에서 등장' 토글을 보인다
+  // 이 게임에서 처음 나온 기술이 있는지 (게임별 목록). 있으면 '이 게임에서 처음 등장' 토글을 보인다
   hasNewMoves: boolean;
 }
 

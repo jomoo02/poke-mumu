@@ -36,7 +36,7 @@ export default function MoveResultView({
   const { resetFilters } = useFilterParam();
   const { clearNewMoves } = useNewMoveParam();
 
-  // 초기화는 검색어와 필터(이 게임에서 등장 토글 포함)를 함께 지운다. 같은 틱의 쓰기는 URL 갱신 한 번
+  // 초기화는 검색어와 필터(이 게임에서 처음 등장 토글 포함)를 함께 지운다. 같은 틱의 쓰기는 URL 갱신 한 번
   const empty = (
     <ListResultEmpty
       subject="기술"

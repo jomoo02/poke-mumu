@@ -19,7 +19,7 @@ interface MoveListViewProps {
   moves: ListMove[];
   // 표의 설명 열 (기본: 보임)
   showDescription?: boolean;
-  // 그 게임에서 처음 쓸 수 있게 된 기술 id (게임별 목록). 하나라도 있으면 '이 게임에서 등장' 토글을 보인다
+  // 그 게임에서 처음 쓸 수 있게 된 기술 id (게임별 목록). 하나라도 있으면 '이 게임에서 처음 등장' 토글을 보인다
   newMoveIds?: readonly number[];
 }
 

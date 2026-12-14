@@ -9,7 +9,7 @@ import { sortAbilities, type AbilitySort } from '../sort';
 // 결과를 정하는 조건 (URL 상태를 해석한 값)
 interface AbilityConditions {
   keyword: string;
-  // 챔피언스 등장 토글
+  // 챔피언스에서 처음 등장 토글
   championsOnly: boolean;
   sortState: AbilitySort;
   page: number;
@@ -24,7 +24,7 @@ interface AbilityResults {
   totalCount: number;
 }
 
-// 검색 → 챔피언스 등장 → 정렬 → 현재 페이지
+// 검색 → 챔피언스에서 처음 등장 → 정렬 → 현재 페이지
 const computeAbilityResults = (
   abilities: ListAbility[],
   { keyword, championsOnly, sortState, page }: AbilityConditions,
