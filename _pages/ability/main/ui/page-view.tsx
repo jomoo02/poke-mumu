@@ -7,7 +7,13 @@ import {
   useReloadScrollRestoration,
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
-import { Table } from '@/_shared/ui/data-table';
+import {
+  Table,
+  TableBody,
+  TableEmpty,
+  TableHeader,
+  TableRows,
+} from '@/_shared/ui/data-table';
 import {
   AllFilter,
   FilterChip,
@@ -183,14 +189,26 @@ export default function PageView({ abilities }: PageViewProps) {
             )}
           </div>
           <div className="hidden lg:block">
-            <Table
-              columns={ABILITY_TABLE_COLUMNS}
-              rows={pageAbilities}
-              getRowKey={getAbilityKey}
-              sortState={sortState}
-              onSort={toggleSort}
-              empty={empty}
-            />
+            <Table columns={ABILITY_TABLE_COLUMNS}>
+              <TableHeader
+                columns={ABILITY_TABLE_COLUMNS}
+                sortState={sortState}
+                onSort={toggleSort}
+              />
+              <TableBody>
+                {pageAbilities.length === 0 ? (
+                  <TableEmpty colSpan={ABILITY_TABLE_COLUMNS.length}>
+                    {empty}
+                  </TableEmpty>
+                ) : (
+                  <TableRows
+                    rows={pageAbilities}
+                    columns={ABILITY_TABLE_COLUMNS}
+                    getRowKey={getAbilityKey}
+                  />
+                )}
+              </TableBody>
+            </Table>
           </div>
           {totalCount > 0 && (
             <PaginationNav

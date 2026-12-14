@@ -1,4 +1,8 @@
-import { TableSkeleton } from '@/_shared/ui/data-table';
+import {
+  TableHeaderSkeleton,
+  TableRowsSkeleton,
+  TableSkeleton,
+} from '@/_shared/ui/data-table';
 import {
   FilterToggleButtonSkeleton,
   FilterTriggerSkeleton,
@@ -51,10 +55,13 @@ export default function PageViewSkeleton() {
         <AbilityListSkeleton count={LIST_ROW_COUNT} />
       </div>
       <div className="hidden lg:block">
-        <TableSkeleton
-          columns={ABILITY_TABLE_COLUMNS}
-          rowCount={TABLE_ROW_COUNT}
-        />
+        <TableSkeleton columns={ABILITY_TABLE_COLUMNS}>
+          <TableHeaderSkeleton columns={ABILITY_TABLE_COLUMNS} />
+          <TableRowsSkeleton
+            columns={ABILITY_TABLE_COLUMNS}
+            rowCount={TABLE_ROW_COUNT}
+          />
+        </TableSkeleton>
       </div>
     </div>
   );

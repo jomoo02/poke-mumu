@@ -19,13 +19,21 @@ interface TableHeaderProps<Row, K extends string> {
   onSort: (sortKey: K) => void;
 }
 
-export default function TableHeader<Row, K extends string>({
+/**
+ * 머리글 묶음 + 줄 (스크롤해도 사이트 헤더 아래 붙어 있는다). 열 정의 순서대로 칸을 그리고,
+ * sortKey가 있는 열은 누르면 onSort(sortKey)를 부르는 정렬 버튼이 된다
+ */
+export function TableHeader<Row, K extends string>({
   columns,
   sortState,
   onSort,
 }: TableHeaderProps<Row, K>) {
   return (
-    <div role="rowgroup" className={HEADER_GROUP_CLASS_NAME}>
+    <div
+      data-slot="table-header"
+      role="rowgroup"
+      className={HEADER_GROUP_CLASS_NAME}
+    >
       <div
         role="row"
         className={cn(GRID_ROW_CLASS_NAME, HEADER_ROW_CLASS_NAME)}

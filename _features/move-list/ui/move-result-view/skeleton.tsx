@@ -1,6 +1,10 @@
 import { MoveGridListSkeleton } from './move-grid-list';
 import { getMoveTableColumns } from './move-table-columns';
-import { TableSkeleton } from '@/_shared/ui/data-table';
+import {
+  TableHeaderSkeleton,
+  TableRowsSkeleton,
+  TableSkeleton,
+} from '@/_shared/ui/data-table';
 
 // 화면을 채울 만큼만 그린다 (실제 한 페이지는 PAGE_SIZE개)
 
@@ -17,16 +21,18 @@ const TABLE_ROW_COUNT = 10;
 export default function MoveResultViewSkeleton({
   showDescription,
 }: MoveResultViewSkeletonProps) {
+  const columns = getMoveTableColumns(showDescription);
+
   return (
     <>
       <div className="lg:hidden">
         <MoveGridListSkeleton count={CARD_COUNT} />
       </div>
       <div className="hidden lg:block">
-        <TableSkeleton
-          columns={getMoveTableColumns(showDescription)}
-          rowCount={TABLE_ROW_COUNT}
-        />
+        <TableSkeleton columns={columns}>
+          <TableHeaderSkeleton columns={columns} />
+          <TableRowsSkeleton columns={columns} rowCount={TABLE_ROW_COUNT} />
+        </TableSkeleton>
       </div>
     </>
   );

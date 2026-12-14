@@ -1,8 +1,16 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 
-import Table from './table';
-import TableSkeleton from './table-skeleton';
+import type { ReactNode } from 'react';
+
+import { Table, TableBody, TableEmpty } from './table';
+import { TableHeader } from './table-header';
+import { TableRows } from './table-row';
+import {
+  TableHeaderSkeleton,
+  TableRowsSkeleton,
+  TableSkeleton,
+} from './table-skeleton';
 import type { SortState, TableColumn } from './table-column';
 
 interface Row {
@@ -39,18 +47,35 @@ const ROWS: readonly Row[] = [
 
 const SORT_STATE: SortState<SortKey> = { sort: 'power', order: 'desc' };
 
-const renderTable = (
-  props: Partial<Parameters<typeof Table<Row, SortKey>>[0]> = {},
-) =>
+interface RenderOptions {
+  rows?: readonly Row[];
+  onSort?: (sortKey: SortKey) => void;
+  empty?: ReactNode;
+  rowHeight?: string;
+}
+
+// 쓰는 쪽과 같은 조립: 줄이 없으면 빈 칸, 있으면 줄들
+const renderTable = ({
+  rows = ROWS,
+  onSort = () => {},
+  empty,
+  rowHeight,
+}: RenderOptions = {}) =>
   render(
-    <Table
-      columns={COLUMNS}
-      rows={ROWS}
-      getRowKey={(row) => row.id}
-      sortState={SORT_STATE}
-      onSort={() => {}}
-      {...props}
-    />,
+    <Table columns={COLUMNS} rowHeight={rowHeight}>
+      <TableHeader columns={COLUMNS} sortState={SORT_STATE} onSort={onSort} />
+      <TableBody>
+        {rows.length === 0 ? (
+          <TableEmpty colSpan={COLUMNS.length}>{empty}</TableEmpty>
+        ) : (
+          <TableRows
+            rows={rows}
+            columns={COLUMNS}
+            getRowKey={(row) => row.id}
+          />
+        )}
+      </TableBody>
+    </Table>,
   );
 
 afterEach(cleanup);
@@ -99,7 +124,7 @@ describe('Table', () => {
     expect(screen.queryByRole('button', { name: '메모' })).toBeNull();
   });
 
-  it('행이 없으면 머리글은 남기고 본문 자리에 empty를 열 전체 너비로 보인다', () => {
+  it('빈 칸은 머리글을 남긴 채 본문 자리에 열 전체 너비로 보인다', () => {
     renderTable({ rows: [], empty: '결과 없음' });
 
     expect(screen.getAllByRole('columnheader')).toHaveLength(3);
@@ -128,7 +153,10 @@ describe('Table', () => {
 describe('TableSkeleton', () => {
   it('표와 같은 열 너비·줄 높이 변수를 쓰고 rowCount만큼 줄을 그린다', () => {
     const { container } = render(
-      <TableSkeleton columns={COLUMNS} rowCount={4} rowHeight="5rem" />,
+      <TableSkeleton columns={COLUMNS} rowHeight="5rem">
+        <TableHeaderSkeleton columns={COLUMNS} />
+        <TableRowsSkeleton columns={COLUMNS} rowCount={4} />
+      </TableSkeleton>,
     );
 
     const root = container.firstElementChild as HTMLElement;

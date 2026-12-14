@@ -1,4 +1,8 @@
-import { TableSkeleton } from '@/_shared/ui/data-table';
+import {
+  TableHeaderSkeleton,
+  TableRowsSkeleton,
+  TableSkeleton,
+} from '@/_shared/ui/data-table';
 import {
   FilterGroupTriggerSkeleton,
   FilterTriggerSkeleton,
@@ -64,10 +68,13 @@ export default function PageViewSkeleton() {
           <PokedexCardListSkeleton count={CARD_COUNT} />
         </div>
         <div className="hidden lg:block">
-          <TableSkeleton
-            columns={POKEDEX_TABLE_COLUMNS}
-            rowCount={TABLE_ROW_COUNT}
-          />
+          <TableSkeleton columns={POKEDEX_TABLE_COLUMNS}>
+            <TableHeaderSkeleton columns={POKEDEX_TABLE_COLUMNS} />
+            <TableRowsSkeleton
+              columns={POKEDEX_TABLE_COLUMNS}
+              rowCount={TABLE_ROW_COUNT}
+            />
+          </TableSkeleton>
         </div>
       </div>
     </div>

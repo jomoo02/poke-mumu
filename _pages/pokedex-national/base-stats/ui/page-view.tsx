@@ -7,7 +7,13 @@ import {
   useScrollToResultsTop,
 } from '@/_shared/lib/list-scroll';
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
-import { Table } from '@/_shared/ui/data-table';
+import {
+  Table,
+  TableBody,
+  TableEmpty,
+  TableHeader,
+  TableRows,
+} from '@/_shared/ui/data-table';
 import {
   ListResultEmpty,
   ListResultEmptyDescription,
@@ -87,14 +93,26 @@ export default function PageView({ pokes }: PageViewProps) {
             {totalCount === 0 ? empty : <PokedexCardList pokes={pagePokes} />}
           </div>
           <div className="hidden lg:block">
-            <Table
-              columns={POKEDEX_TABLE_COLUMNS}
-              rows={pagePokes}
-              getRowKey={getPokeKey}
-              sortState={sortState}
-              onSort={toggleSort}
-              empty={empty}
-            />
+            <Table columns={POKEDEX_TABLE_COLUMNS}>
+              <TableHeader
+                columns={POKEDEX_TABLE_COLUMNS}
+                sortState={sortState}
+                onSort={toggleSort}
+              />
+              <TableBody>
+                {pagePokes.length === 0 ? (
+                  <TableEmpty colSpan={POKEDEX_TABLE_COLUMNS.length}>
+                    {empty}
+                  </TableEmpty>
+                ) : (
+                  <TableRows
+                    rows={pagePokes}
+                    columns={POKEDEX_TABLE_COLUMNS}
+                    getRowKey={getPokeKey}
+                  />
+                )}
+              </TableBody>
+            </Table>
           </div>
           {totalCount > 0 && (
             <PaginationNav

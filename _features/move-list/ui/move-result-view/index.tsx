@@ -1,4 +1,10 @@
-import { Table } from '@/_shared/ui/data-table';
+import {
+  Table,
+  TableBody,
+  TableEmpty,
+  TableHeader,
+  TableRows,
+} from '@/_shared/ui/data-table';
 import type { RefObject } from 'react';
 
 import { useKeywordParam } from '@/_shared/lib/list-url-state';
@@ -56,6 +62,9 @@ export default function MoveResultView({
     clearNewMoves();
   };
 
+  // 열 정의는 모듈 상수 (같은 참조여야 줄 memo가 유지된다)
+  const columns = getMoveTableColumns(showDescription);
+
   const empty = (
     <ListResultEmpty>
       <ListResultEmptyIcon />
@@ -73,14 +82,24 @@ export default function MoveResultView({
         {moves.length === 0 ? empty : <MoveGridList moves={moves} />}
       </div>
       <div className="hidden lg:block">
-        <Table
-          columns={getMoveTableColumns(showDescription)}
-          rows={moves}
-          getRowKey={getMoveKey}
-          sortState={sortState}
-          onSort={onSort}
-          empty={empty}
-        />
+        <Table columns={columns}>
+          <TableHeader
+            columns={columns}
+            sortState={sortState}
+            onSort={onSort}
+          />
+          <TableBody>
+            {moves.length === 0 ? (
+              <TableEmpty colSpan={columns.length}>{empty}</TableEmpty>
+            ) : (
+              <TableRows
+                rows={moves}
+                columns={columns}
+                getRowKey={getMoveKey}
+              />
+            )}
+          </TableBody>
+        </Table>
       </div>
     </>
   );
