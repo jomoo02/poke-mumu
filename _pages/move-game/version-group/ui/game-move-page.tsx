@@ -29,7 +29,7 @@ interface MoveGameMovePageProps {
 // md 미만 아래 여백 80: 목록 끝에서 페이지 번호 줄이 맨 위로 버튼(아래 19 + 높이 44)보다 위에 놓이게
 export default function MoveGameMovePage({ params }: MoveGameMovePageProps) {
   return (
-    <PageLayoutContainer className="pb-20 md:pb-8 lg:pb-12">
+    <PageLayoutContainer>
       <TypeIconPreload />
       <DamageClassIconPreload />
       <Suspense
