@@ -1,5 +1,7 @@
 # 게임별 기술 목록·기술머신·NPC 기술과 허브 구성 (2026-12-10)
 
+> 2026-12-15: 확정 1(페이지 종류가 앞)과 확정 5(브레드크럼은 고려하지 않음)는 뒤집혔다. 게임 단위 목록은 `/game/[게임]/…` 아래로, 브레드크럼은 되살린다 → [사이트 경로 구조](2026-12-15-site-routes-game-first.md)
+
 경로 후보: [move 섹션 경로 구성](2026-12-04-move-section-routes.md). 허브: [기술 허브 레이아웃](2026-12-07-move-hub-layout.md).
 근거 조사: `docs/research/voc/move-version-list.md` (기회 #1 게임 단위, #2 쓸 수 있음/새 기술 구분, #3 같은 표 형태),
 `docs/research/hub-text-references.md` (글자 위주 허브 12곳).

@@ -1,5 +1,7 @@
 # move 섹션 경로 구성 (2026-12-04)
 
+> 2026-12-15: 사이트 경로를 "게임이 앞"으로 바꿨다. 이 문서의 게임별 경로(`/move/game/…`, `/move/machine/…`)와 버린 안 "별도 게임 경로 `/game/[versionGroup]/move…`"는 뒤집혔다 → [사이트 경로 구조](2026-12-15-site-routes-game-first.md)
+
 처음에는 `/move`(모든 기술 목록)와 `/move/[identifier]`(기술 상세)뿐이었다.
 `/move`를 허브로 바꾸고, 기존 목록은 `/move/all`로 옮겼다.
 
