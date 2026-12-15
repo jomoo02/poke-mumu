@@ -9,7 +9,8 @@ function PageLayoutContainer({
       data-slot="page-layout-container"
       className={cn(
         'mx-auto w-full min-h-svh flex flex-col gap-6',
-        'max-w-318 pt-8 lg:pt-10 px-4 sm:px-6',
+        // 좌우 여백은 화면 폭의 4.375% (375에서 16px, 1280에서 56px), 본문 최대 폭 1440px(90rem) + 좌우 여백
+        'pt-8 lg:pt-10 px-[4.375vw] max-w-[calc(90rem+4.375vw*2)]',
         'pb-20',
         className,
       )}
