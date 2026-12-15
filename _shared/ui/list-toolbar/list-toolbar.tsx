@@ -9,14 +9,14 @@ import { COUNT_CLASS_NAME } from './list-toolbar-layout';
  * 순서는 쓰는 쪽이 정한다: 쓴 순서가 곧 화면·키보드·스크린리더 순서다.
  * 흔한 조립 (기술 목록):
  *   <ListToolbar>
- *     <ListToolbarSearch />                      검색 (md 미만 남는 폭 · md 이상 고정 폭)
+ *     <ListToolbarSearch />                      검색 (md 미만 남는 폭 · md 이상 한 줄 전체)
  *     <ListToolbarFilters>⚙ <ListToolbarFilterGroups>…</ListToolbarFilterGroups></ListToolbarFilters>
  *     <ListToolbarSummary><ListToolbarCount /><ListToolbarDivider />정렬</ListToolbarSummary>
  *     <ListToolbarChips>칩</ListToolbarChips>   한 줄 전체
  *   </ListToolbar>
  *   md 미만  [🔍 검색 ·········][⚙] / [칩] / 기술 94개 ······ 이름순 ⌄
- *   md 이상  [🔍 검색][⚙][타입 ⌄][분류 ⌄ ←스크롤] ···· 기술/94개 | 이름순 ⌄ / [칩]
- * 필터가 없으면 Filters·Chips를 넣지 않는다 ([🔍 검색] ······ 개수 | 정렬).
+ *   md 이상  [🔍 검색 ················] / [⚙][타입 ⌄][분류 ⌄ ←스크롤] ···· 기술/94개 | 이름순 ⌄ / [칩]
+ * 필터가 없으면 Filters·Chips를 넣지 않는다 ([🔍 검색 ·····] / ······ 개수 | 정렬).
  * 높이: md 미만 검색·⚙ 44px (손가락), md 이상 40px
  */
 function ListToolbar({ className, ...props }: ComponentProps<'div'>) {
@@ -33,7 +33,7 @@ function ListToolbar({ className, ...props }: ComponentProps<'div'>) {
 }
 
 // 필터 줄: ⚙ (고정) + ListToolbarFilterGroups (md 이상, 넘치면 그 자리만 스크롤).
-// md 미만은 ⚙만 보여 검색 옆에 붙고, md 이상은 검색과 개수·정렬 사이 남는 폭을 쓴다
+// md 미만은 ⚙만 보여 검색 옆에 붙고, md 이상은 검색 아래 둘째 줄에서 개수·정렬 앞 남는 폭을 쓴다
 function ListToolbarFilters({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
@@ -47,7 +47,7 @@ function ListToolbarFilters({ className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-// 개수 · 정렬. md 이상은 첫 줄 오른쪽 끝.
+// 개수 · 정렬. md 이상은 둘째 줄(필터 줄) 오른쪽 끝.
 // md 미만은 칩 아래 맨 끝 줄(목록 바로 위 머리말)로 내린다: 화면 구간마다 순서가 달라 DOM 순서로는 못 정해 order로 둔다
 function ListToolbarSummary({ className, ...props }: ComponentProps<'div'>) {
   return (
