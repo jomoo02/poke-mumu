@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 
-import ThemeToggle from './theme-toggle';
-import MobileNav from './mobile-nav';
-import { navItems } from './nav-items';
 import { cn } from '@/_shared/lib/cn';
+import { SidebarTrigger } from '@/_shared/ui/sidebar';
 
+import ThemeToggle from './theme-toggle';
+
+// 메뉴는 사이드바가 맡는다 (헤더는 사이드바 버튼 · 로고 · 테마)
 export default function AppHeader() {
   return (
     <header
@@ -15,43 +16,21 @@ export default function AppHeader() {
       )}
     >
       <div className="flex h-(--header-height) gap-1 items-center justify-between w-full px-2 sm:px-4 md:px-6">
-        <Link href="/" className="px-1 text-xl font-extrabold text-foreground">
-          포케무무
-        </Link>
-
-        <div className="items-center gap-x-1.5 flex-1 px-6 hidden lg:flex">
-          {navItems.map((item) => (
-            <NavLink key={item.href} href={item.href}>
-              {item.label}
-            </NavLink>
-          ))}
+        <div className="flex items-center gap-2.5">
+          <SidebarTrigger className="rounded-4xl size-10 border-0" />
+          <Link
+            href="/"
+            className="px-1 text-xl font-extrabold text-foreground"
+          >
+            포케무무
+          </Link>
         </div>
         <div className="flex items-center gap-x-1">
           <Suspense>
             <ThemeToggle />
           </Suspense>
-          <MobileNav />
         </div>
       </div>
     </header>
-  );
-}
-
-interface NavLinkProps {
-  href: string;
-  children: React.ReactNode;
-}
-function NavLink({ href, children }: NavLinkProps) {
-  return (
-    <Link
-      href={href}
-      className={cn(
-        'font-medium px-4 h-9 inline-flex items-center rounded-2xl border border-transparent',
-        'hover:text-primary hover:font-semibold',
-        'active:bg-accent outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 transition-all duration-200',
-      )}
-    >
-      {children}
-    </Link>
   );
 }
