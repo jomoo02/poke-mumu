@@ -47,7 +47,10 @@
   - 이름 조회는 **본문이 부르는 그 함수를 같은 인자로** 부른다. 엔티티 함수면 엔티티에서, 페이지 전용 api면 그 페이지의 `index.server.ts`로 내보내 부른다. 같은 `'use cache'`를 함께 써 DB를 다시 부르지 않는다. 슬롯 때문에 엔티티에 이름 전용 함수를 만들지 않는다(캐시를 따로 써 조회가 늘고, 엔티티를 미리 늘리게 됨). 옛 `views/` 상세는 이관 전까지 조회가 하나 는다.
   - 정적 경로는 나중에 catch-all + 이름표로 묶을 수 있다. 동적 단계 이름은 본문 경로와 같게. 아직 없는 경로는 `[...catchAll]`, `/`는 `page.tsx`가 비운다.
   - 비었는지를 CSS(`:empty`·`:has`)로 가리지 않는다. 이동 뒤에도 이전 화면의 슬롯이 `display: none`으로 남아 있어 잘못 잡힌다.
-  - 지금은 특성(`/ability`, `/ability/[identifier]`)과 기술(`/move`, `/move/all`, `/move/game`, `/move/game/[versionGroup]`, `/move/[identifier]`)만. 다른 페이지는 1280 이상에서 빈 막대가 보인다. 기술 상세는 옛 `entities/move/api`의 `getRecentMoveByIdentifier`(본문과 같은 함수)를 부르니, `_pages`로 옮길 때 함께 바꾼다.
+  - 지금 붙은 곳: 특성(`/ability`, `/ability/[identifier]`), 기술(`/move`, `/move/all`, `/move/game`, `/move/game/[versionGroup]`, `/move/[identifier]`), 도감(`/pokedex`, `/pokedex/national`, `/pokedex/national-base-stats`, `/pokedex/game`, `/pokedex/game/[versionGroup]/[[...region]]`, `/pokedex/[pokeKey]`). 성격·홈은 아직 없어 1280 이상에서 빈 막대가 보인다.
+  - 옛 폴더(`views/`, `app/pages/`, `entities/`)의 본문은 공개 API가 없어 그 api 파일을 바로 부른다. `_pages`로 옮길 때 그 페이지의 `index.server.ts`로 바꾼다.
+  - **본문 경로가 `generateStaticParams`를 내보내면 슬롯 페이지도 같은 함수를 내보낸다.** 없으면 처음 불러올 때 개발 서버에서 새로고침이 반복됐다(`/pokedex/game/[versionGroup]/[[...region]]`).
+  - 같은 단계에 동적 슬롯(`pokedex/[pokeKey]`)이 있으면, 브레드크럼이 없는 정적 경로(`/pokedex/all`, `/pokedex/national-v2`)도 `null` 슬롯 파일을 둔다. 없으면 동적 슬롯이 그 경로를 이름으로 잘못 조회한다.
 - **본문 폭:** 좌우 여백은 화면 폭의 4.375%(`px-[4.375vw]`), 본문 최대 폭 1440px(`90rem`). 넓은 화면의 빈 공간을 줄이려고 사용자가 바꿨다(예전 `max-w-318` 1272px, `px-4 sm:px-6`).
 - **목록 툴바(md 이상)는 한 줄 그대로:** `[검색][⚙][필터…] ···· 개수 | 정렬` / `[칩]`. 2026-12-15에 두 줄(검색 / 필터·개수·정렬)로 바꿨다가 2026-12-16에 사용자가 한 줄로 되돌렸다. 필터가 늘어 필터 줄이 스크롤되기 시작하면 다시 검토한다.
 
