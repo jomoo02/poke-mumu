@@ -13,7 +13,7 @@ export default function AppBreadcrumbBar({
       data-slot="app-breadcrumb"
       className="z-40 w-full bg-background xl:sticky xl:top-0"
     >
-      <div className="flex min-w-0 items-center px-4 sm:px-6 xl:h-14 [&>nav]:py-3 xl:[&>nav]:py-0">
+      <div className="flex min-w-0 items-center px-4 sm:px-6 xl:h-14 [&>nav]:pt-3 xl:[&>nav]:py-0">
         {children}
       </div>
     </div>
