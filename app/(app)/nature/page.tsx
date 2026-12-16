@@ -1,6 +1,5 @@
-import NaturePageView from '@/views/nature';
-import NaturePageViewV2 from '@/views/nature-v2';
+import NaturePage from '@/_pages/nature';
 
 export default function Page() {
-  return <NaturePageViewV2 />;
+  return <NaturePage />;
 }
