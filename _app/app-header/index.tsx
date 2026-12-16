@@ -16,11 +16,11 @@ export default function AppHeader() {
       )}
     >
       <div className="flex h-(--header-height) gap-1 items-center justify-between w-full px-2 sm:px-4 md:px-6">
-        <div className="flex items-center gap-2.5">
-          <SidebarTrigger className="rounded-4xl size-10 border-0" />
+        <div className="flex items-center gap-2.5 ">
+          <SidebarTrigger className="rounded-4xl size-10 border-0 lg:hidden" />
           <Link
             href="/"
-            className="px-1 text-xl font-extrabold text-foreground"
+            className="px-1 -mx-1 text-xl font-extrabold text-foreground lg:hidden"
           >
             포케무무
           </Link>

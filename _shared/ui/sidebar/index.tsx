@@ -23,8 +23,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/_shared/ui/tooltip';
 
 const SIDEBAR_COOKIE_NAME = 'sidebar_state';
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
-const SIDEBAR_WIDTH = '14rem';
-const SIDEBAR_WIDTH_MOBILE = '14rem';
+const SIDEBAR_WIDTH = '15rem';
+const SIDEBAR_WIDTH_MOBILE = '15rem';
 const SIDEBAR_WIDTH_ICON = '3.5rem';
 // 유튜브식 미니 레일: 아이콘 + 아래 작은 텍스트가 들어갈 폭
 const SIDEBAR_WIDTH_RAIL = '4.5rem';
@@ -162,7 +162,7 @@ function SidebarProvider({
           } as React.CSSProperties
         }
         className={cn(
-          'group/sidebar-wrapper  flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar',
+          'group/sidebar-wrapper flex min-h-svh w-full has-data-[variant=inset]:bg-sidebar',
           className,
         )}
         {...props}
@@ -260,7 +260,7 @@ function Sidebar({
           data-slot="sidebar-container"
           data-side={side}
           className={cn(
-            'fixed top-(--header-height) z-10 hidden h-[calc(100svh-var(--header-height))] w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=right]:right-0 xl:flex',
+            'fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear data-[side=left]:left-0 data-[side=right]:right-0 xl:flex',
             'group-data-[mode=rail]:w-(--sidebar-width-rail) group-data-[side=left]:border-r group-data-[side=right]:border-l',
             className,
           )}
