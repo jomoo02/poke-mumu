@@ -8,7 +8,7 @@ import AppSidebar from '@/_app/app-sidebar';
 interface MainLayoutProps {
   children: React.ReactNode;
   // @breadcrumb 슬롯 (2026-12-16 되살림): 본문과 따로 그려져, 이동할 때 부모 단계가 먼저 남고 이름만 바뀐다
-  // 막대 틀은 레이아웃이 늘 그리고 슬롯은 내용만 채운다. 아직 없는 경로는 [...catchAll]이 비운다
+  // 막대 틀은 레이아웃이 늘 그리고 슬롯은 내용만 채운다. 새 경로를 만들면 슬롯 페이지도 함께 만든다 (홈은 null)
   breadcrumb: React.ReactNode;
 }
 

@@ -45,9 +45,10 @@
   - 이동할 때 부모 단계가 먼저 남고 이름만 채워진다(특성 → 특성 › … → 특성 › 가뭄). 이 느낌 때문에 페이지가 직접 그리는 방식 대신 슬롯을 골랐다.
   - 슬롯 페이지가 `_shared/ui/breadcrumb`로 UI를 직접 조립한다(`_pages`를 거치지 않음, CLAUDE.md의 `app/` 예외).
   - 이름 조회는 **본문이 부르는 그 함수를 같은 인자로** 부른다. 엔티티 함수면 엔티티에서, 페이지 전용 api면 그 페이지의 `index.server.ts`로 내보내 부른다. 같은 `'use cache'`를 함께 써 DB를 다시 부르지 않는다. 슬롯 때문에 엔티티에 이름 전용 함수를 만들지 않는다(캐시를 따로 써 조회가 늘고, 엔티티를 미리 늘리게 됨). 옛 `views/` 상세는 이관 전까지 조회가 하나 는다.
-  - 정적 경로는 나중에 catch-all + 이름표로 묶을 수 있다. 동적 단계 이름은 본문 경로와 같게. 아직 없는 경로는 `[...catchAll]`, `/`는 `page.tsx`가 비운다.
+  - **본문 경로마다 슬롯 페이지를 만든다.** 브레드크럼이 없는 경로(홈 `/`)는 `null`을 돌려주는 페이지를 둔다. 슬롯 페이지가 없으면 화면 안 이동에서 이전 브레드크럼이 남는다(`default.tsx`는 처음 불러올 때만 쓰인다).
+  - catch-all(`[...catchAll]`)로 빈 경로를 한꺼번에 막지 않는다. 모든 경로에 슬롯 페이지가 생기자 맞는 본문 경로가 없어져 Next가 "Unmatched app pages" 오류(500)를 냈다. 동적 단계 이름은 본문 경로와 같게.
   - 비었는지를 CSS(`:empty`·`:has`)로 가리지 않는다. 이동 뒤에도 이전 화면의 슬롯이 `display: none`으로 남아 있어 잘못 잡힌다.
-  - 지금 붙은 곳: 특성(`/ability`, `/ability/[identifier]`), 기술(`/move`, `/move/all`, `/move/game`, `/move/game/[versionGroup]`, `/move/[identifier]`), 도감(`/pokedex`, `/pokedex/national`, `/pokedex/national-base-stats`, `/pokedex/game`, `/pokedex/game/[versionGroup]/[[...region]]`, `/pokedex/[pokeKey]`). 성격·홈은 아직 없어 1280 이상에서 빈 막대가 보인다.
+  - 지금 붙은 곳: 특성(`/ability`, `/ability/[identifier]`), 기술(`/move`, `/move/all`, `/move/game`, `/move/game/[versionGroup]`, `/move/[identifier]`), 도감(`/pokedex`, `/pokedex/national`, `/pokedex/national-base-stats`, `/pokedex/game`, `/pokedex/game/[versionGroup]/[[...region]]`, `/pokedex/[pokeKey]`), 성격(`/nature`). 홈(`/`)만 브레드크럼이 없어 1280 이상에서 빈 막대가 보인다.
   - 옛 폴더(`views/`, `app/pages/`, `entities/`)의 본문은 공개 API가 없어 그 api 파일을 바로 부른다. `_pages`로 옮길 때 그 페이지의 `index.server.ts`로 바꾼다.
   - **본문 경로가 `generateStaticParams`를 내보내면 슬롯 페이지도 같은 함수를 내보낸다.** 없으면 처음 불러올 때 개발 서버에서 새로고침이 반복됐다(`/pokedex/game/[versionGroup]/[[...region]]`).
   - 같은 단계에 동적 슬롯(`pokedex/[pokeKey]`)이 있으면, 브레드크럼이 없는 정적 경로(`/pokedex/all`, `/pokedex/national-v2`)도 `null` 슬롯 파일을 둔다. 없으면 동적 슬롯이 그 경로를 이름으로 잘못 조회한다.
