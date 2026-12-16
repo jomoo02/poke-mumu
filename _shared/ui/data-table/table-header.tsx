@@ -15,8 +15,9 @@ const ARIA_SORT = { asc: 'ascending', desc: 'descending' } as const;
 
 interface TableHeaderProps<Row, K extends string> {
   columns: readonly TableColumn<Row, K>[];
-  sortState: SortState<K>;
-  onSort: (sortKey: K) => void;
+  // 정렬 열이 없는 표는 넘기지 않는다 (그때는 모든 머리글이 글자만)
+  sortState?: SortState<K>;
+  onSort?: (sortKey: K) => void;
 }
 
 /**
@@ -46,7 +47,7 @@ export function TableHeader<Row, K extends string>({
               headClassName,
             );
 
-            if (!sortKey) {
+            if (!sortKey || !onSort) {
               return (
                 <div key={id} role="columnheader" className={className}>
                   {header}
@@ -54,7 +55,7 @@ export function TableHeader<Row, K extends string>({
               );
             }
 
-            const order = sortState.sort === sortKey ? sortState.order : null;
+            const order = sortState?.sort === sortKey ? sortState.order : null;
 
             return (
               <div

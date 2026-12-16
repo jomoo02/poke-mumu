@@ -15,6 +15,11 @@ interface DefineTableOptions {
   rowHeight?: string;
 }
 
+// 정렬 열이 없는 표(정렬 키 K = never)는 머리글에 정렬 props를 넘기지 않는다
+type TableHeaderSortProps<K extends string> = [K] extends [never]
+  ? Record<never, never>
+  : { sortState: SortState<K>; onSort: (sortKey: K) => void };
+
 interface FrameProps {
   className?: string;
   children: ReactNode;
@@ -47,16 +52,8 @@ export function defineTable<Row, K extends string>(
     );
   }
 
-  function DefinedTableHeader({
-    sortState,
-    onSort,
-  }: {
-    sortState: SortState<K>;
-    onSort: (sortKey: K) => void;
-  }) {
-    return (
-      <TableHeader columns={columns} sortState={sortState} onSort={onSort} />
-    );
+  function DefinedTableHeader(props: TableHeaderSortProps<K>) {
+    return <TableHeader columns={columns} {...props} />;
   }
 
   function DefinedTableRows({
