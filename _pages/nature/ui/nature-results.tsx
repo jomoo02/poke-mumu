@@ -11,7 +11,7 @@ interface NatureResultsProps {
   empty: ReactNode;
 }
 
-// 성격 목록: lg 미만은 한 줄 목록, lg 이상은 표
+// 성격 목록: lg 미만은 3열 목록, lg 이상은 표
 export function NatureResults({ natures, empty }: NatureResultsProps) {
   return (
     <>
