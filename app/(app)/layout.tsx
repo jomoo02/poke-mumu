@@ -1,16 +1,18 @@
 import React, { Suspense } from 'react';
 
 import { SidebarInset, SidebarProvider } from '@/_shared/ui/sidebar';
+import AppBreadcrumbBar from '@/_app/app-breadcrumb-bar';
 import AppHeader from '@/_app/app-header';
 import AppSidebar from '@/_app/app-sidebar';
 
 interface MainLayoutProps {
   children: React.ReactNode;
-  // @breadcrumb 슬롯은 끔 (2026-12-10). 슬롯 폴더도 지웠다. 다시 켤 때는 git 기록의 app/(app)/@breadcrumb를 되살린다
-  // breadcrumb: React.ReactNode;
+  // @breadcrumb 슬롯 (2026-12-16 되살림): 본문과 따로 그려져, 이동할 때 부모 단계가 먼저 남고 이름만 바뀐다
+  // 막대 틀은 레이아웃이 늘 그리고 슬롯은 내용만 채운다. 아직 없는 경로는 [...catchAll]이 비운다
+  breadcrumb: React.ReactNode;
 }
 
-export default function MainLayout({ children }: MainLayoutProps) {
+export default function MainLayout({ children, breadcrumb }: MainLayoutProps) {
   return (
     <div className="font-suit">
       <Suspense>
@@ -19,6 +21,7 @@ export default function MainLayout({ children }: MainLayoutProps) {
           <AppSidebar />
           <SidebarInset>
             <AppHeader />
+            <AppBreadcrumbBar>{breadcrumb}</AppBreadcrumbBar>
             <div className="flex w-full min-h-0 flex-1">{children}</div>
           </SidebarInset>
         </SidebarProvider>

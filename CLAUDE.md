@@ -19,6 +19,8 @@ FSD v2.1 기반. 이관 중이며 새 코드는 `_` 레이어에 작성한다.
 - `_entities`: 2곳 이상에서 쓰는 도메인 모델 (ability, poke, type …)
 - `_shared`: 비즈니스 로직 없는 인프라 (ui, lib, api, config)
 - `app/`: Next.js 라우트. `_pages`의 페이지를 연결만 한다
+  - 예외: `app/(app)/@breadcrumb` 슬롯 페이지는 `_shared/ui/breadcrumb`로 직접 조립한다.
+    이름 조회는 본문이 부르는 `'use cache'` 함수를 같은 인자로 부른다 (엔티티면 엔티티, 페이지 전용이면 그 페이지의 `index.server.ts`)
 
 ### import 규칙
 
