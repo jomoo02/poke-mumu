@@ -17,10 +17,8 @@ import { FilterOptionsProvider } from './model/filter';
 import PageView from './ui/page-view';
 import PageViewSkeleton from './ui/page-view-skeleton';
 
-export { default as MoveAllBreadcrumb } from './ui/page-breadcrumb';
-
 export default function MoveAllPage() {
-  // 제목은 h1로 보인다 (breadcrumb는 끔: 레이아웃의 @breadcrumb 슬롯을 그리지 않는다)
+  // 제목은 h1로 보인다 (브레드크럼은 레이아웃의 @breadcrumb 슬롯이 따로 그린다)
   return (
     <PageLayoutContainer>
       <TypeIconPreload />
