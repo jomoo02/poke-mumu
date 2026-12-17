@@ -16,19 +16,13 @@ const DIRECTION_COLOR_CLASS_NAMES = {
 interface NatureStatChangeProps {
   stat: NatureStat | null;
   direction: 'up' | 'down';
-  className?: string;
 }
 
-// 상승·하락 칸 [공격 ⇈] / [방어 ⇊]. 표와 모바일 목록이 함께 쓴다.
-// 무보정이면 '—' (표만. 목록은 두 칸을 합쳐 '무보정'을 따로 보인다)
-export function NatureStatChange({
-  stat,
-  direction,
-  className,
-}: NatureStatChangeProps) {
+// 상승·하락 칸 [공격 ⇈] / [방어 ⇊]. 넓은 표(5열)와 좁은 표(3열)가 함께 쓴다. 무보정이면 '—'
+export function NatureStatChange({ stat, direction }: NatureStatChangeProps) {
   if (!stat) {
     return (
-      <span className={cn('text-muted-foreground', className)}>
+      <span className="text-muted-foreground">
         <span aria-hidden>—</span>
         <span className="sr-only">{DIRECTION_LABELS[direction]} 없음</span>
       </span>
@@ -38,12 +32,7 @@ export function NatureStatChange({
   const Icon = direction === 'up' ? ChevronsUpIcon : ChevronsDownIcon;
 
   return (
-    <span
-      className={cn(
-        'inline-flex items-center gap-0.5 whitespace-nowrap',
-        className,
-      )}
-    >
+    <span className="inline-flex items-center gap-0.5 whitespace-nowrap">
       {NATURE_STAT_LABELS[stat]}
       <span className="sr-only"> {DIRECTION_LABELS[direction]}</span>
       <Icon

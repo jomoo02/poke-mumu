@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { cn } from '@/_shared/lib/cn';
 import {
   defineTable,
   TableBody,
@@ -20,21 +21,21 @@ const NATURE_TABLE_COLUMNS: readonly TableColumn<Nature, never>[] = [
     header: '성격',
     width: 'minmax(6.5rem,1fr)',
     cell: (nature) => nature.ko,
-    cellClassName: 'truncate font-medium',
+    cellClassName: cn('truncate font-medium'),
   },
   {
     id: 'en',
     header: '영어',
     width: 'minmax(5.5rem,1fr)',
     cell: (nature) => nature.en,
-    cellClassName: 'truncate',
+    cellClassName: cn('truncate'),
   },
   {
     id: 'ja',
     header: '일본어',
     width: 'minmax(6.5rem,1fr)',
     cell: (nature) => nature.ja,
-    cellClassName: 'truncate',
+    cellClassName: cn('truncate'),
   },
   {
     id: 'up',
