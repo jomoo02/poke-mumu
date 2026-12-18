@@ -21,6 +21,7 @@ import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 import type { ListAbility } from '../model/ability';
 import { useAbilityResults } from '../model/ability-results';
 import AbilityList from './ability-list';
+import { ABILITY_SEARCH_CLASS_NAME } from './ability-search-layout';
 
 interface PageViewProps {
   abilities: ListAbility[];
@@ -45,15 +46,16 @@ export default function PageView({ abilities }: PageViewProps) {
       <ScrollToTopButton />
       <section
         ref={sectionRef}
-        // 툴바 → 카드 12px · md 이상 24px (기술 목록과 같다)
-        className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
+        // 툴바 → 카드 24px
+        className="flex flex-col w-full scroll-mt-(--header-height) gap-y-6"
       >
-        <ListToolbar>
+        <ListToolbar className="justify-between">
           <ListToolbarSearch
             value={keyword}
             onCommit={setKeyword}
-            placeholder="심록, Overgrow, しんりょく"
-            label="특성 검색 (한글·영문·일본어)"
+            placeholder={'특성 이\u200B름으로 검색'}
+            label="특성 검색"
+            className={ABILITY_SEARCH_CLASS_NAME}
           />
         </ListToolbar>
         {totalCount === 0 ? (

@@ -7,8 +7,6 @@ const makeAbility = (
   id: 0,
   abilityNumber: 0,
   identifier: fields.nameKo,
-  nameEn: '',
-  nameJa: '',
   flavorText: '',
   ...fields,
 });

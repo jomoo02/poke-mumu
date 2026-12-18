@@ -39,10 +39,7 @@ describe('computeAbilityResults', () => {
 
   it('검색 결과도 이름순', () => {
     const result = computeAbilityResults(
-      [
-        ...ABILITIES,
-        makeAbility({ nameKo: '가뭄', nameEn: 'Drought', abilityNumber: 70 }),
-      ],
+      [...ABILITIES, makeAbility({ nameKo: '가뭄', abilityNumber: 70 })],
       conditions({ keyword: '가' }),
     );
 

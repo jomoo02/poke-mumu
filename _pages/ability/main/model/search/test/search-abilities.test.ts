@@ -5,12 +5,7 @@ import { filterAbilitiesByKeyword } from '../search-abilities';
 
 describe('filterAbilitiesByKeyword', () => {
   const abilities = [
-    makeAbility({
-      nameKo: '맹화',
-      nameEn: 'Blaze',
-      nameJa: 'もうか',
-      abilityNumber: 66,
-    }),
+    makeAbility({ nameKo: '맹화', abilityNumber: 66 }),
     makeAbility({ nameKo: '터보블레이즈', abilityNumber: 163 }),
     makeAbility({ nameKo: '가시지않는향기', abilityNumber: 268 }),
   ];
@@ -26,16 +21,9 @@ describe('filterAbilitiesByKeyword', () => {
     ]);
   });
 
-  it('영문 이름으로도 찾는다 (대소문자 무시)', () => {
-    expect(names(filterAbilitiesByKeyword(abilities, 'blaze'))).toEqual([
-      '맹화',
-    ]);
-  });
-
-  it('일본어 이름으로도 찾는다', () => {
-    expect(names(filterAbilitiesByKeyword(abilities, 'もうか'))).toEqual([
-      '맹화',
-    ]);
+  it('영문·일본어로는 찾지 않는다 (목록에 보이지 않는 언어)', () => {
+    expect(filterAbilitiesByKeyword(abilities, 'blaze')).toEqual([]);
+    expect(filterAbilitiesByKeyword(abilities, 'もうか')).toEqual([]);
   });
 
   it('띄어쓰기를 무시한다', () => {

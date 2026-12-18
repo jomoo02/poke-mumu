@@ -2,7 +2,7 @@ import { createClient } from '@/_shared/lib/supabase/client';
 
 import type { ListAbility } from '../model/ability';
 
-// 특성 전체 (목록 카드·검색에 쓰는 값만). 이름순 정렬은 화면에서 한다 (한국어 정렬 규칙이 DB와 다르다)
+// 특성 전체 (목록 카드·검색에 쓰는 값만: 한국어 이름·설명). 이름순 정렬은 화면에서 한다 (한국어 정렬 규칙이 DB와 다르다)
 export const getListAbilities = async (): Promise<ListAbility[]> => {
   'use cache';
 
@@ -14,8 +14,6 @@ export const getListAbilities = async (): Promise<ListAbility[]> => {
       identifier,
       abilityNumber:ability_number,
       nameKo:name_ko,
-      nameEn:name_en,
-      nameJa:name_ja,
       flavorText:flavor_text
     `,
   );
