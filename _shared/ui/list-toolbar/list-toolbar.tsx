@@ -2,8 +2,6 @@ import type { ComponentProps } from 'react';
 
 import { cn } from '@/_shared/lib/cn';
 
-import { COUNT_CLASS_NAME } from './list-toolbar-layout';
-
 /**
  * 목록 페이지 툴바 (컴파운드). Root는 줄바꿈하는 flex 그릇일 뿐이고, 폭은 각 부품이 가진다.
  * 순서는 쓰는 쪽이 정한다: 쓴 순서가 곧 화면·키보드·스크린리더 순서다.
@@ -11,12 +9,13 @@ import { COUNT_CLASS_NAME } from './list-toolbar-layout';
  *   <ListToolbar>
  *     <ListToolbarSearch />                      검색 (md 미만 남는 폭 · md 이상 고정 폭)
  *     <ListToolbarFilters>⚙ <ListToolbarFilterGroups>…</ListToolbarFilterGroups></ListToolbarFilters>
- *     <ListToolbarSummary><ListToolbarCount /><ListToolbarDivider />정렬</ListToolbarSummary>
+ *     <ListToolbarCount />                       결과 수 알림 (보이지 않음)
  *     <ListToolbarChips>칩</ListToolbarChips>   한 줄 전체
+ *     <SortBar>…</SortBar>                       lg 미만 정렬 줄 (sort-menu), 칩 뒤 맨 끝 줄
  *   </ListToolbar>
- *   md 미만  [🔍 검색 ·········][⚙] / [칩] / 기술 94개 ······ 이름순 ⌄
- *   md 이상  [🔍 검색][⚙][타입 ⌄][분류 ⌄ ←스크롤] ···· 기술/94개 | 이름순 ⌄ / [칩]
- * 필터가 없으면 Filters·Chips를 넣지 않는다 ([🔍 검색] ······ 개수 | 정렬).
+ *   md 미만  [🔍 검색 ·········][⚙] / [칩] / 이름 ⌄ ······ [오름차순 | 내림차순]
+ *   md~lg    [🔍 검색][⚙][타입 ⌄][분류 ⌄ ←스크롤] / [칩] / 이름 ⌄ ······ [오름차순 | 내림차순]
+ *   lg 이상  [🔍 검색][⚙][타입 ⌄][분류 ⌄ ←스크롤] / [칩]   (정렬은 표 머리글)
  * 높이: md 미만 검색·⚙ 44px (손가락), md 이상 40px
  */
 function ListToolbar({ className, ...props }: ComponentProps<'div'>) {
@@ -33,7 +32,7 @@ function ListToolbar({ className, ...props }: ComponentProps<'div'>) {
 }
 
 // 필터 줄: ⚙ (고정) + ListToolbarFilterGroups (md 이상, 넘치면 그 자리만 스크롤).
-// md 미만은 ⚙만 보여 검색 옆에 붙고, md 이상은 검색과 개수·정렬 사이 남는 폭을 쓴다
+// md 미만은 ⚙만 보여 검색 옆에 붙고, md 이상은 검색 뒤 남는 폭을 쓴다
 function ListToolbarFilters({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
@@ -47,58 +46,21 @@ function ListToolbarFilters({ className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-// 개수 · 정렬. md 이상은 첫 줄 오른쪽 끝.
-// md 미만은 칩 아래 맨 끝 줄(목록 바로 위 머리말)로 내린다: 화면 구간마다 순서가 달라 DOM 순서로는 못 정해 order로 둔다
-function ListToolbarSummary({ className, ...props }: ComponentProps<'div'>) {
-  return (
-    <div
-      data-slot="list-toolbar-summary"
-      className={cn(
-        'flex min-w-0 items-center justify-between gap-4 md:ml-auto md:shrink-0 md:justify-end',
-        'max-md:order-last max-md:basis-full',
-        className,
-      )}
-      {...props}
-    />
-  );
-}
-
 interface ListToolbarCountProps {
   // 대상 ('기술') · 값 ('902개')
   subject: string;
   value: string;
-  // 스크린리더에만 붙이는 글자 (지금 정렬 이름: 정렬은 개수를 바꾸지 않아 따로 읽히지 않는다)
-  srSuffix?: string;
+  // 뒤에 붙여 읽는 글자 (지금 정렬 이름: 정렬은 개수를 바꾸지 않아 따로 읽히지 않는다)
+  suffix?: string;
 }
 
-// 결과 개수. 바뀌면 스크린리더가 읽는다 (aria-live)
-function ListToolbarCount({ subject, value, srSuffix }: ListToolbarCountProps) {
+// 결과 수 알림: 화면에는 보이지 않고, 바뀌면 스크린리더가 읽는다 (aria-live).
+// 눈에 보이는 개수는 2026-12-18에 없앴다 (docs/decisions/2026-12-18-list-sort-direction.md)
+function ListToolbarCount({ subject, value, suffix }: ListToolbarCountProps) {
   return (
-    <p
-      aria-live="polite"
-      data-slot="list-toolbar-count"
-      className={cn(
-        COUNT_CLASS_NAME,
-        'font-medium text-foreground/70 md:font-normal',
-      )}
-    >
-      <span className="md:block">{subject}</span>{' '}
-      <span className="md:block">{value}</span>
-      {srSuffix !== undefined && (
-        <span className="sr-only">{`, ${srSuffix}`}</span>
-      )}
+    <p aria-live="polite" data-slot="list-toolbar-count" className="sr-only">
+      {`${subject} ${value}${suffix === undefined ? '' : `, ${suffix}`}`}
     </p>
-  );
-}
-
-// 개수와 정렬 사이 세로 구분선 (md 이상)
-function ListToolbarDivider({ className }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      data-slot="list-toolbar-divider"
-      className={cn('h-7 w-px bg-border max-md:hidden', className)}
-    />
   );
 }
 
@@ -114,11 +76,4 @@ function ListToolbarChips({ className, ...props }: ComponentProps<'div'>) {
   );
 }
 
-export {
-  ListToolbar,
-  ListToolbarChips,
-  ListToolbarCount,
-  ListToolbarDivider,
-  ListToolbarFilters,
-  ListToolbarSummary,
-};
+export { ListToolbar, ListToolbarChips, ListToolbarCount, ListToolbarFilters };

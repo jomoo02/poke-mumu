@@ -6,6 +6,8 @@ import {
   getInitialOrder,
   getKeySelectedSort,
   getOrderOptions,
+  fromSortParams,
+  toSortParams,
   getSortLabel,
   getToggledSort,
 } from '../sort-option';
@@ -31,14 +33,14 @@ describe('SORT_OPTIONS', () => {
 });
 
 describe('getSortLabel', () => {
-  it('순서형: 기준 이름을 붙인다 (도감번호는 줄이지 않는다)', () => {
+  it('도감번호: 도감번호순 / 도감번호 반대순, 이름: 이름 오름차순 / 이름 내림차순', () => {
     expect(getSortLabel({ sort: 'dexNumber', order: 'asc' })).toBe(
       '도감번호순',
     );
     expect(getSortLabel({ sort: 'dexNumber', order: 'desc' })).toBe(
       '도감번호 반대순',
     );
-    expect(getSortLabel({ sort: 'name', order: 'desc' })).toBe('이름 반대순');
+    expect(getSortLabel({ sort: 'name', order: 'desc' })).toBe('이름 내림차순');
   });
 
   it('수치형: {기준} 높은 순 / {기준} 낮은 순 (줄이지 않은 이름)', () => {
@@ -95,10 +97,17 @@ describe('getKeySelectedSort', () => {
 });
 
 describe('getOrderOptions', () => {
-  it('순서형: 짧은 이름으로 asc → desc', () => {
+  it('도감번호: 번호순 → 번호 반대순', () => {
     expect(getOrderOptions('dexNumber')).toEqual([
       { order: 'asc', label: '번호순' },
       { order: 'desc', label: '번호 반대순' },
+    ]);
+  });
+
+  it('이름: 오름차순 → 내림차순', () => {
+    expect(getOrderOptions('name')).toEqual([
+      { order: 'asc', label: '오름차순' },
+      { order: 'desc', label: '내림차순' },
     ]);
   });
 
@@ -107,5 +116,45 @@ describe('getOrderOptions', () => {
       { order: 'desc', label: '높은 순' },
       { order: 'asc', label: '낮은 순' },
     ]);
+  });
+});
+
+describe('fromSortParams', () => {
+  it('방향이 없으면 그 기준의 첫 방향', () => {
+    expect(fromSortParams({ sort: 'speed', order: null })).toEqual({
+      sort: 'speed',
+      order: 'desc',
+    });
+    expect(fromSortParams({ sort: 'dexNumber', order: null })).toEqual({
+      sort: 'dexNumber',
+      order: 'asc',
+    });
+  });
+
+  it('방향이 있으면 그대로', () => {
+    expect(fromSortParams({ sort: 'speed', order: 'asc' })).toEqual({
+      sort: 'speed',
+      order: 'asc',
+    });
+  });
+});
+
+describe('toSortParams', () => {
+  it('첫 방향은 쓰지 않는다', () => {
+    expect(toSortParams({ sort: 'speed', order: 'desc' })).toEqual({
+      sort: 'speed',
+      order: null,
+    });
+    expect(toSortParams({ sort: 'name', order: 'asc' })).toEqual({
+      sort: 'name',
+      order: null,
+    });
+  });
+
+  it('반대 방향은 쓴다', () => {
+    expect(toSortParams({ sort: 'dexNumber', order: 'desc' })).toEqual({
+      sort: 'dexNumber',
+      order: 'desc',
+    });
   });
 });

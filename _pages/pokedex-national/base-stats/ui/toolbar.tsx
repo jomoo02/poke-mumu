@@ -19,13 +19,15 @@ import {
   ListToolbar,
   ListToolbarChips,
   ListToolbarCount,
-  ListToolbarDivider,
   ListToolbarFilterGroups,
   ListToolbarFilters,
   ListToolbarSearch,
-  ListToolbarSummary,
 } from '@/_shared/ui/list-toolbar';
-import { SortPanel } from '@/_shared/ui/sort-menu';
+import {
+  SortBar,
+  SortKeySelect,
+  SortOrderToggle,
+} from '@/_shared/ui/sort-menu';
 import { TypeIcon } from '@/_entities/type';
 
 import {
@@ -148,20 +150,12 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           ))}
         </ListToolbarFilterGroups>
       </ListToolbarFilters>
-      <ListToolbarSummary>
-        <ListToolbarCount
-          subject="포켓몬"
-          value={`${count}마리`}
-          srSuffix={sortLabel}
-        />
-        <ListToolbarDivider />
-        <SortPanel
-          {...sort}
-          options={SORT_OPTIONS}
-          getOrderOptions={getOrderOptions}
-          sortLabel={sortLabel}
-        />
-      </ListToolbarSummary>
+      {/* 결과 수·정렬 알림 (화면에 보이지 않음). 개수 표시는 2026-12-18에 없앴다 */}
+      <ListToolbarCount
+        subject="포켓몬"
+        value={`${count}마리`}
+        suffix={sortLabel}
+      />
       <ListToolbarChips hidden={selectedItems.length === 0}>
         <FilterChips focusRootRef={rootRef}>
           <FilterChipList>
@@ -176,6 +170,19 @@ export default function Toolbar({ resultCount, sort }: ToolbarProps) {
           <FilterChipsClear onClear={resetFilters} />
         </FilterChips>
       </ListToolbarChips>
+      {/* lg 미만 정렬 줄: 칩 아래 맨 끝 줄 (화면 순서 = 키보드 순서). lg 이상은 표 머리글로 정렬한다 */}
+      <SortBar>
+        <SortKeySelect
+          value={sort.sortState.sort}
+          options={SORT_OPTIONS}
+          onSelect={sort.onSelectKey}
+        />
+        <SortOrderToggle
+          value={sort.sortState.order}
+          options={getOrderOptions(sort.sortState.sort)}
+          onSelect={sort.onSelectOrder}
+        />
+      </SortBar>
     </ListToolbar>
   );
 }

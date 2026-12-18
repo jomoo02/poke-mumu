@@ -8,6 +8,8 @@ import {
   getToggledSort,
   getKeySelectedSort,
   getOrderOptions,
+  fromSortParams,
+  toSortParams,
 } from '../sort-option';
 
 describe('SORT_OPTIONS', () => {
@@ -17,9 +19,9 @@ describe('SORT_OPTIONS', () => {
 });
 
 describe('getSortLabel', () => {
-  it('순서형: 기준 이름을 붙인다', () => {
-    expect(getSortLabel({ sort: 'name', order: 'asc' })).toBe('이름순');
-    expect(getSortLabel({ sort: 'name', order: 'desc' })).toBe('이름 반대순');
+  it('순서형: 이름 오름차순 / 이름 내림차순', () => {
+    expect(getSortLabel({ sort: 'name', order: 'asc' })).toBe('이름 오름차순');
+    expect(getSortLabel({ sort: 'name', order: 'desc' })).toBe('이름 내림차순');
   });
 
   it('수치형: {기준} 높은 순 / {기준} 낮은 순', () => {
@@ -74,10 +76,10 @@ describe('getKeySelectedSort', () => {
 });
 
 describe('getOrderOptions', () => {
-  it('순서형: 이름순 → 이름 반대순', () => {
+  it('순서형: 오름차순 → 내림차순', () => {
     expect(getOrderOptions('name')).toEqual([
-      { order: 'asc', label: '이름순' },
-      { order: 'desc', label: '이름 반대순' },
+      { order: 'asc', label: '오름차순' },
+      { order: 'desc', label: '내림차순' },
     ]);
   });
 
@@ -86,5 +88,38 @@ describe('getOrderOptions', () => {
       { order: 'desc', label: '높은 순' },
       { order: 'asc', label: '낮은 순' },
     ]);
+  });
+});
+
+describe('fromSortParams', () => {
+  it('방향이 없으면 그 기준의 첫 방향 (?sort=power → 높은 순)', () => {
+    expect(fromSortParams({ sort: 'power', order: null })).toEqual({
+      sort: 'power',
+      order: 'desc',
+    });
+    expect(fromSortParams({ sort: 'name', order: null })).toEqual({
+      sort: 'name',
+      order: 'asc',
+    });
+  });
+
+  it('방향이 있으면 그대로', () => {
+    expect(fromSortParams({ sort: 'power', order: 'asc' })).toEqual({
+      sort: 'power',
+      order: 'asc',
+    });
+  });
+});
+
+describe('toSortParams', () => {
+  it('첫 방향은 쓰지 않고, 반대 방향은 쓴다', () => {
+    expect(toSortParams({ sort: 'power', order: 'desc' })).toEqual({
+      sort: 'power',
+      order: null,
+    });
+    expect(toSortParams({ sort: 'name', order: 'desc' })).toEqual({
+      sort: 'name',
+      order: 'desc',
+    });
   });
 });

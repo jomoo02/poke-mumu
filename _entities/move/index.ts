@@ -27,6 +27,8 @@ export {
   getSortLabel,
   getToggledSort,
   getKeySelectedSort,
+  fromSortParams,
+  toSortParams,
   getOrderOptions,
 } from './model/move-sort';
 export type {

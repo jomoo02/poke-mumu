@@ -14,6 +14,8 @@ export {
   getToggledSort,
   getKeySelectedSort,
   getOrderOptions,
+  fromSortParams,
+  toSortParams,
 } from './sort-option';
 
 export { sortSearchParams } from './sort-search-params';

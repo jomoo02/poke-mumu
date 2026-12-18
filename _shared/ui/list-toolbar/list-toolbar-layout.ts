@@ -7,8 +7,4 @@ const SEARCH_SIZE_CLASS_NAME = cn(
   'h-11 min-w-0 flex-1 md:h-10 md:w-64 md:flex-none lg:w-80',
 );
 
-// 개수: md 미만 한 줄 '기술 902개', md 이상 두 줄 오른쪽 정렬 ('기술' / '902개').
-// md 이상 두 줄(20px × 2)은 검색창 높이 40px과 같아 첫 줄 높이를 늘리지 않는다
-const COUNT_CLASS_NAME = cn('shrink-0 text-sm md:text-right');
-
-export { COUNT_CLASS_NAME, SEARCH_SIZE_CLASS_NAME };
+export { SEARCH_SIZE_CLASS_NAME };

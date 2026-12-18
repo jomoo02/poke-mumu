@@ -5,14 +5,11 @@ import {
 } from '@/_shared/ui/filter';
 import {
   ListToolbar,
-  ListToolbarCountSkeleton,
-  ListToolbarDivider,
   ListToolbarFilterGroups,
   ListToolbarFilters,
   ListToolbarSearchSkeleton,
-  ListToolbarSortSkeleton,
-  ListToolbarSummary,
 } from '@/_shared/ui/list-toolbar';
+import { SortBarSkeleton } from '@/_shared/ui/sort-menu';
 import { MOVE_FILTER_GROUPS, MOVE_FILTER_GROUP_TITLE } from '@/_entities/move';
 
 import { MoveResultViewSkeleton } from './move-result-view';
@@ -27,7 +24,7 @@ export default function PageViewSkeleton() {
       <span role="status" className={cn('sr-only')}>
         기술 목록을 불러오는 중
       </span>
-      {/* 툴바: 검색 + 필터 줄 / 개수 · 정렬 (ListToolbar와 같은 부품으로 조립). 칩 줄은 고른 필터가 있을 때만이라 그리지 않는다 */}
+      {/* 툴바: 검색 + 필터 줄 / lg 미만 정렬 줄 (ListToolbar와 같은 부품으로 조립). 칩 줄은 고른 필터가 있을 때만이라 그리지 않는다 */}
       <ListToolbar aria-hidden>
         <ListToolbarSearchSkeleton />
         <ListToolbarFilters>
@@ -41,11 +38,7 @@ export default function PageViewSkeleton() {
             ))}
           </ListToolbarFilterGroups>
         </ListToolbarFilters>
-        <ListToolbarSummary>
-          <ListToolbarCountSkeleton />
-          <ListToolbarDivider />
-          <ListToolbarSortSkeleton />
-        </ListToolbarSummary>
+        <SortBarSkeleton />
       </ListToolbar>
       <MoveResultViewSkeleton />
     </div>

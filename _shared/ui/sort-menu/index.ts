@@ -1,7 +1,15 @@
-// 목록 페이지의 정렬 버튼 [이름순 ⌄] (md 미만 드로어 · md 이상 메뉴). 고른 줄을 다시 누르면 방향이 바뀐다
-export { default as SortPanel } from './sort-panel';
+// 목록 페이지의 모바일 정렬 줄 (컴파운드, lg 미만). lg 이상은 표 머리글로 정렬한다
+//   <SortBar>
+//     <SortKeySelect value options onSelect />     [⇅ 도감번호]  md 미만 드로어 · md~lg 메뉴
+//     <SortOrderToggle value options onSelect />   [오름차순 | 내림차순]
+//   </SortBar>
+export { SortBar } from './sort-bar';
+export { SortBarSkeleton } from './sort-bar-skeleton';
+export { SortKeySelect } from './sort-key-select';
+export { SortOrderToggle } from './sort-order-toggle';
 export type {
   SortKeyOption,
+  SortKeySelectProps,
   SortOrderOption,
-  SortPanelProps,
+  SortOrderToggleProps,
 } from './sort-props';
