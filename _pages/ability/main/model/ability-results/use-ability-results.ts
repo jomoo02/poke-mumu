@@ -1,10 +1,8 @@
 import { useDeferredValue, useMemo } from 'react';
 
+import { useKeywordParam, usePageParam } from '@/_shared/lib/list-url-state';
+
 import type { ListAbility } from '../ability';
-import { useKeywordParam } from '@/_shared/lib/list-url-state';
-import { useChampionsParam } from '../champions';
-import { useSortParam } from '../sort';
-import { usePageParam } from '@/_shared/lib/list-url-state';
 import {
   computeAbilityResults,
   type AbilityConditions,
@@ -17,14 +15,12 @@ import {
  */
 export function useAbilityResults(abilities: ListAbility[]) {
   const { keyword } = useKeywordParam();
-  const { championsOnly } = useChampionsParam();
-  const { sortState } = useSortParam();
   const { page } = usePageParam();
 
   // 검색어와 함께 page도 바뀌므로(1페이지로) 조건을 한 묶음으로 늦춘다
   const conditions = useMemo<AbilityConditions>(
-    () => ({ keyword, championsOnly, sortState, page }),
-    [keyword, championsOnly, sortState, page],
+    () => ({ keyword, page }),
+    [keyword, page],
   );
 
   const deferred = useDeferredValue(conditions);

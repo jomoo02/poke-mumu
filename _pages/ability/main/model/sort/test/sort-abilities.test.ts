@@ -1,92 +1,32 @@
 import { describe, it, expect } from 'vitest';
 
 import { makeAbility, names } from '../../ability/list-ability.fixture';
-import { sortAbilities, type AbilitySort } from '../sort-abilities';
+import { sortAbilitiesByName } from '../sort-abilities';
 
-const sortNames = (...args: Parameters<typeof sortAbilities>) =>
-  names(sortAbilities(...args));
-
-const asc = (sort: AbilitySort['sort']): AbilitySort => ({
-  sort,
-  order: 'asc',
-});
-const desc = (sort: AbilitySort['sort']): AbilitySort => ({
-  sort,
-  order: 'desc',
-});
-
-describe('sortAbilities', () => {
-  describe('이름', () => {
+describe('sortAbilitiesByName', () => {
+  it('가나다순', () => {
     const abilities = [
       makeAbility({ nameKo: '맹화' }),
       makeAbility({ nameKo: '가속' }),
       makeAbility({ nameKo: '급류' }),
     ];
 
-    it('asc: 가나다순', () => {
-      expect(sortNames(abilities, asc('name'))).toEqual([
-        '가속',
-        '급류',
-        '맹화',
-      ]);
-    });
-
-    it('desc: 가나다 반대순', () => {
-      expect(sortNames(abilities, desc('name'))).toEqual([
-        '맹화',
-        '급류',
-        '가속',
-      ]);
-    });
+    expect(names(sortAbilitiesByName(abilities))).toEqual([
+      '가속',
+      '급류',
+      '맹화',
+    ]);
   });
 
-  describe('등장', () => {
+  it('이름이 같으면 특성 번호순', () => {
     const abilities = [
-      makeAbility({
-        nameKo: '하바네로분출',
-        gen: 9,
-        isChampions: true,
-        abilityNumber: 318,
-      }),
-      makeAbility({ nameKo: '파수견', gen: 9, abilityNumber: 275 }),
-      makeAbility({
-        nameKo: '관통드릴',
-        gen: 9,
-        isChampions: true,
-        abilityNumber: 311,
-      }),
-      makeAbility({ nameKo: '가시지않는향기', gen: 9, abilityNumber: 268 }),
-      makeAbility({ nameKo: '파워스폿', gen: 8, abilityNumber: 249 }),
-      makeAbility({ nameKo: '맹화', gen: 3, abilityNumber: 66 }),
+      makeAbility({ nameKo: '같은이름', identifier: 'b', abilityNumber: 20 }),
+      makeAbility({ nameKo: '같은이름', identifier: 'a', abilityNumber: 10 }),
     ];
 
-    it('asc: 세대 오름차순, 같은 세대는 번호순 (챔피언스 특성은 번호가 뒤라 9세대 끝)', () => {
-      expect(sortNames(abilities, asc('appearance'))).toEqual([
-        '맹화',
-        '파워스폿',
-        '가시지않는향기',
-        '파수견',
-        '관통드릴',
-        '하바네로분출',
-      ]);
-    });
-
-    it('desc: 세대 내림차순, 같은 세대는 번호 반대순', () => {
-      expect(sortNames(abilities, desc('appearance'))).toEqual([
-        '하바네로분출',
-        '관통드릴',
-        '파수견',
-        '가시지않는향기',
-        '파워스폿',
-        '맹화',
-      ]);
-    });
-
-    it('desc는 asc를 정확히 뒤집은 목록이다 (동점 포함)', () => {
-      expect(sortNames(abilities, desc('appearance'))).toEqual(
-        sortNames(abilities, asc('appearance')).reverse(),
-      );
-    });
+    expect(
+      sortAbilitiesByName(abilities).map(({ identifier }) => identifier),
+    ).toEqual(['a', 'b']);
   });
 
   it('원본 배열을 바꾸지 않는다', () => {
@@ -95,7 +35,7 @@ describe('sortAbilities', () => {
       makeAbility({ nameKo: '가속' }),
     ];
 
-    sortAbilities(abilities, asc('name'));
+    sortAbilitiesByName(abilities);
 
     expect(names(abilities)).toEqual(['맹화', '가속']);
   });

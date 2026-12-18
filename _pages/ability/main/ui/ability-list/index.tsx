@@ -5,10 +5,10 @@ interface AbilityListProps {
   abilities: ListAbility[];
 }
 
-// lg 미만: 카드 목록, sm부터 2열 (정렬은 결과 줄의 정렬 버튼)
+// 카드 목록: 1열 → sm 2열 → lg 3열
 export default function AbilityList({ abilities }: AbilityListProps) {
   return (
-    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+    <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
       {abilities.map((ability) => (
         <li key={ability.identifier}>
           <AbilityCard ability={ability} />

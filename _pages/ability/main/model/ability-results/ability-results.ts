@@ -2,16 +2,12 @@ import { paginate } from '@/_shared/lib/pagination';
 
 import { PAGE_SIZE } from '../../config';
 import type { ListAbility } from '../ability';
-import { filterChampionsAbilities } from '../champions';
 import { filterAbilitiesByKeyword } from '../search';
-import { sortAbilities, type AbilitySort } from '../sort';
+import { sortAbilitiesByName } from '../sort';
 
 // 결과를 정하는 조건 (URL 상태를 해석한 값)
 interface AbilityConditions {
   keyword: string;
-  // 챔피언스에서 처음 등장 토글
-  championsOnly: boolean;
-  sortState: AbilitySort;
   page: number;
 }
 
@@ -24,14 +20,13 @@ interface AbilityResults {
   totalCount: number;
 }
 
-// 검색 → 챔피언스에서 처음 등장 → 정렬 → 현재 페이지
+// 검색 → 이름순 → 현재 페이지
 const computeAbilityResults = (
   abilities: ListAbility[],
-  { keyword, championsOnly, sortState, page }: AbilityConditions,
+  { keyword, page }: AbilityConditions,
 ): AbilityResults => {
   const searched = filterAbilitiesByKeyword(abilities, keyword);
-  const filtered = filterChampionsAbilities(searched, championsOnly);
-  const sorted = sortAbilities(filtered, sortState);
+  const sorted = sortAbilitiesByName(searched);
   const {
     items,
     page: shownPage,

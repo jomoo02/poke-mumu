@@ -2,7 +2,6 @@ import { describe, it, expect } from 'vitest';
 
 import { PAGE_SIZE } from '../../../config';
 import { makeAbility, names } from '../../ability/list-ability.fixture';
-import { DEFAULT_SORT } from '../../sort';
 import {
   computeAbilityResults,
   type AbilityConditions,
@@ -12,17 +11,15 @@ const conditions = (
   partial: Partial<AbilityConditions>,
 ): AbilityConditions => ({
   keyword: '',
-  championsOnly: false,
-  sortState: DEFAULT_SORT,
   page: 1,
   ...partial,
 });
 
 const ABILITIES = [
-  makeAbility({ nameKo: '맹화', abilityNumber: 66, gen: 3 }),
-  makeAbility({ nameKo: '악취', abilityNumber: 1, gen: 3 }),
-  makeAbility({ nameKo: '급류', abilityNumber: 67, gen: 3 }),
-  makeAbility({ nameKo: '가속', abilityNumber: 3, gen: 3 }),
+  makeAbility({ nameKo: '맹화', abilityNumber: 66 }),
+  makeAbility({ nameKo: '악취', abilityNumber: 1 }),
+  makeAbility({ nameKo: '급류', abilityNumber: 67 }),
+  makeAbility({ nameKo: '가속', abilityNumber: 3 }),
 ];
 
 describe('computeAbilityResults', () => {
@@ -40,17 +37,17 @@ describe('computeAbilityResults', () => {
     expect(result.totalPages).toBe(1);
   });
 
-  it('검색 뒤 정렬', () => {
+  it('검색 결과도 이름순', () => {
     const result = computeAbilityResults(
-      ABILITIES,
-      conditions({
-        keyword: '류',
-        sortState: { sort: 'name', order: 'desc' },
-      }),
+      [
+        ...ABILITIES,
+        makeAbility({ nameKo: '가뭄', nameEn: 'Drought', abilityNumber: 70 }),
+      ],
+      conditions({ keyword: '가' }),
     );
 
-    expect(names(result.pageAbilities)).toEqual(['급류']);
-    expect(result.totalCount).toBe(1);
+    expect(names(result.pageAbilities)).toEqual(['가뭄', '가속']);
+    expect(result.totalCount).toBe(2);
   });
 
   it('결과가 없으면 0개, 1페이지', () => {
