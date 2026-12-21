@@ -14,7 +14,11 @@ import {
   ListResultEmptyReset,
   ListResultEmptyTitle,
 } from '@/_shared/ui/list-result-empty';
-import { ListToolbar, ListToolbarSearch } from '@/_shared/ui/list-toolbar';
+import {
+  ListToolbar,
+  ListToolbarCount,
+  ListToolbarSearch,
+} from '@/_shared/ui/list-toolbar';
 import { PaginationNav } from '@/_shared/ui/pagination';
 import ScrollToTopButton from '@/_shared/ui/scroll-to-top-button';
 
@@ -27,7 +31,7 @@ interface PageViewProps {
   abilities: ListAbility[];
 }
 
-// 검색 (?search=, 한글·영문·일본어) + 이름순 카드 목록 + 페이지. 정렬·필터 없음
+// 검색 (?search=, 한국어 이름만: 목록에 보이는 언어로만 찾는다) + 이름순 카드 목록 + 페이지. 정렬·필터 없음
 export default function PageView({ abilities }: PageViewProps) {
   const { keyword, setKeyword, clearKeyword } = useKeywordParam();
 
@@ -56,6 +60,11 @@ export default function PageView({ abilities }: PageViewProps) {
             placeholder={'특성 이\u200B름으로 검색'}
             label="특성 검색"
             className={ABILITY_SEARCH_CLASS_NAME}
+          />
+          {/* 결과 수 알림 (화면에 보이지 않음): 검색은 입력 즉시 반영되어 포커스가 검색창에 남으므로, 바뀐 결과 수를 읽어 준다 */}
+          <ListToolbarCount
+            subject="특성"
+            value={`${totalCount.toLocaleString('ko-KR')}개`}
           />
         </ListToolbar>
         {totalCount === 0 ? (
