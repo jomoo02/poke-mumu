@@ -13,6 +13,7 @@ import {
 
 import NavMain from './nav-main';
 import ThemeToggle from './theme-toggle';
+import NavHome from './nav-home';
 
 export default function AppSidebar() {
   return (
@@ -31,6 +32,7 @@ export default function AppSidebar() {
       </SidebarHeader>
       <Suspense>
         <SidebarContent>
+          <NavHome />
           <NavMain />
         </SidebarContent>
       </Suspense>
