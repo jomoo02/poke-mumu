@@ -1,3 +1,6 @@
+import { HouseIcon, PillIcon } from 'lucide-react';
+import Link from 'next/link';
+
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -6,10 +9,8 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/_shared/ui/breadcrumb';
-import { HouseIcon } from 'lucide-react';
-import Link from 'next/link';
 
-// 특성 허브: [특성]
+// 특성 허브: [홈 › 특성]. 섹션 아이콘은 사이드바와 같다
 export default function Page() {
   return (
     <Breadcrumb>
@@ -24,7 +25,10 @@ export default function Page() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage>특성</BreadcrumbPage>
+          <BreadcrumbPage className="flex items-center gap-x-2.5">
+            <PillIcon className="size-4" />
+            특성
+          </BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

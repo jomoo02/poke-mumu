@@ -1,46 +1,27 @@
-import { Suspense } from 'react';
+import Link from 'next/link';
 
 import {
   PageLayoutContainer,
-  PageLayoutHeader,
   PageLayoutHeaderTitle,
   PageLayoutSection,
 } from '@/_shared/ui/page-layout';
 
-import { getListAbilities } from './api/ability';
-import { PAGE_TITLE } from './config';
-import PageView from './ui/page-view';
-import PageViewSkeleton from './ui/page-view-skeleton';
-
+// 특성 섹션 허브 (/ability). 하위 페이지로 연결만 한다. 조회가 없어 에러 경계를 두지 않는다
+// 지금은 모양 없이 링크만 둔다 (배틀 밖 효과 페이지 레이아웃을 정한 뒤 다듬는다)
 export default function AbilityMainPage() {
   return (
     <PageLayoutContainer>
-      <PageLayoutHeader>
-        <PageLayoutHeaderTitle>{PAGE_TITLE}</PageLayoutHeaderTitle>
-      </PageLayoutHeader>
-      <Suspense
-        fallback={
-          <PageLayoutSection className="mt-0">
-            <PageViewSkeleton />
-          </PageLayoutSection>
-        }
-      >
-        <AbilityMainContent />
-      </Suspense>
+      <PageLayoutHeaderTitle>특성</PageLayoutHeaderTitle>
+      <PageLayoutSection className="mt-0">
+        <ul>
+          <li>
+            <Link href="/ability/all">모든 특성</Link>
+          </li>
+          <li>
+            <Link href="/ability/field">배틀 밖에서 효과가 있는 특성</Link>
+          </li>
+        </ul>
+      </PageLayoutSection>
     </PageLayoutContainer>
-  );
-}
-
-async function AbilityMainContent() {
-  const abilities = await getListAbilities();
-
-  return (
-    <PageLayoutSection className="mt-0">
-      {/* PageView는 URL(검색·페이지)을 읽으므로 링크마다 다르다 → shared App Shell에 못 들어간다.
-          경계를 여기 두어 캐시된 목록(abilities)은 shell에 담기고, URL을 읽는 화면만 이 경계 뒤로 미룬다 */}
-      <Suspense fallback={<PageViewSkeleton />}>
-        <PageView abilities={abilities} />
-      </Suspense>
-    </PageLayoutSection>
   );
 }
