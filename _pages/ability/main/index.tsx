@@ -26,7 +26,9 @@ export default function AbilityMainPage() {
               <Link href="/ability/all">모든 특성</Link>
             </li>
             <li>
-              <Link href="/ability/outside-battle">배틀 밖 효과</Link>
+              <Link href="/ability/outside-battle">
+                배틀 밖에서 효과가 있는 특성
+              </Link>
             </li>
           </ul>
         </section>

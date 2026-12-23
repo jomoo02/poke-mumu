@@ -37,14 +37,16 @@ const COLUMNS: readonly TableColumn<OutsideBattleAbility, never>[] = [
     header: '효과',
     width: 'minmax(0,3fr)',
     cell: (ability) => (
-      <p className="leading-snug text-pretty break-keep">{ability.effect}</p>
+      <p className="py-0.5 leading-snug text-pretty break-keep">
+        {ability.effect}
+      </p>
     ),
     headClassName: CELL_CLASS_NAME,
     cellClassName: CELL_CLASS_NAME,
   },
 ];
 
-// 3rem: 좁은 화면에서 효과가 두 줄이 되어도 들어가는 높이
+// 3rem: 좁은 화면에서 효과가 두 줄이 되어도 들어가는 높이. 세 줄(320px의 눈숨기)이면 줄이 늘어난다 (아래 h-auto)
 const { Table, TableHeader, TableRows } = defineTable(COLUMNS, {
   rowHeight: '3rem',
 });
@@ -59,7 +61,12 @@ export function OutsideBattleTable({
   abilities: readonly OutsideBattleAbility[];
 }) {
   return (
-    <Table className="-mx-3 w-auto [&_[data-slot=table-header]]:static">
+    <Table
+      className={cn(
+        '-mx-3 w-auto [&_[data-slot=table-header]]:static',
+        '[&_[data-slot=table-row]]:h-auto [&_[data-slot=table-row]]:min-h-(--table-row-height)',
+      )}
+    >
       <TableHeader />
       <TableBody>
         <TableRows rows={abilities} getRowKey={getRowKey} />

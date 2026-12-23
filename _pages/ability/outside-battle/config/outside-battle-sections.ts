@@ -1,5 +1,5 @@
-// 배틀 밖 효과 (/ability/outside-battle)의 묶음. 나중에 DB로 옮긴다.
-// 버전별 차이 같은 자세한 내용은 아직 정하지 않았다 (이 페이지 / 특성 상세 중 어디에 둘지)
+// 배틀 밖에서 효과가 있는 특성 (/ability/outside-battle)의 묶음. 나중에 DB로 옮긴다.
+// 효과는 대략적으로, 그 줄만 읽어도 통하게 적는다. 수치(2배·50% 등)와 게임별 차이는 넣지 않는다
 // 근거: docs/research/ability-field-effects.md
 
 interface OutsideBattleAbility {
@@ -13,8 +13,6 @@ interface OutsideBattleSection {
   // 목차 앵커
   id: string;
   title: string;
-  // 표에서 반복되는 말. 반복이 없는 묶음은 두지 않는다
-  description?: string;
   // 같은 효과끼리 붙여 둔다
   abilities: readonly OutsideBattleAbility[];
 }
@@ -23,68 +21,21 @@ const OUTSIDE_BATTLE_SECTIONS: readonly OutsideBattleSection[] = [
   {
     id: 'egg',
     title: '알 부화',
-    description: '알이 부화할 때까지 필요한 걸음 수가 줄어든다.',
     abilities: [
-      { identifier: 'flame-body', name: '불꽃몸', effect: '절반' },
-      { identifier: 'magma-armor', name: '마그마의무장', effect: '절반' },
-      { identifier: 'steam-engine', name: '증기기관', effect: '절반' },
-    ],
-  },
-  {
-    id: 'encounter-rate',
-    title: '출현율',
-    description: '야생 포켓몬이 나타날 확률이 달라진다.',
-    abilities: [
-      { identifier: 'illuminate', name: '발광', effect: '2배' },
-      { identifier: 'arena-trap', name: '개미지옥', effect: '2배' },
-      { identifier: 'no-guard', name: '노가드', effect: '2배' },
-      { identifier: 'stench', name: '악취', effect: '절반' },
-      { identifier: 'white-smoke', name: '하얀연기', effect: '절반' },
-      { identifier: 'quick-feet', name: '속보', effect: '절반' },
-      { identifier: 'infiltrator', name: '틈새포착', effect: '절반' },
       {
-        identifier: 'sand-veil',
-        name: '모래숨기',
-        effect: '모래바람에서 절반',
+        identifier: 'flame-body',
+        name: '불꽃몸',
+        effect: '알의 부화 걸음 수 감소',
       },
       {
-        identifier: 'snow-cloak',
-        name: '눈숨기',
-        effect: '싸라기눈에서 절반',
+        identifier: 'magma-armor',
+        name: '마그마의무장',
+        effect: '알의 부화 걸음 수 감소',
       },
       {
-        identifier: 'intimidate',
-        name: '위협',
-        effect: '선두보다 5레벨 이상 낮으면 절반',
-      },
-      {
-        identifier: 'keen-eye',
-        name: '날카로운눈',
-        effect: '선두보다 5레벨 이상 낮으면 절반',
-      },
-      { identifier: 'sticky-hold', name: '점착', effect: '낚시할 때 증가' },
-      { identifier: 'suction-cups', name: '흡반', effect: '낚시할 때 증가' },
-    ],
-  },
-  {
-    id: 'wild-pokemon',
-    title: '나오는 포켓몬',
-    description: '50% 확률로 다음에 맞는 야생 포켓몬이 나타난다.',
-    abilities: [
-      { identifier: 'hustle', name: '의욕', effect: '최고 레벨' },
-      { identifier: 'vital-spirit', name: '의기양양', effect: '최고 레벨' },
-      { identifier: 'pressure', name: '프레셔', effect: '최고 레벨' },
-      { identifier: 'magnet-pull', name: '자력', effect: '강철 타입' },
-      { identifier: 'static', name: '정전기', effect: '전기 타입' },
-      { identifier: 'lightning-rod', name: '피뢰침', effect: '전기 타입' },
-      { identifier: 'storm-drain', name: '마중물', effect: '물 타입' },
-      { identifier: 'flash-fire', name: '타오르는불꽃', effect: '불꽃 타입' },
-      { identifier: 'harvest', name: '수확', effect: '풀 타입' },
-      { identifier: 'synchronize', name: '싱크로', effect: '선두와 같은 성격' },
-      {
-        identifier: 'cute-charm',
-        name: '헤롱헤롱바디',
-        effect: '선두와 반대 성별 (67%)',
+        identifier: 'steam-engine',
+        name: '증기기관',
+        effect: '알의 부화 걸음 수 감소',
       },
     ],
   },
@@ -92,21 +43,163 @@ const OUTSIDE_BATTLE_SECTIONS: readonly OutsideBattleSection[] = [
     id: 'item',
     title: '도구',
     abilities: [
-      { identifier: 'pickup', name: '픽업', effect: '배틀 후 여러 도구 획득' },
+      {
+        identifier: 'pickup',
+        name: '픽업',
+        effect: '배틀 후 일정 확률로 도구를 주움',
+      },
       {
         identifier: 'honey-gather',
         name: '꿀모으기',
-        effect: '배틀 후 달콤한꿀 획득',
+        effect: '배틀 후 일정 확률로 달콤한꿀을 주움',
       },
       {
         identifier: 'compound-eyes',
         name: '복안',
-        effect: '도구를 지닌 야생 포켓몬 출현 증가',
+        effect: '야생 포켓몬이 도구를 지니고 있을 확률 증가',
       },
       {
         identifier: 'super-luck',
         name: '대운',
-        effect: '도구를 지닌 야생 포켓몬 출현 증가',
+        effect: '야생 포켓몬이 도구를 지니고 있을 확률 증가',
+      },
+    ],
+  },
+  {
+    id: 'fishing',
+    title: '낚시',
+    abilities: [
+      {
+        identifier: 'sticky-hold',
+        name: '점착',
+        effect: '낚시를 했을 때 낚싯대를 무는 확률 증가',
+      },
+      {
+        identifier: 'suction-cups',
+        name: '흡반',
+        effect: '낚시를 했을 때 낚싯대를 무는 확률 증가',
+      },
+    ],
+  },
+  {
+    id: 'encounter-rate',
+    title: '야생 포켓몬과 만날 확률',
+    abilities: [
+      {
+        identifier: 'illuminate',
+        name: '발광',
+        effect: '야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'arena-trap',
+        name: '개미지옥',
+        effect: '야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'no-guard',
+        name: '노가드',
+        effect: '야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'stench',
+        name: '악취',
+        effect: '야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'white-smoke',
+        name: '하얀연기',
+        effect: '야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'quick-feet',
+        name: '속보',
+        effect: '야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'infiltrator',
+        name: '틈새포착',
+        effect: '야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'sand-veil',
+        name: '모래숨기',
+        effect: '모래바람이 불고 있는 장소에서 야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'snow-cloak',
+        name: '눈숨기',
+        effect: '싸라기눈이 내리고 있는 장소에서 야생 포켓몬과 만날 확률 감소',
+      },
+    ],
+  },
+  {
+    id: 'wild-pokemon',
+    title: '특정 야생 포켓몬과 만날 확률',
+    abilities: [
+      {
+        identifier: 'hustle',
+        name: '의욕',
+        effect: '레벨이 높은 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'vital-spirit',
+        name: '의기양양',
+        effect: '레벨이 높은 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'pressure',
+        name: '프레셔',
+        effect: '레벨이 높은 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'intimidate',
+        name: '위협',
+        effect: '레벨이 낮은 야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'keen-eye',
+        name: '날카로운눈',
+        effect: '레벨이 낮은 야생 포켓몬과 만날 확률 감소',
+      },
+      {
+        identifier: 'magnet-pull',
+        name: '자력',
+        effect: '강철 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'static',
+        name: '정전기',
+        effect: '전기 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'lightning-rod',
+        name: '피뢰침',
+        effect: '전기 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'storm-drain',
+        name: '마중물',
+        effect: '물 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'flash-fire',
+        name: '타오르는불꽃',
+        effect: '불꽃 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'harvest',
+        name: '수확',
+        effect: '풀 타입 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'synchronize',
+        name: '싱크로',
+        effect: '성격이 같은 야생 포켓몬과 만날 확률 증가',
+      },
+      {
+        identifier: 'cute-charm',
+        name: '헤롱헤롱바디',
+        effect: '성별이 반대인 야생 포켓몬과 만날 확률 증가',
       },
     ],
   },

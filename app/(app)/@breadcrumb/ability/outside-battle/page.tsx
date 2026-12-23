@@ -10,7 +10,7 @@ import {
   BreadcrumbSeparator,
 } from '@/_shared/ui/breadcrumb';
 
-// 배틀 밖 효과: [홈 › 특성 › 배틀 밖 효과]. 섹션 아이콘은 사이드바와 같다
+// 배틀 밖에서 효과가 있는 특성: [홈 › 특성 › 배틀 밖에서 효과가 있는 특성]. 섹션 아이콘은 사이드바와 같다
 export default function Page() {
   return (
     <Breadcrumb className="min-w-0">
@@ -36,7 +36,7 @@ export default function Page() {
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem className="min-w-0">
-          <BreadcrumbPage>배틀 밖 효과</BreadcrumbPage>
+          <BreadcrumbPage>배틀 밖에서 효과가 있는 특성</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>
