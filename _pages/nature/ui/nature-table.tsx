@@ -1,89 +1,61 @@
-import type { ReactNode } from 'react';
-
 import { cn } from '@/_shared/lib/cn';
 import {
-  defineTable,
+  type DataTableColumn,
+  renderCell,
+  renderHeader,
+  Table,
   TableBody,
-  type TableColumn,
-} from '@/_shared/ui/data-table';
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/_shared/ui/data-table-v2';
 
 import type { Nature } from '../config/nature';
 
-import { NatureStatChange } from './nature-stat-change';
+// 첫 칸의 왼쪽과 마지막 칸의 오른쪽은 여백이 없어 글자가 구분선 양 끝에 맞는다 (왼쪽은 페이지 제목과 같은 위치).
+const CELL_PADDING_CLASS_NAME = cn('px-3 first:pl-0 last:pr-0');
 
-/**
- * 성격 표의 열 (배열 순서 = 화면 순서): 성격 · 영어 · 일본어 · 상승 · 하락. 정렬 없음.
- * 모듈 상수로 둔다: TableRow의 memo가 같은 참조일 때만 다시 그리지 않으므로
- */
-const NATURE_TABLE_COLUMNS: readonly TableColumn<Nature, never>[] = [
-  {
-    id: 'name',
-    header: '성격',
-    width: 'minmax(6.5rem,1fr)',
-    cell: (nature) => nature.ko,
-    cellClassName: cn('truncate font-medium'),
-  },
-  {
-    id: 'en',
-    header: '영어',
-    width: 'minmax(5.5rem,1fr)',
-    cell: (nature) => nature.en,
-    cellClassName: cn('truncate'),
-  },
-  {
-    id: 'ja',
-    header: '일본어',
-    width: 'minmax(6.5rem,1fr)',
-    cell: (nature) => nature.ja,
-    cellClassName: cn('truncate'),
-  },
-  {
-    id: 'up',
-    header: '상승',
-    width: 'minmax(6.5rem,1fr)',
-    cell: (nature) => <NatureStatChange stat={nature.up} direction="up" />,
-  },
-  {
-    id: 'down',
-    header: '하락',
-    width: 'minmax(6.5rem,1fr)',
-    cell: (nature) => <NatureStatChange stat={nature.down} direction="down" />,
-  },
-];
-
-// 한 줄짜리 칸만 있어 기본(72px)보다 낮게
-const {
-  Table: NatureTableFrame,
-  TableHeader: NatureTableHeader,
-  TableRows: NatureTableRows,
-  TableEmpty: NatureTableEmpty,
-} = defineTable(NATURE_TABLE_COLUMNS, { rowHeight: '3.5rem' });
+// 줄에 링크가 없으므로 누를 수 있어 보이는 hover 배경을 뺀다
+const BODY_ROW_CLASS_NAME = cn(
+  '[@media(hover:hover)]:in-data-[slot=table-body]:hover:bg-background',
+);
 
 interface NatureTableProps {
+  // 5열(NATURE_COLUMNS) 또는 3열(NATURE_COMPACT_COLUMNS)
+  columns: readonly DataTableColumn<Nature>[];
   // 검색으로 거른 성격 (config 순서 그대로: 상승 능력치 순, 무보정은 맨 뒤)
   natures: readonly Nature[];
-  // 결과가 없을 때 본문 자리에 보일 안내 (머리글은 남는다)
-  empty: ReactNode;
   className?: string;
 }
 
-// 성격 표 (정렬 없음)
-export function NatureTable({ natures, empty, className }: NatureTableProps) {
+// 성격 표: 정렬 없음. 머리글은 고정하지 않는다 (static)
+export function NatureTable({ columns, natures, className }: NatureTableProps) {
   return (
-    <div className={className}>
-      <NatureTableFrame>
-        <NatureTableHeader />
-        <TableBody>
-          {natures.length === 0 ? (
-            <NatureTableEmpty>{empty}</NatureTableEmpty>
-          ) : (
-            <NatureTableRows
-              rows={natures}
-              getRowKey={(nature) => nature.identifier}
-            />
-          )}
-        </TableBody>
-      </NatureTableFrame>
-    </div>
+    <Table columns={columns} className={className}>
+      <TableHeader className="static">
+        <TableRow className="in-data-[slot=table-header]:h-9">
+          {columns.map((column) => (
+            <TableHead
+              key={column.id}
+              className={cn(CELL_PADDING_CLASS_NAME, 'text-foreground/70')}
+            >
+              {renderHeader(column)}
+            </TableHead>
+          ))}
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {natures.map((nature) => (
+          <TableRow key={nature.identifier} className={BODY_ROW_CLASS_NAME}>
+            {columns.map((column) => (
+              <TableCell key={column.id} className={CELL_PADDING_CLASS_NAME}>
+                {renderCell(column, nature)}
+              </TableCell>
+            ))}
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
   );
 }

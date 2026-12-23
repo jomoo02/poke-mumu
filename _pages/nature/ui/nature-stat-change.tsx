@@ -18,7 +18,7 @@ interface NatureStatChangeProps {
   direction: 'up' | 'down';
 }
 
-// 상승·하락 칸 [공격 ⇈] / [방어 ⇊]. 넓은 표(5열)와 좁은 표(3열)가 함께 쓴다. 무보정이면 '—'
+// 상승·하락 칸 [공격 ⇈] / [방어 ⇊]. 무보정이면 '—'
 export function NatureStatChange({ stat, direction }: NatureStatChangeProps) {
   if (!stat) {
     return (
