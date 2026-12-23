@@ -11,7 +11,7 @@ function PageLayoutContainer({
         'mx-auto w-full min-h-svh flex flex-col gap-6',
         // 좌우 여백은 화면 폭의 4.375% (375에서 16px, 1280에서 56px), 본문 최대 폭 1440px(90rem) + 좌우 여백
         // 'pt-8 lg:pt-10 px-[4.375vw] max-w-[calc(90rem+4.375vw*2)]',
-        'max-w-368 xl:w-[calc(100%-48px)] px-4 sm:px-6 xl:px-7 pt-5.5',
+        'max-w-368 xl:w-[calc(100%-48px)] px-4 sm:px-6 pt-6',
         'pb-20',
         className,
       )}
@@ -85,10 +85,7 @@ function PageLayoutSectionTitle({
   return (
     <h2
       data-slot="page-layout-section"
-      className={cn(
-        'text-xl font-semibold tracking-wide break-keep',
-        className,
-      )}
+      className={cn('text-xl font-bold tracking-wide break-keep', className)}
       {...props}
     />
   );

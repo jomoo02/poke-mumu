@@ -52,12 +52,12 @@ function Toc({ items, title = '목차', className, ...props }: TocProps) {
       data-slot="toc"
       className={cn(
         'sticky top-[calc(var(--header-height))]',
-        'max-h-[calc(100svh-var(--header-height)-3rem)] overflow-y-auto flex flex-col gap-2 p-5',
+        'max-h-[calc(100svh-var(--header-height)-3rem)] overflow-y-auto flex flex-col gap-2 p-4',
         className,
       )}
       {...props}
     >
-      <p className="text-sm font-medium px-3 h-6">{title}</p>
+      <p className="text-sm font-medium h-6 px-0.5">{title}</p>
       <ul className="flex flex-col text-sm">
         {items.map((item) => {
           const isActive = item.id === activeId;
@@ -69,12 +69,11 @@ function Toc({ items, title = '목차', className, ...props }: TocProps) {
                 aria-current={isActive ? 'location' : undefined}
                 onClick={(event) => handleClick(event, item.id)}
                 className={cn(
-                  '-ml-px block border-transparent py-1.5 px-3 break-keep',
+                  'px-0.5 block border-transparent py-1.5 break-keep',
                   'text-foreground/70 transition-colors outline-none',
-
                   'focus-visible:ring-2 rounded-sm focus-visible:ring-inset focus-visible:ring-ring/50',
                   '[@media(hover:hover)]:hover:text-foreground',
-                  item.depth === 2 && 'pl-6',
+                  item.depth === 2 && 'pl-4',
                   isActive && 'border-foreground font-medium text-foreground',
                 )}
               >

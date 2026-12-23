@@ -18,14 +18,14 @@ export default function Page() {
         <BreadcrumbItem className="shrink-0">
           <BreadcrumbLink
             render={<Link href="/" />}
-            className="flex items-center gap-x-2.5"
+            className="flex items-center gap-x-1.5"
           >
             <HouseIcon className="size-4" />홈
           </BreadcrumbLink>
         </BreadcrumbItem>
         <BreadcrumbSeparator />
         <BreadcrumbItem>
-          <BreadcrumbPage className="flex items-center gap-x-2.5">
+          <BreadcrumbPage className="flex items-center gap-x-1.5">
             <PillIcon className="size-4" />
             특성
           </BreadcrumbPage>
