@@ -14,17 +14,17 @@ const TOC_ITEMS = OUTSIDE_BATTLE_SECTIONS.map(({ id, title }) => ({
   label: title,
 }));
 
-// 배틀 밖에서 효과가 있는 특성 (/ability/outside-battle): 묶음마다 제목 + 짧은 표(최대 672px), 오른쪽 칸에 목차(14rem).
+// 배틀 밖에서 효과가 있는 특성 (/ability/outside-battle): 묶음마다 제목 + 짧은 표(최대 768px), 오른쪽 칸에 목차(14rem).
 // 다른 페이지와 같은 PageLayoutContainer 안을 본문 | 목차 두 칸으로 나눈다: 시작 위치가 같고 서로 겹치지 않는다.
-// 칸 사이 12px(gap-x-3)은 표의 호버 배경이 옆으로 나오는 폭(-mx-3)이다.
-// 컨테이너 안쪽 폭이 908px(본문 672 + 간격 12 + 목차 224) 미만이면 목차를 숨기고 한 칸으로 둔다
+// 칸 사이 24px(gap-x-6)은 표의 호버 배경이 옆으로 나오는 폭(-mx-3, 12px)보다 넓어야 한다.
+// 컨테이너 안쪽 폭이 908px 미만이면 목차를 숨기고 한 칸으로 둔다
 // 레이아웃 규칙: docs/decisions/2026-12-23-narrow-content-layout.md
 // 조회가 없는 고정 데이터라 에러 경계를 두지 않는다
 export default function AbilityOutsideBattlePage() {
   return (
     <PageLayoutContainer className="@container">
-      <div className="grid grid-cols-1 gap-x-3 @min-[908px]:grid-cols-[minmax(0,1fr)_14rem]">
-        <div className="flex w-full min-w-0 max-w-2xl flex-col gap-y-10">
+      <div className="grid grid-cols-1 gap-x-6 @min-[908px]:grid-cols-[minmax(0,1fr)_14rem]">
+        <div className="flex w-full min-w-0 max-w-3xl flex-col gap-y-10">
           <PageLayoutHeader>
             <PageLayoutHeaderTitle>
               배틀 밖에서 효과가 있는 특성
@@ -36,7 +36,7 @@ export default function AbilityOutsideBattlePage() {
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
-                className="flex flex-col gap-y-2"
+                className="flex flex-col gap-y-4"
               >
                 <PageLayoutSectionTitle id={`${section.id}-title`}>
                   {section.title}
