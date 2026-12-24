@@ -10,7 +10,7 @@ import {
   TableRow,
 } from '@/_shared/ui/data-table-v2';
 
-import type { OutsideBattleAbility } from '../config/outside-battle-sections';
+import type { OutsideBattleAbility } from '../model/outside-battle-ability';
 import { OUTSIDE_BATTLE_COLUMNS } from './outside-battle-columns';
 
 interface OutsideBattleTableProps {

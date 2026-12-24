@@ -2,7 +2,7 @@ import { cn } from '@/_shared/lib/cn';
 import { createColumnHelper } from '@/_shared/ui/data-table-v2';
 import { IntentPrefetchLink } from '@/_shared/ui/intent-prefetch-link';
 
-import type { OutsideBattleAbility } from '../config/outside-battle-sections';
+import type { OutsideBattleAbility } from '../model/outside-battle-ability';
 
 const columnHelper = createColumnHelper<OutsideBattleAbility>();
 
