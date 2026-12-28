@@ -1,11 +1,3 @@
-import {
-  PageLayoutContainer,
-  PageLayoutHeader,
-  PageLayoutHeaderDescription,
-  PageLayoutHeaderTitle,
-  PageLayoutSection,
-} from '@/_shared/ui/page-layout';
-
 import NatureDesktopView from './ui/nature-desktop-view';
 import NatureMobileView from './ui/nature-mobile-view';
 
@@ -15,17 +7,16 @@ export default function NaturePage() {
     '포켓몬 능력치에 영향을 미치는 요소로, 총 25가지의 성격 (상승 1.1배, 하락 0.9배)';
 
   return (
-    <PageLayoutContainer>
-      <PageLayoutHeader>
-        <PageLayoutHeaderTitle>성격</PageLayoutHeaderTitle>
-        <PageLayoutHeaderDescription>
+    <div className="page-container">
+      <header className="flex flex-col gap-3">
+        <h1 className="page-title">성격</h1>
+        <p className="max-w-[95%] break-keep text-foreground/70 sm:text-balance md:max-w-[85%]">
           {description1}
-        </PageLayoutHeaderDescription>
-      </PageLayoutHeader>
-      <PageLayoutSection className="mt-0 md:mt-4">
-        <NatureDesktopView className="max-md:hidden" />
-        <NatureMobileView className="md:hidden" />
-      </PageLayoutSection>
-    </PageLayoutContainer>
+        </p>
+      </header>
+      {/* 데스크탑은 섹션 제목(h2)이 먼저 와서 16px 더 벌린다. 모바일은 바로 탭이라 그대로 둔다 */}
+      <NatureDesktopView className="mt-4 max-md:hidden" />
+      <NatureMobileView className="md:hidden" />
+    </div>
   );
 }

@@ -313,3 +313,25 @@ html {
   font-size: var(--font-size-md);
   line-height: var(--line-height-md);
 }
+
+/* 여러 페이지가 함께 쓰는 클래스만 둔다 (CLAUDE.md "페이지 레이아웃")
+   특성·성격에 적용했다. 다른 섹션이 쓰는 _shared/ui/page-layout과 값을 같게 유지한다 */
+:root {
+  /* 페이지 위 여백. 목차(_pages/ability/outside-battle)의 sticky 위치도 이 값을 쓴다 */
+  --page-padding-top: 1.5rem;
+}
+
+/* 페이지 맨 바깥: 최대 폭, 바깥 여백, 페이지 제목 아래 간격(gap-6) */
+@utility page-container {
+  @apply mx-auto flex min-h-svh w-full max-w-368 flex-col gap-6 px-5 pt-(--page-padding-top) pb-20 sm:px-6 xl:w-[calc(100%-48px)];
+}
+
+/* 페이지 제목 (h1) */
+@utility page-title {
+  @apply text-2xl font-bold tracking-tight text-balance break-keep whitespace-pre-line;
+}
+
+/* 섹션 제목 (h2) */
+@utility section-title {
+  @apply text-xl font-bold tracking-wide break-keep;
+}

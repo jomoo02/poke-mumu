@@ -1,5 +1,4 @@
 import { cn } from '@/_shared/lib/cn';
-import { PageLayoutSectionTitle } from '@/_shared/ui/page-layout';
 
 import NatureNameTable from './nature-name-table';
 import NatureStatGrid from './nature-stat-grid';
@@ -15,20 +14,20 @@ export default function NatureDesktopView({
     <div className={cn('flex w-full flex-col gap-y-12', className)}>
       <section
         aria-labelledby="nature-stat-title"
-        className="flex max-w-3xl flex-col gap-y-4"
+        className="flex max-w-3xl flex-col gap-y-6"
       >
-        <PageLayoutSectionTitle id="nature-stat-title">
+        <h2 className="section-title" id="nature-stat-title">
           능력치 보정
-        </PageLayoutSectionTitle>
+        </h2>
         <NatureStatGrid />
       </section>
       <section
         aria-labelledby="nature-name-title"
-        className="flex max-w-xl flex-col gap-y-4"
+        className="flex max-w-xl flex-col gap-y-6"
       >
-        <PageLayoutSectionTitle id="nature-name-title">
+        <h2 className="section-title" id="nature-name-title">
           언어별 이름
-        </PageLayoutSectionTitle>
+        </h2>
         <NatureNameTable />
       </section>
     </div>

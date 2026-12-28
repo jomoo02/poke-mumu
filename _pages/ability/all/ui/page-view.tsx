@@ -50,8 +50,7 @@ export default function PageView({ abilities }: PageViewProps) {
       <ScrollToTopButton />
       <section
         ref={sectionRef}
-        // 툴바 → 카드 24px
-        className="flex flex-col w-full scroll-mt-(--header-height) gap-y-6"
+        className="flex flex-col w-full scroll-mt-(--header-height) gap-6"
       >
         <ListToolbar className="justify-between">
           <ListToolbarSearch

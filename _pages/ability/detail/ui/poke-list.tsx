@@ -12,7 +12,7 @@ interface PokeListProps {
 
 export default function PokeList({ id, title, pokes, name }: PokeListProps) {
   return (
-    <div id={id} className="flex flex-col gap-4 mt-3">
+    <div id={id} className="flex flex-col gap-4">
       <h3 className="text-lg font-bold">
         {title} ({pokes.length})
       </h3>

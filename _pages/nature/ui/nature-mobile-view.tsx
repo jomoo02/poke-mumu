@@ -19,7 +19,7 @@ export default function NatureMobileView({
   className?: string;
 }) {
   return (
-    <Tabs defaultValue="stat" className={cn('gap-4', className)}>
+    <Tabs defaultValue="stat" className={cn('gap-6', className)}>
       <TabsList className="w-full group-data-horizontal/tabs:h-11">
         <TabsTrigger value="stat" className={TRIGGER_CLASS_NAME}>
           능력치 보정
