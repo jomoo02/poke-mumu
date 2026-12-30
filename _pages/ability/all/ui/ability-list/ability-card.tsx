@@ -15,8 +15,8 @@ function AbilityCard({ ability }: AbilityCardProps) {
     <IntentPrefetchLink
       href={getAbilityHref(ability)}
       className={cn(
-        'flex h-full flex-col gap-y-1 px-5 py-4.5 w-full rounded-3xl ring-1 ring-foreground/5',
-        '[@media(hover:hover)]:hover:bg-muted/70 bg-card shadow-sm',
+        'flex h-full flex-col gap-y-1 px-5 py-4.5 w-full rounded-3xl border',
+        '[@media(hover:hover)]:hover:bg-muted bg-card',
         'outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 transition-all',
       )}
     >
