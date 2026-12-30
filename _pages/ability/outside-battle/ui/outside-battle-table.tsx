@@ -65,7 +65,7 @@ export function OutsideBattleTable({
     <Table columns={columns} aria-labelledby={ariaLabelledby}>
       <TableHeader className="static">
         {/* 아래 선은 배경색이라 평상시에는 보이지 않고, 첫 줄을 hover하면 머리글과의 틈이 된다 */}
-        <TableRow className="rounded-lg border-background bg-muted/70 h-12">
+        <TableRow className="rounded-lg border-background bg-muted/70">
           {columns.map((column) => (
             <TableHead key={column.id} className="px-3 text-foreground/70">
               {renderHeader(column)}
