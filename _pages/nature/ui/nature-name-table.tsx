@@ -35,10 +35,7 @@ export default function NatureNameTable() {
       <TableHeader className="static">
         <TableRow className="in-data-[slot=table-header]:h-9">
           {columns.map((column) => (
-            <TableHead
-              key={column.id}
-              className="px-2.5 first:pl-0 text-foreground/70"
-            >
+            <TableHead key={column.id} className="px-3 text-foreground/70">
               {renderHeader(column)}
             </TableHead>
           ))}
@@ -51,7 +48,7 @@ export default function NatureNameTable() {
             className="[@media(hover:hover)]:in-data-[slot=table-body]:hover:bg-background"
           >
             {columns.map((column) => (
-              <TableCell key={column.id} className="p-2.5 first:pl-0">
+              <TableCell key={column.id} className="p-3">
                 {renderCell(column, nature)}
               </TableCell>
             ))}
