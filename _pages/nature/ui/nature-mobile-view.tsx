@@ -4,8 +4,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/_shared/ui/tabs';
 import NatureNameTable from './nature-name-table';
 import NatureStatTable from './nature-stat-table';
 
-const TRIGGER_CLASS_NAME = cn('cursor-pointer px-4 data-active:font-semibold');
-
 // 바꾸는 순간 고르지 않은 표가 한 프레임 남아 두 표가 위아래로 쌓이므로 바로 숨긴다.
 // inert는 고르지 않은 표에 곧바로 붙는다. data-ending-style은 한 프레임 늦게 풀려, 빨리 되돌리면 빈 화면이 된다.
 // inert: 변형은 쓰지 않는다: 조상(서랍이 열린 페이지)이 inert여도 숨겨진다
@@ -20,14 +18,26 @@ export default function NatureMobileView({
 }) {
   return (
     <Tabs defaultValue="stat" className={cn('gap-6', className)}>
-      <TabsList className="w-full group-data-horizontal/tabs:h-11">
-        <TabsTrigger value="stat" className={TRIGGER_CLASS_NAME}>
-          능력치 보정
-        </TabsTrigger>
-        <TabsTrigger value="name" className={TRIGGER_CLASS_NAME}>
-          언어별 이름
-        </TabsTrigger>
-      </TabsList>
+      <div className="border-b w-full">
+        <TabsList
+          className="group-data-horizontal/tabs:h-11 px-0"
+          variant={'line'}
+        >
+          <TabsTrigger
+            value="stat"
+            className="cursor-pointer before:absolute before:inset-x-0 before:-inset-y-1"
+          >
+            능력치 보정
+          </TabsTrigger>
+          <TabsTrigger
+            value="name"
+            className="cursor-pointer before:absolute before:inset-x-0 before:-inset-y-1"
+          >
+            언어별 이름
+          </TabsTrigger>
+        </TabsList>
+      </div>
+
       <TabsContent value="stat" className={CONTENT_CLASS_NAME}>
         <NatureStatTable />
       </TabsContent>

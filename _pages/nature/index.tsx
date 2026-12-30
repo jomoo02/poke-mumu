@@ -14,8 +14,8 @@ export default function NaturePage() {
           {description1}
         </p>
       </header>
-      {/* 데스크탑은 섹션 제목(h2)이 먼저 와서 16px 더 벌린다. 모바일은 바로 탭이라 그대로 둔다 */}
-      <NatureDesktopView className="mt-4 max-md:hidden" />
+      {/* 데스크탑은 섹션 제목(h2)이 먼저 와서 24px 더 벌린다. 모바일은 바로 탭이라 그대로 둔다 */}
+      <NatureDesktopView className="mt-6 max-md:hidden" />
       <NatureMobileView className="md:hidden" />
     </div>
   );

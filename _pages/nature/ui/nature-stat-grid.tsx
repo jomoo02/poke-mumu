@@ -3,13 +3,13 @@ import { cn } from '@/_shared/lib/cn';
 import { getNaturesByIncrease, getNatureStats } from '../model/nature';
 import NatureStatDirection from './nature-stat-direction';
 
-// 왼쪽 위 빈칸을 뺀 35칸이 함께 쓰는 상자
+// 36칸이 함께 쓰는 상자 (왼쪽 위 칸은 글자 없이 회색 상자만 둔다)
 const CELL_CLASS_NAME = cn(
-  'flex min-w-0 items-center justify-center rounded-lg font-medium',
+  'flex min-w-0 items-center justify-center rounded-lg font-medium h-11',
 );
 
 // 첫 행(하락)과 첫 열(상승)의 머리글 칸. 회색 배경으로 성격 칸과 구분한다
-const HEAD_CLASS_NAME = cn(CELL_CLASS_NAME, 'bg-muted/50 text-sm');
+const HEAD_CLASS_NAME = cn(CELL_CLASS_NAME, 'bg-muted/70 text-sm');
 
 /**
  * 능력치 보정 격자 (md 이상): 머리글을 포함한 6×6칸. 행 = 상승, 열 = 하락, 대각선은 상승과 하락이 같은 성격.
@@ -24,8 +24,7 @@ export default function NatureStatGrid() {
       className="grid grid-cols-6 gap-2"
     >
       <div role="row" className="contents">
-        {/* 왼쪽 위는 상자 없이 비운다: 방향은 화살표가 알려 준다. h-11이 머리글 줄의 높이다 */}
-        <div role="columnheader" className="h-11">
+        <div role="columnheader" className={HEAD_CLASS_NAME}>
           <span className="sr-only">상승 능력치</span>
         </div>
         {getNatureStats().map((decrease) => (
