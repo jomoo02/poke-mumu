@@ -3,7 +3,7 @@ import { Toc } from '@/_shared/ui/toc';
 import { getAbilityNames } from './api/ability-name';
 import { OUTSIDE_BATTLE_SECTIONS } from './config/outside-battle-sections';
 import { addAbilityNames } from './model/outside-battle-ability';
-import { OutsideBattleList } from './ui/outside-battle-list';
+import { OutsideBattleTable } from './ui/outside-battle-table';
 
 const TOC_ITEMS = OUTSIDE_BATTLE_SECTIONS.map(({ id, title }) => ({
   id,
@@ -14,9 +14,8 @@ const ABILITY_IDENTIFIERS = OUTSIDE_BATTLE_SECTIONS.flatMap(({ abilities }) =>
   abilities.map(({ identifier }) => identifier),
 );
 
-// 배틀 밖에서 효과가 있는 특성 (/ability/outside-battle): 묶음마다 제목 + 짧은 목록(최대 768px), 오른쪽 칸에 목차(14rem).
+// 배틀 밖에서 효과가 있는 특성 (/ability/outside-battle): 묶음마다 제목 + 짧은 표(최대 768px), 오른쪽 칸에 목차(14rem).
 // 다른 페이지와 같은 폭(page-container) 안을 본문 | 목차 두 칸으로 나눈다: 시작 위치가 같고 서로 겹치지 않는다.
-// 칸 사이 24px(gap-x-6)은 목록의 호버 배경이 옆으로 나오는 폭(-mx-3, 12px)보다 넓어야 한다.
 // 본문 폭(@container)이 908px 미만이면 목차를 숨기고 한 칸으로 둔다
 // 레이아웃 규칙: docs/decisions/2026-12-23-narrow-content-layout.md
 // 조회는 특성 이름뿐이고 캐시되어 빌드 때 페이지에 담기므로 로딩 화면과 에러 경계를 두지 않는다
@@ -39,7 +38,8 @@ export default async function AbilityOutsideBattlePage() {
                 <h2 className="section-title" id={`${section.id}-title`}>
                   {section.title}
                 </h2>
-                <OutsideBattleList
+                <OutsideBattleTable
+                  aria-labelledby={`${section.id}-title`}
                   abilities={addAbilityNames(section.abilities, abilityNames)}
                 />
               </section>
