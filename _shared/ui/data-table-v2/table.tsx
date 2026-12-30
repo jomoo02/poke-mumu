@@ -78,7 +78,7 @@ export function TableBody({ className, ...props }: ComponentProps<'div'>) {
 }
 
 /**
- * 줄 (머리글·본문 공통). 머리글 줄은 높이 44, 본문 줄은 내용에 맞춰 늘어난다.
+ * 줄 (머리글·본문 공통). 머리글 줄은 높이 42, 본문 줄은 내용에 맞춰 늘어난다.
  * 높이를 고정해야 하는 표만 className으로 정한다 (h-*, 칸의 py-3도 함께 줄인다)
  * relative: 칸 안의 링크(after:absolute after:inset-0)가 줄 전체를 덮는 기준
  */
@@ -89,7 +89,7 @@ export function TableRow({ className, ...props }: ComponentProps<'div'>) {
       role="row"
       className={cn(
         'relative grid grid-cols-(--table-cols) items-center border-b bg-background',
-        'in-data-[slot=table-header]:h-11',
+        'in-data-[slot=table-header]:h-10.5',
         'in-data-[slot=table-body]:last:border-b-0',
         // 터치 기기에서는 누른 뒤 회색이 남지 않게 hover가 있는 기기에서만
         '[@media(hover:hover)]:in-data-[slot=table-body]:hover:bg-muted/70',

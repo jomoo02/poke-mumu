@@ -51,7 +51,7 @@ const columns = columnHelper.columns([
 // 본문 줄: hover하면 배경이 둥글어지고, 그 줄의 위아래 선이 배경색이 되어 1px 틈으로 보인다.
 // 모서리는 hover할 때만 둥글게 한다 (평상시에도 둥글면 선의 양끝이 휜다). 배경은 공용 줄의 bg-muted/70을 그대로 쓴다
 const BODY_ROW_CLASS_NAME = cn(
-  '[@media(hover:hover)]:hover:rounded-md',
+  '[@media(hover:hover)]:hover:rounded-lg',
   // 아래 선은 자기 선, 위 선은 바로 앞줄의 선이다
   '[@media(hover:hover)]:hover:border-background [@media(hover:hover)]:has-[+:hover]:border-background',
 );
@@ -65,7 +65,7 @@ export function OutsideBattleTable({
     <Table columns={columns} aria-labelledby={ariaLabelledby}>
       <TableHeader className="static">
         {/* 아래 선은 배경색이라 평상시에는 보이지 않고, 첫 줄을 hover하면 머리글과의 틈이 된다 */}
-        <TableRow className="rounded-md border-background bg-muted/70 in-data-[slot=table-header]:h-10">
+        <TableRow className="rounded-lg border-background bg-muted/70 h-12">
           {columns.map((column) => (
             <TableHead key={column.id} className="px-3 text-foreground/70">
               {renderHeader(column)}

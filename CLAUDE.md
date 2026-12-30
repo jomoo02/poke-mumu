@@ -32,6 +32,16 @@ Next.js 16.3 (App Router, Cache Component, Partial Prefetching), Tailwind CSS, S
 | 소제목(h3) ↔ 그 내용 | `gap-4` |
 | 카드 격자 | `gap-4 md:gap-6` |
 
+## 표
+
+배틀 밖 특성·성격에 적용했다. 다른 표(기술·도감 등)는 아직이다. `_shared/ui/data-table-v2`를 쓴다.
+
+- 머리글: 높이는 `h-10.5`(공용 표의 기본값), `rounded-lg`, `bg-muted/70`
+- 본문 줄 hover: `rounded-lg`, `bg-muted/70`. 링크가 없는 표에도 둔다
+- 첫 칸에도 왼쪽 여백을 둔다
+- 링크는 줄 전체가 아니라 이름이나 아이콘에만 건다. 모바일에서 카드로 바뀌면 카드 전체가 링크다
+- 링크 카드의 hover는 `bg-muted`
+
 ## 구조
 
 FSD v2.1 기반. 이관 중이며 새 코드는 `_` 레이어에 작성한다.
