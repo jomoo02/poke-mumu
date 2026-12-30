@@ -304,7 +304,7 @@
   }
 }
 
-/* 앵커·목차 이동 시 sticky 헤더(--header-height, app/layout.tsx) 밑으로 16px 띄운다 */
+/* 앵커·목차 이동 시 sticky 헤더(--header-height, app/layout.tsx. 1280 이상은 0) 밑으로 16px 띄운다 */
 html {
   scroll-padding-top: calc(var(--header-height) + 16px);
 }

@@ -75,7 +75,7 @@ export default function PageView({ pokes }: PageViewProps) {
         <section
           ref={sectionRef}
           // 툴바 → 콘텐츠(카드·표) 12px · md 이상 24px (기술 목록과 같다)
-          className="flex flex-col w-full scroll-mt-(--header-height) gap-y-3 md:gap-y-6"
+          className="flex flex-col w-full scroll-mt-(--header-height) xl:scroll-mt-4 gap-y-3 md:gap-y-6"
         >
           {/* 검색 / 필터 / 개수 · 정렬 / 고른 칩 */}
           <Toolbar

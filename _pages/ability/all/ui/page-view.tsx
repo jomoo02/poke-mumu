@@ -50,7 +50,7 @@ export default function PageView({ abilities }: PageViewProps) {
       <ScrollToTopButton />
       <section
         ref={sectionRef}
-        className="flex flex-col w-full scroll-mt-(--header-height) gap-6"
+        className="flex flex-col w-full scroll-mt-(--header-height) xl:scroll-mt-4 gap-6"
       >
         <ListToolbar className="justify-between">
           <ListToolbarSearch

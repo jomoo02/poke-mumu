@@ -48,11 +48,11 @@ export default async function AbilityOutsideBattlePage() {
         </div>
         <aside className="hidden @min-[908px]:block">
           {/* top은 목차의 처음 위치와 같게 둔다: 스크롤해도 움직이지 않는다.
-              - 1280 이상: 헤더 높이 + 페이지 위 여백(--page-padding-top)
+              - 1280 이상: 함께 스크롤되는 브레드크럼 막대(3.5rem) + 페이지 위 여백(--page-padding-top)
               - 1280 미만: 헤더 높이 + 헤더 밑줄(1px) + 함께 스크롤되는 브레드크럼(2rem) + 페이지 위 여백 */}
           <Toc
             items={TOC_ITEMS}
-            className="top-[calc(var(--header-height)+1px+2rem+var(--page-padding-top))] xl:top-[calc(var(--header-height)+var(--page-padding-top))] pt-0 xl:pt-0"
+            className="top-[calc(var(--header-height)+1px+2rem+var(--page-padding-top))] xl:top-[calc(3.5rem+var(--page-padding-top))] pt-0 xl:pt-0"
           />
         </aside>
       </div>
