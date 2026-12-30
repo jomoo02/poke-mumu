@@ -61,10 +61,16 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : (process.env.NEXT_PUBLIC_BASE_URL ?? 'http://localhost:3000');
 
+const SITE_NAME = '포케무무';
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Poke MuMu',
-  description: 'Poke MuMu',
+  // 페이지에는 title만 적는다. 탭 제목 뒤에 사이트 이름이 붙고, title이 없는 페이지는 사이트 이름만 나온다
+  title: { default: SITE_NAME, template: `%s | ${SITE_NAME}` },
+  description: '포케무무는 포켓몬의 다양한 데이터를 제공합니다.',
+  // 공유 카드의 title·description은 여기에 적지 않는다. 비워 두면 Next가 페이지의 값으로 채운다.
+  // 페이지에서 openGraph를 따로 쓰면 아래 값이 합쳐지지 않고 통째로 바뀐다
+  openGraph: { siteName: SITE_NAME, locale: 'ko_KR', type: 'website' },
 };
 
 export default function RootLayout({
